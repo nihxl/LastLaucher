@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "在主屏幕上显示工作资料点",
   "showWorkAppDotOnHomeSubtitle": "在固定的主屏幕应用上显示工作资料点",
   "hidePersonalWhenWorkActive": "不显示非工作应用",
-  "hidePersonalWhenWorkActiveSubtitle": "非工作应用将在工作资料暂停时重新显示"
+  "hidePersonalWhenWorkActiveSubtitle": "非工作应用将在工作资料暂停时重新显示",
+  "sectionObsidianSync": "Obsidian 同步",
+  "obsidianSyncEnabled": "与 Obsidian 保险库同步",
+  "obsidianSyncEnabledSubtitle": "读取/写入本地 Obsidian 保险库中的 tasks.md",
+  "obsidianVaultPath": "保险库路径",
+  "syncToVault": "推送到保险库",
+  "syncFromVault": "从保险库拉取",
+  "syncSuccess": "已同步",
+  "syncError": "同步错误: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

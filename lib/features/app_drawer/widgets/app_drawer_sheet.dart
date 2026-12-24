@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/features/app_drawer/app_list_state.dart';
@@ -63,6 +65,7 @@ class _AppDrawerSheetState extends State<AppDrawerSheet>
   String? _activeAppKey;
   String? _prevMatchKey;
   SubstringHint? _stableHint;
+  Timer? _searchDebounce;
   String _appKey(AppInfo app) => '${app.packageName}|${app.isWorkApp}';
 
   late final Listenable _mergedState = Listenable.merge([
@@ -149,6 +152,7 @@ class _AppDrawerSheetState extends State<AppDrawerSheet>
     _scrollController.dispose();
     _textController.dispose();
     _focusNode.dispose();
+    _searchDebounce?.cancel();
     super.dispose();
   }
 
@@ -235,27 +239,30 @@ class _AppDrawerSheetState extends State<AppDrawerSheet>
   }
 
   void _onSearchChanged(String query) {
-    widget.appListState.filter(query);
-    final visible = _visibleApps;
-    if (_autoLaunch && query.isNotEmpty && visible.length == 1) {
-      if (!widget.settingsState.extraChar) {
-        widget.onLaunch(
-          visible.first.packageName,
-          isWorkApp: visible.first.isWorkApp,
-        );
-      } else if (_prevMatchKey == _appKey(visible.first)) {
-        widget.onLaunch(
-          visible.first.packageName,
-          isWorkApp: visible.first.isWorkApp,
-        );
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 100), () {
+      widget.appListState.filter(query);
+      final visible = _visibleApps;
+      if (_autoLaunch && query.isNotEmpty && visible.length == 1) {
+        if (!widget.settingsState.extraChar) {
+          widget.onLaunch(
+            visible.first.packageName,
+            isWorkApp: visible.first.isWorkApp,
+          );
+        } else if (_prevMatchKey == _appKey(visible.first)) {
+          widget.onLaunch(
+            visible.first.packageName,
+            isWorkApp: visible.first.isWorkApp,
+          );
+        } else {
+          _prevMatchKey = _appKey(visible.first);
+          _stableHint = _queryMatchHint(visible.first, query);
+        }
       } else {
-        _prevMatchKey = _appKey(visible.first);
-        _stableHint = _queryMatchHint(visible.first, query);
+        _prevMatchKey = null;
+        _stableHint = null;
       }
-    } else {
-      _prevMatchKey = null;
-      _stableHint = null;
-    }
+    });
   }
 
   void _onSubmit() {
@@ -428,14 +435,17 @@ class _AppDrawerSheetState extends State<AppDrawerSheet>
     return hint;
   }
 
-  @override
+    @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return ClipRRect(
       borderRadius: BorderRadius.zero,
       child: Material(
-        color: colorScheme.surface,
+        // Was: colorScheme.surface (ignored the user's background color
+        // setting). Now matches home_screen.dart by reading the same
+        // SettingsState value, kept in sync via themeNotifier in app.dart.
+        color: widget.settingsState.backgroundColor,
         child: CustomScrollView(
           physics: const NeverScrollableScrollPhysics(),
           slivers: [

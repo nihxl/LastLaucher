@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -75,22 +73,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get hidePinnedApps => 'Piilota kiinnitetyt sovellukset';
 
   @override
-  String get hidePinnedAppsSubtitle =>
-      'Piilota kiinnitetyt sovellukset sovellusvalikosta';
+  String get hidePinnedAppsSubtitle => 'Piilota kiinnitetyt sovellukset sovellusvalikosta';
 
   @override
   String get includeHiddenInSearch => 'Sisällytä piilotetut hakuun';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'Anna haun löytää myös piilotetut sovellukset';
+  String get includeHiddenInSearchSubtitle => 'Anna haun löytää myös piilotetut sovellukset';
 
   @override
   String get matchOriginalName => 'Vastaa alkuperäistä nimeä';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Löydä uudelleennimetyt sovellukset alkuperäisellä nimellä';
+  String get matchOriginalNameSubtitle => 'Löydä uudelleennimetyt sovellukset alkuperäisellä nimellä';
 
   @override
   String get hiddenApps => 'Piilotetut sovellukset';
@@ -119,26 +114,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get lockLayout => 'Lukitse asettelu';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Poista kiinnittäminen ja pitkä painallus käytöstä aloitusnäytöllä';
+  String get lockLayoutSubtitle => 'Poista kiinnittäminen ja pitkä painallus käytöstä aloitusnäytöllä';
 
   @override
   String get doubleTapToSleep => 'Kaksoisnapautus sammuttaaksesi näytön';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Vaatii esteettömyyspalvelun käyttöönottoa järjestelmäasetuksissa';
+  String get doubleTapToSleepSubtitle => 'Vaatii esteettömyyspalvelun käyttöönottoa järjestelmäasetuksissa';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Aseta oletusaloitussovellukseksi';
@@ -150,19 +141,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get searchOnlyMode => 'Vain haku';
 
   @override
-  String get searchOnlyModeSubtitle =>
-      'Piilota sovellusten nimet, käynnistä hakemalla';
+  String get searchOnlyModeSubtitle => 'Piilota sovellusten nimet, käynnistä hakemalla';
 
   @override
   String get autoShowKeyboard => 'Näytä näppäimistö';
 
   @override
-  String get autoShowKeyboardAppsSubtitle =>
-      'Avaa näppäimistö, kun laatikko avautuu';
+  String get autoShowKeyboardAppsSubtitle => 'Avaa näppäimistö, kun laatikko avautuu';
 
   @override
-  String get autoShowKeyboardTasksSubtitle =>
-      'Avaa näppäimistö, kun tehtävät avautuvat';
+  String get autoShowKeyboardTasksSubtitle => 'Avaa näppäimistö, kun tehtävät avautuvat';
 
   @override
   String get autoLaunchOnMatch => 'Käynnistä automaattisesti';
@@ -174,15 +162,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get quickLaunchHints => 'Pikakäynnistysvinkit';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Korosta lyhyimmät ainutlaatuiset merkit käynnistystä varten';
+  String get quickLaunchHintsSubtitle => 'Korosta lyhyimmät ainutlaatuiset merkit käynnistystä varten';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'tehtävät';
@@ -191,15 +177,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get removeOnComplete => 'Poista valmistuttua';
 
   @override
-  String get removeOnCompleteSubtitle =>
-      'Poista tehtävät, kun ne merkitään valmiiksi';
+  String get removeOnCompleteSubtitle => 'Poista tehtävät, kun ne merkitään valmiiksi';
 
   @override
   String get clearCompletedDaily => 'Tyhjennä valmiit päivittäin';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Poista valmiit tehtävät päivän päätteeksi';
+  String get clearCompletedDailySubtitle => 'Poista valmiit tehtävät päivän päätteeksi';
 
   @override
   String get donate => 'Lahjoita';
@@ -305,24 +289,46 @@ class AppLocalizationsFi extends AppLocalizations {
   String get showWorkAppDot => 'Näytä työprofiilin piste';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Näytä pieni piste työprofiilin sovellusten edessä';
+  String get showWorkAppDotSubtitle => 'Näytä pieni piste työprofiilin sovellusten edessä';
 
   @override
   String get showWorkAppDotOnHome => 'Näytä piste aloitusnäytöllä';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Näytä työprofiilin piste kiinnitetyissä aloitusnäytön sovelluksissa';
+  String get showWorkAppDotOnHomeSubtitle => 'Näytä työprofiilin piste kiinnitetyissä aloitusnäytön sovelluksissa';
 
   @override
-  String get hidePersonalWhenWorkActive =>
-      'Älä näytä henkilökohtaisia sovelluksia';
+  String get hidePersonalWhenWorkActive => 'Älä näytä henkilökohtaisia sovelluksia';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'Henkilökohtaiset sovellukset tulevat takaisin, kun työprofiili on tauolla';
+  String get hidePersonalWhenWorkActiveSubtitle => 'Henkilökohtaiset sovellukset tulevat takaisin, kun työprofiili on tauolla';
 
   @override
   String get homeScreenFull => 'Aloitusnäyttö on täynnä';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian-synkronointi';
+
+  @override
+  String get obsidianSyncEnabled => 'Synkronoi Obsidian-tresorin kanssa';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Lue/kirjoita tasks.md paikalliseen Obsidian-ttresoriisi';
+
+  @override
+  String get obsidianVaultPath => 'Tresorin polku';
+
+  @override
+  String get syncToVault => 'Lähetä tresoriin';
+
+  @override
+  String get syncFromVault => 'Nouda tresorista';
+
+  @override
+  String get syncSuccess => 'Synkronoitu';
+
+  @override
+  String syncError(String error) {
+    return 'Synkronointivirhe: $error';
+  }
 }

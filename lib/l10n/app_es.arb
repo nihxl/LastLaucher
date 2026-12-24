@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Mostrar punto en la pantalla de inicio",
   "showWorkAppDotOnHomeSubtitle": "Mostrar punto del perfil de trabajo en las apps fijadas de la pantalla de inicio",
   "hidePersonalWhenWorkActive": "No mostrar apps personales",
-  "hidePersonalWhenWorkActiveSubtitle": "Las apps personales reaparecen cuando se pausa el perfil de trabajo"
+  "hidePersonalWhenWorkActiveSubtitle": "Las apps personales reaparecen cuando se pausa el perfil de trabajo",
+  "sectionObsidianSync": "Sincronización de Obsidian",
+  "obsidianSyncEnabled": "Sincronizar con la bóveda de Obsidian",
+  "obsidianSyncEnabledSubtitle": "Leer/escribir tasks.md en tu bóveda local de Obsidian",
+  "obsidianVaultPath": "Ruta de la bóveda",
+  "syncToVault": "Subir a la bóveda",
+  "syncFromVault": "Descargar de la bóveda",
+  "syncSuccess": "Sincronizado",
+  "syncError": "Error de sincronización: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

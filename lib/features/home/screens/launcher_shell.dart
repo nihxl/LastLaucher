@@ -14,7 +14,7 @@ import 'package:last_launcher/l10n/app_localizations.dart';
 const _maxSheetFraction = 0.9;
 const _dragStartThreshold = 20.0;
 const _swipeVelocityThreshold = 300.0;
-const _pageAnimDuration = Duration(milliseconds: 100);
+const _pageAnimDuration = Duration.zero;
 
 class LauncherShell extends StatefulWidget {
   const LauncherShell({
@@ -107,7 +107,7 @@ class _LauncherShellState extends State<LauncherShell>
   void _openSettings() {
     Navigator.of(context).push(
       PageRouteBuilder<void>(
-        pageBuilder: (_, _, _) => SettingsScreen(
+        pageBuilder: (_, __, ___) => SettingsScreen(
           settingsState: widget.settingsState,
           appListState: widget.appListState,
           homeState: widget.homeState,

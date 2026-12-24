@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Werkstip op startscherm tonen",
   "showWorkAppDotOnHomeSubtitle": "Toon werkprofielstip bij vastgezette apps op het startscherm",
   "hidePersonalWhenWorkActive": "Toon geen niet-werk apps",
-  "hidePersonalWhenWorkActiveSubtitle": "Niet-werk apps verschijnen weer wanneer het werkprofiel wordt gepauzeerd"
+  "hidePersonalWhenWorkActiveSubtitle": "Niet-werk apps verschijnen weer wanneer het werkprofiel wordt gepauzeerd",
+  "sectionObsidianSync": "Obsidian-synchronisatie",
+  "obsidianSyncEnabled": "Synchroniseer met Obsidian-kluis",
+  "obsidianSyncEnabledSubtitle": "Lees/schrijf tasks.md in je lokale Obsidian-kluis",
+  "obsidianVaultPath": "Kluispad",
+  "syncToVault": "Naar kluis pushen",
+  "syncFromVault": "Uit kluis halen",
+  "syncSuccess": "Gesynchroniseerd",
+  "syncError": "Sync-fout: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

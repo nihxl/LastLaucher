@@ -136,7 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     onTap: () {
                       Navigator.of(context).push(
                         PageRouteBuilder<void>(
-                          pageBuilder: (_, _, _) =>
+                          pageBuilder: (_, __, ___) =>
                               TaskSettingsScreen(settingsState: settingsState),
                           transitionDuration: Duration.zero,
                           reverseTransitionDuration: Duration.zero,
@@ -186,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                           onTap: () {
                             Navigator.of(context).push(
                               PageRouteBuilder<void>(
-                                pageBuilder: (_, _, _) => HiddenAppsScreen(
+                                pageBuilder: (_, __, ___) => HiddenAppsScreen(
                                   appListState: appListState,
                                   homeState: homeState,
                                   settingsState: settingsState,
@@ -344,7 +344,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   onTap: () {
                     Navigator.of(context).push(
                       PageRouteBuilder<void>(
-                        pageBuilder: (_, _, _) => const AboutScreen(),
+                        pageBuilder: (_, __, ___) => const AboutScreen(),
                         transitionDuration: Duration.zero,
                         reverseTransitionDuration: Duration.zero,
                       ),
@@ -403,19 +403,17 @@ class _ThemeListTile extends StatelessWidget {
           builder: (context) => SimpleDialog(
             title: Text(AppLocalizations.of(context)!.themeTitle),
             children: [
-              RadioGroup<String>(
-                groupValue: themeValue,
-                onChanged: (value) => Navigator.pop(context, value),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final option in _options)
-                      RadioListTile<String>(
-                        value: option,
-                        title: Text(_label(context, option)),
-                      ),
-                  ],
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final option in _options)
+                    RadioListTile<String>(
+                      groupValue: themeValue,
+                      value: option,
+                      onChanged: (value) => Navigator.pop(context, value),
+                      title: Text(_label(context, option)),
+                    ),
+                ],
               ),
             ],
           ),
@@ -429,10 +427,9 @@ class _ThemeListTile extends StatelessWidget {
 /// Converts a [Color] to its uppercase 6-digit RGB hex string (no `#`,
 /// alpha ignored — background colors are always fully opaque).
 String _colorToHex(Color color) {
-  int channel(double component) => (component * 255).round().clamp(0, 255);
-  final r = channel(color.r).toRadixString(16).padLeft(2, '0');
-  final g = channel(color.g).toRadixString(16).padLeft(2, '0');
-  final b = channel(color.b).toRadixString(16).padLeft(2, '0');
+  final r = color.red.toRadixString(16).padLeft(2, '0');
+  final g = color.green.toRadixString(16).padLeft(2, '0');
+  final b = color.blue.toRadixString(16).padLeft(2, '0');
   return '$r$g$b'.toUpperCase();
 }
 
@@ -517,9 +514,9 @@ class _BackgroundColorPickerDialogState
   @override
   void initState() {
     super.initState();
-    _r = _channel(widget.initialColor.r);
-    _g = _channel(widget.initialColor.g);
-    _b = _channel(widget.initialColor.b);
+    _r = widget.initialColor.red;
+    _g = widget.initialColor.green;
+    _b = widget.initialColor.blue;
     _hexController = TextEditingController(text: _hex);
   }
 
@@ -531,9 +528,9 @@ class _BackgroundColorPickerDialogState
 
   void _applyColor(Color color) {
     setState(() {
-      _r = _channel(color.r);
-      _g = _channel(color.g);
-      _b = _channel(color.b);
+      _r = color.red;
+      _g = color.green;
+      _b = color.blue;
       _hexController.text = _hex;
     });
   }
@@ -611,10 +608,10 @@ class _BackgroundColorPickerDialogState
                         decoration: BoxDecoration(
                           color: preset,
                           border: Border.all(
-                            color: preset.toARGB32() == _current.toARGB32()
+                            color: preset.value == _current.value
                                 ? Theme.of(context).colorScheme.primary
                                 : outline,
-                            width: preset.toARGB32() == _current.toARGB32()
+                            width: preset.value == _current.value
                                 ? 2
                                 : 1,
                           ),
@@ -684,22 +681,20 @@ class _PanelListTile extends StatelessWidget {
           builder: (context) => SimpleDialog(
             title: Text(title),
             children: [
-              RadioGroup<String>(
-                groupValue: current.id,
-                onChanged: (id) => Navigator.pop(
-                  context,
-                  launcherModules.firstWhere((m) => m.id == id),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final option in launcherModules)
-                      RadioListTile<String>(
-                        value: option.id,
-                        title: Text(option.displayName(context)),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final option in launcherModules)
+                    RadioListTile<String>(
+                      groupValue: current.id,
+                      value: option.id,
+                      onChanged: (id) => Navigator.pop(
+                        context,
+                        launcherModules.firstWhere((m) => m.id == id),
                       ),
-                  ],
-                ),
+                      title: Text(option.displayName(context)),
+                    ),
+                ],
               ),
             ],
           ),

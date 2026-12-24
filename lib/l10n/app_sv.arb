@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Visa prick på hemskärmen",
   "showWorkAppDotOnHomeSubtitle": "Visa arbetsprofilprick för fästa appar på hemskärmen",
   "hidePersonalWhenWorkActive": "Visa inte privata appar",
-  "hidePersonalWhenWorkActiveSubtitle": "Privata appar visas igen när arbetsprofilen pausas"
+  "hidePersonalWhenWorkActiveSubtitle": "Privata appar visas igen när arbetsprofilen pausas",
+  "sectionObsidianSync": "Obsidian-synkronisering",
+  "obsidianSyncEnabled": "Synka med Obsidian-valv",
+  "obsidianSyncEnabledSubtitle": "Läs/skriv tasks.md i ditt lokala Obsidian-valv",
+  "obsidianVaultPath": "Valvväg",
+  "syncToVault": "Skicka till valv",
+  "syncFromVault": "Hämta från valv",
+  "syncSuccess": "Synkroniserat",
+  "syncError": "Synkroniseringsfel: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

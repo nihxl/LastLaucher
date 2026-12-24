@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -69,8 +67,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showHints => 'Mostrar dicas';
 
   @override
-  String get showHintsSubtitle =>
-      'Mostrar dicas de utilização em toda a aplicação';
+  String get showHintsSubtitle => 'Mostrar dicas de utilização em toda a aplicação';
 
   @override
   String get hidePinnedApps => 'Ocultar aplicações fixadas';
@@ -82,15 +79,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get includeHiddenInSearch => 'Incluir ocultas na pesquisa';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'Permite que a pesquisa encontre aplicações ocultas';
+  String get includeHiddenInSearchSubtitle => 'Permite que a pesquisa encontre aplicações ocultas';
 
   @override
   String get matchOriginalName => 'Corresponder nome original';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Encontrar aplicações renomeadas pelo nome original';
+  String get matchOriginalNameSubtitle => 'Encontrar aplicações renomeadas pelo nome original';
 
   @override
   String get hiddenApps => 'Aplicações ocultas';
@@ -119,26 +114,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lockLayout => 'Bloquear disposição';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Desativar fixar e o toque longo no ecrã inicial';
+  String get lockLayoutSubtitle => 'Desativar fixar e o toque longo no ecrã inicial';
 
   @override
   String get doubleTapToSleep => 'Toque duplo para suspender';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Requer serviço de acessibilidade ativado nas configurações do sistema';
+  String get doubleTapToSleepSubtitle => 'Requer serviço de acessibilidade ativado nas configurações do sistema';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Definir como app inicial predefinida';
@@ -150,40 +141,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchOnlyMode => 'Apenas pesquisa';
 
   @override
-  String get searchOnlyModeSubtitle =>
-      'Ocultar nomes das aplicações, pesquisar para abrir';
+  String get searchOnlyModeSubtitle => 'Ocultar nomes das aplicações, pesquisar para abrir';
 
   @override
   String get autoShowKeyboard => 'Mostrar teclado';
 
   @override
-  String get autoShowKeyboardAppsSubtitle =>
-      'Abrir o teclado ao abrir a gaveta';
+  String get autoShowKeyboardAppsSubtitle => 'Abrir o teclado ao abrir a gaveta';
 
   @override
-  String get autoShowKeyboardTasksSubtitle =>
-      'Abrir o teclado ao abrir as tarefas';
+  String get autoShowKeyboardTasksSubtitle => 'Abrir o teclado ao abrir as tarefas';
 
   @override
   String get autoLaunchOnMatch => 'Abrir ao corresponder';
 
   @override
-  String get autoLaunchOnMatchSubtitle =>
-      'Abrir quando apenas uma aplicação corresponder';
+  String get autoLaunchOnMatchSubtitle => 'Abrir quando apenas uma aplicação corresponder';
 
   @override
   String get quickLaunchHints => 'Dicas de abertura rápida';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Realçar os caracteres únicos mais curtos para abrir';
+  String get quickLaunchHintsSubtitle => 'Realçar os caracteres únicos mais curtos para abrir';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'tarefas';
@@ -192,15 +177,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get removeOnComplete => 'Remover ao concluir';
 
   @override
-  String get removeOnCompleteSubtitle =>
-      'Remover tarefas quando marcadas como concluídas';
+  String get removeOnCompleteSubtitle => 'Remover tarefas quando marcadas como concluídas';
 
   @override
   String get clearCompletedDaily => 'Limpar concluídas diariamente';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Remover tarefas concluídas no fim do dia';
+  String get clearCompletedDailySubtitle => 'Remover tarefas concluídas no fim do dia';
 
   @override
   String get donate => 'Doar';
@@ -306,23 +289,46 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showWorkAppDot => 'Ponto do perfil de trabalho';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Mostrar um pequeno ponto antes dos apps do perfil de trabalho';
+  String get showWorkAppDotSubtitle => 'Mostrar um pequeno ponto antes dos apps do perfil de trabalho';
 
   @override
   String get showWorkAppDotOnHome => 'Mostrar ponto no ecrã inicial';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Mostrar ponto do perfil de trabalho nas apps fixadas do ecrã inicial';
+  String get showWorkAppDotOnHomeSubtitle => 'Mostrar ponto do perfil de trabalho nas apps fixadas do ecrã inicial';
 
   @override
   String get hidePersonalWhenWorkActive => 'Não mostrar apps pessoais';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'As apps pessoais reaparecem quando o perfil de trabalho é pausado';
+  String get hidePersonalWhenWorkActiveSubtitle => 'As apps pessoais reaparecem quando o perfil de trabalho é pausado';
 
   @override
   String get homeScreenFull => 'O ecrã inicial está cheio';
+
+  @override
+  String get sectionObsidianSync => 'Sincronização Obsidian';
+
+  @override
+  String get obsidianSyncEnabled => 'Sincronizar com o cofre Obsidian';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Ler/escrever tasks.md no seu cofre local Obsidian';
+
+  @override
+  String get obsidianVaultPath => 'Caminho do cofre';
+
+  @override
+  String get syncToVault => 'Enviar para o cofre';
+
+  @override
+  String get syncFromVault => 'Baixar do cofre';
+
+  @override
+  String get syncSuccess => 'Sincronizado';
+
+  @override
+  String syncError(String error) {
+    return 'Erro de sincronização: $error';
+  }
 }

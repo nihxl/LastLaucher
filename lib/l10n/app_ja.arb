@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "ホーム画面に仕事用ドットを表示",
   "showWorkAppDotOnHomeSubtitle": "ホーム画面に固定されたアプリに仕事用プロファイルのドットを表示",
   "hidePersonalWhenWorkActive": "仕事用以外のアプリを表示しない",
-  "hidePersonalWhenWorkActiveSubtitle": "仕事用プロファイルが一時停止されると、仕事用以外のアプリが再表示されます"
+  "hidePersonalWhenWorkActiveSubtitle": "仕事用プロファイルが一時停止されると、仕事用以外のアプリが再表示されます",
+  "sectionObsidianSync": "Obsidian同期",
+  "obsidianSyncEnabled": "Obsidian金庫と同期",
+  "obsidianSyncEnabledSubtitle": "ローカルObsidian金庫の tasks.md を読み書き",
+  "obsidianVaultPath": "金庫パス",
+  "syncToVault": "金庫にプッシュ",
+  "syncFromVault": "金庫からプル",
+  "syncSuccess": "同期完了",
+  "syncError": "同期エラー: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

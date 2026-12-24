@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -81,15 +79,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get includeHiddenInSearch => 'Inkludera dolda i sökning';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'Låt sökningen även matcha dolda appar';
+  String get includeHiddenInSearchSubtitle => 'Låt sökningen även matcha dolda appar';
 
   @override
   String get matchOriginalName => 'Matcha originalnamn';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Hitta omdöpta appar med deras originalnamn';
+  String get matchOriginalNameSubtitle => 'Hitta omdöpta appar med deras originalnamn';
 
   @override
   String get hiddenApps => 'Dolda appar';
@@ -118,26 +114,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get lockLayout => 'Lås layout';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Inaktivera fästning och långtryckning på hemskärmen';
+  String get lockLayoutSubtitle => 'Inaktivera fästning och långtryckning på hemskärmen';
 
   @override
   String get doubleTapToSleep => 'Dubbeltryck för att låsa';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Kräver tillgänglighetstjänst aktiverad i systeminställningarna';
+  String get doubleTapToSleepSubtitle => 'Kräver tillgänglighetstjänst aktiverad i systeminställningarna';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Ange som standard hem-app';
@@ -155,12 +147,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get autoShowKeyboard => 'Visa tangentbord';
 
   @override
-  String get autoShowKeyboardAppsSubtitle =>
-      'Öppna tangentbordet när lådan öppnas';
+  String get autoShowKeyboardAppsSubtitle => 'Öppna tangentbordet när lådan öppnas';
 
   @override
-  String get autoShowKeyboardTasksSubtitle =>
-      'Öppna tangentbordet när uppgifter öppnas';
+  String get autoShowKeyboardTasksSubtitle => 'Öppna tangentbordet när uppgifter öppnas';
 
   @override
   String get autoLaunchOnMatch => 'Starta automatiskt vid träff';
@@ -172,15 +162,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get quickLaunchHints => 'Snabbstartledtrådar';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Markera kortaste unika tecknen för att starta';
+  String get quickLaunchHintsSubtitle => 'Markera kortaste unika tecknen för att starta';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'uppgifter';
@@ -189,15 +177,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get removeOnComplete => 'Ta bort vid slutförande';
 
   @override
-  String get removeOnCompleteSubtitle =>
-      'Ta bort uppgifter när de markeras som klara';
+  String get removeOnCompleteSubtitle => 'Ta bort uppgifter när de markeras som klara';
 
   @override
   String get clearCompletedDaily => 'Rensa klara dagligen';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Ta bort klara uppgifter i slutet av dagen';
+  String get clearCompletedDailySubtitle => 'Ta bort klara uppgifter i slutet av dagen';
 
   @override
   String get donate => 'Donera';
@@ -303,23 +289,46 @@ class AppLocalizationsSv extends AppLocalizations {
   String get showWorkAppDot => 'Visa prick för arbetsprofil';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Visa en liten prick framför appar från arbetsprofilen';
+  String get showWorkAppDotSubtitle => 'Visa en liten prick framför appar från arbetsprofilen';
 
   @override
   String get showWorkAppDotOnHome => 'Visa prick på hemskärmen';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Visa arbetsprofilprick för fästa appar på hemskärmen';
+  String get showWorkAppDotOnHomeSubtitle => 'Visa arbetsprofilprick för fästa appar på hemskärmen';
 
   @override
   String get hidePersonalWhenWorkActive => 'Visa inte privata appar';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'Privata appar visas igen när arbetsprofilen pausas';
+  String get hidePersonalWhenWorkActiveSubtitle => 'Privata appar visas igen när arbetsprofilen pausas';
 
   @override
   String get homeScreenFull => 'Hemskärmen är full';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian-synkronisering';
+
+  @override
+  String get obsidianSyncEnabled => 'Synka med Obsidian-valv';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Läs/skriv tasks.md i ditt lokala Obsidian-valv';
+
+  @override
+  String get obsidianVaultPath => 'Valvväg';
+
+  @override
+  String get syncToVault => 'Skicka till valv';
+
+  @override
+  String get syncFromVault => 'Hämta från valv';
+
+  @override
+  String get syncSuccess => 'Synkroniserat';
+
+  @override
+  String syncError(String error) {
+    return 'Synkroniseringsfel: $error';
+  }
 }

@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "होम स्क्रीन पर कार्य बिंदु दिखाएं",
   "showWorkAppDotOnHomeSubtitle": "पिन की गई होम स्क्रीन ऐप्स पर कार्य प्रोफ़ाइल बिंदु दिखाएं",
   "hidePersonalWhenWorkActive": "गैर-कार्य ऐप्स न दिखाएं",
-  "hidePersonalWhenWorkActiveSubtitle": "कार्य प्रोफ़ाइल रुकने पर गैर-कार्य ऐप्स फिर से दिखाई देंगे"
+  "hidePersonalWhenWorkActiveSubtitle": "कार्य प्रोफ़ाइल रुकने पर गैर-कार्य ऐप्स फिर से दिखाई देंगे",
+  "sectionObsidianSync": "Obsidian सिंक",
+  "obsidianSyncEnabled": "Obsidian वॉल्ट के साथ सिंक करें",
+  "obsidianSyncEnabledSubtitle": "अपने स्थानीय Obsidian वॉल्ट में tasks.md पढ़ें/लिखें",
+  "obsidianVaultPath": "वॉल्ट पथ",
+  "syncToVault": "वॉल्ट पर पुश करें",
+  "syncFromVault": "वॉल्ट से खींचें",
+  "syncSuccess": "सिंक किया गया",
+  "syncError": "सिंक त्रुटि: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

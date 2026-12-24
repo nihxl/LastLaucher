@@ -39,11 +39,77 @@ class TaskSettingsScreen extends StatelessWidget {
                   value: settingsState.clearCompletedDaily,
                   onChanged: settingsState.setClearCompletedDaily,
                 ),
+                const SizedBox(height: 24),
+                _SectionHeader(title: l10n.sectionObsidianSync),
+                SwitchListTile(
+                  title: Text(l10n.obsidianSyncEnabled),
+                  subtitle: Text(l10n.obsidianSyncEnabledSubtitle),
+                  value: settingsState.obsidianSyncEnabled,
+                  onChanged: settingsState.setObsidianSyncEnabled,
+                ),
+                if (settingsState.obsidianSyncEnabled) ...[
+                  ListTile(
+                    title: Text(l10n.obsidianVaultPath),
+                    subtitle: Text(settingsState.obsidianVaultPath),
+                    onTap: () async {
+                      final controller = TextEditingController(
+                        text: settingsState.obsidianVaultPath,
+                      );
+                      final result = await showDialog<String>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text(l10n.obsidianVaultPath),
+                          content: TextField(
+                            controller: controller,
+                            decoration: const InputDecoration(
+                              hintText:
+                                  '/storage/shared/Documents/Obsidian/Test',
+                            ),
+                            maxLines: 1,
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: Text(l10n.renameDialogCancel),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(context, controller.text),
+                              child: Text(l10n.renameDialogSave),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (result != null && result.isNotEmpty) {
+                        await settingsState.setObsidianVaultPath(result);
+                      }
+                    },
+                  ),
+                ],
                 SizedBox(height: MediaQuery.of(context).viewPadding.bottom + 8),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }

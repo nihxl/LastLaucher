@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Zobrazit tečku na domovské obrazovce",
   "showWorkAppDotOnHomeSubtitle": "Zobrazit tečku pracovního profilu u připnutých aplikací na domovské obrazovce",
   "hidePersonalWhenWorkActive": "Nezobrazovat osobní aplikace",
-  "hidePersonalWhenWorkActiveSubtitle": "Osobní aplikace se znovu zobrazí po pozastavení pracovního profilu"
+  "hidePersonalWhenWorkActiveSubtitle": "Osobní aplikace se znovu zobrazí po pozastavení pracovního profilu",
+  "sectionObsidianSync": "Obsidian sync",
+  "obsidianSyncEnabled": "Synchronizovat s trezorem Obsidianu",
+  "obsidianSyncEnabledSubtitle": "Číst/zapisovat tasks.md do vašeho místního trezoru Obsidian",
+  "obsidianVaultPath": "Cesta k trezoru",
+  "syncToVault": "Nahrát do trezoru",
+  "syncFromVault": "Stáhnout z trezoru",
+  "syncSuccess": "Synchronizováno",
+  "syncError": "Chyba synchronizace: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

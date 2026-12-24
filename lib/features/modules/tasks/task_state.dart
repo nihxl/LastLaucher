@@ -98,4 +98,11 @@ class TaskState extends ChangeNotifier {
     notifyListeners();
     await _save();
   }
+
+  /// Replace all tasks with a new list (used when pulling from Obsidian).
+  Future<void> replaceTasks(List<Task> tasks) async {
+    _tasks = List.from(tasks);
+    notifyListeners();
+    await _save();
+  }
 }

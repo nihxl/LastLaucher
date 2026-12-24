@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Näytä piste aloitusnäytöllä",
   "showWorkAppDotOnHomeSubtitle": "Näytä työprofiilin piste kiinnitetyissä aloitusnäytön sovelluksissa",
   "hidePersonalWhenWorkActive": "Älä näytä henkilökohtaisia sovelluksia",
-  "hidePersonalWhenWorkActiveSubtitle": "Henkilökohtaiset sovellukset tulevat takaisin, kun työprofiili on tauolla"
+  "hidePersonalWhenWorkActiveSubtitle": "Henkilökohtaiset sovellukset tulevat takaisin, kun työprofiili on tauolla",
+  "sectionObsidianSync": "Obsidian-synkronointi",
+  "obsidianSyncEnabled": "Synkronoi Obsidian-tresorin kanssa",
+  "obsidianSyncEnabledSubtitle": "Lue/kirjoita tasks.md paikalliseen Obsidian-ttresoriisi",
+  "obsidianVaultPath": "Tresorin polku",
+  "syncToVault": "Lähetä tresoriin",
+  "syncFromVault": "Nouda tresorista",
+  "syncSuccess": "Synkronoitu",
+  "syncError": "Synkronointivirhe: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

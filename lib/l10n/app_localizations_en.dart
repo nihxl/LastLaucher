@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -81,15 +79,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get includeHiddenInSearch => 'Include hidden in search';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'Let search also match hidden apps';
+  String get includeHiddenInSearchSubtitle => 'Let search also match hidden apps';
 
   @override
   String get matchOriginalName => 'Match original name';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Find renamed apps by their original name';
+  String get matchOriginalNameSubtitle => 'Find renamed apps by their original name';
 
   @override
   String get hiddenApps => 'Hidden apps';
@@ -118,26 +114,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockLayout => 'Lock layout';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Disable pinning and long press on the home screen';
+  String get lockLayoutSubtitle => 'Disable pinning and long press on the home screen';
 
   @override
   String get doubleTapToSleep => 'Double tap to sleep';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Requires accessibility service enabled in system settings';
+  String get doubleTapToSleepSubtitle => 'Requires accessibility service enabled in system settings';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Set as default home app';
@@ -170,15 +162,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickLaunchHints => 'Quick launch hints';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Highlight shortest unique characters to launch';
+  String get quickLaunchHintsSubtitle => 'Highlight shortest unique characters to launch';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'tasks';
@@ -193,8 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearCompletedDaily => 'Clear completed daily';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Remove completed tasks at the end of the day';
+  String get clearCompletedDailySubtitle => 'Remove completed tasks at the end of the day';
 
   @override
   String get donate => 'Donate';
@@ -300,23 +289,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showWorkAppDot => 'Show work app dot';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Show a small dot in front of work profile apps';
+  String get showWorkAppDotSubtitle => 'Show a small dot in front of work profile apps';
 
   @override
   String get showWorkAppDotOnHome => 'Show work dot on home screen';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Show work profile dot on pinned home screen apps';
+  String get showWorkAppDotOnHomeSubtitle => 'Show work profile dot on pinned home screen apps';
 
   @override
   String get hidePersonalWhenWorkActive => 'Don\'t show non-work apps';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'Non-work apps reappear when work profile is paused';
+  String get hidePersonalWhenWorkActiveSubtitle => 'Non-work apps reappear when work profile is paused';
 
   @override
   String get homeScreenFull => 'Home screen is full';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian sync';
+
+  @override
+  String get obsidianSyncEnabled => 'Sync with Obsidian vault';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Read/write tasks.md in your local Obsidian vault';
+
+  @override
+  String get obsidianVaultPath => 'Vault path';
+
+  @override
+  String get syncToVault => 'Push to vault';
+
+  @override
+  String get syncFromVault => 'Pull from vault';
+
+  @override
+  String get syncSuccess => 'Synced';
+
+  @override
+  String syncError(String error) {
+    return 'Sync error: $error';
+  }
 }

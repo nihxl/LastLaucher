@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Pokaż kropkę na ekranie głównym",
   "showWorkAppDotOnHomeSubtitle": "Pokaż kropkę profilu pracy w przypiętych aplikacjach na ekranie głównym",
   "hidePersonalWhenWorkActive": "Nie pokazuj aplikacji osobistych",
-  "hidePersonalWhenWorkActiveSubtitle": "Aplikacje osobiste pojawią się ponownie po wstrzymaniu profilu pracy"
+  "hidePersonalWhenWorkActiveSubtitle": "Aplikacje osobiste pojawią się ponownie po wstrzymaniu profilu pracy",
+  "sectionObsidianSync": "Synchronizacja z Obsidian",
+  "obsidianSyncEnabled": "Synchronizuj z woltem Obsidian",
+  "obsidianSyncEnabledSubtitle": "Odczyt/zapis tasks.md w lokalnym wolcie Obsidian",
+  "obsidianVaultPath": "Ścieżka do woltu",
+  "syncToVault": "Wypchnij do woltu",
+  "syncFromVault": "Pobierz z woltu",
+  "syncSuccess": "Synchronizowano",
+  "syncError": "Błąd synchronizacji: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

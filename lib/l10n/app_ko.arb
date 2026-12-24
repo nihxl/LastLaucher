@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "홈 화면에 업무 점 표시",
   "showWorkAppDotOnHomeSubtitle": "고정된 홈 화면 앱에 업무 프로필 점 표시",
   "hidePersonalWhenWorkActive": "업무 외 앱 표시 안 함",
-  "hidePersonalWhenWorkActiveSubtitle": "업무 프로필이 일시 중지되면 업무 외 앱이 다시 나타납니다"
+  "hidePersonalWhenWorkActiveSubtitle": "업무 프로필이 일시 중지되면 업무 외 앱이 다시 나타납니다",
+  "sectionObsidianSync": "Obsidian 동기화",
+  "obsidianSyncEnabled": "Obsidian 볼트와 동기화",
+  "obsidianSyncEnabledSubtitle": "로컬 Obsidian 볼트의 tasks.md 읽기/쓰기",
+  "obsidianVaultPath": "볼트 경로",
+  "syncToVault": "볼트에 푸시",
+  "syncFromVault": "볼트에서 풀",
+  "syncSuccess": "동기화됨",
+  "syncError": "동기화 오류: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

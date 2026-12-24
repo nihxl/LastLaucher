@@ -51,6 +51,8 @@ class SettingsState extends ChangeNotifier {
   static const _extraCharKey = 'extra_char';
   static const _clearCompletedDailyKey = 'clear_completed_daily';
   static const _backgroundColorKey = 'background_color';
+  static const _obsidianSyncEnabledKey = 'obsidian_sync_enabled';
+  static const _obsidianVaultPathKey = 'obsidian_vault_path';
 
   /// Default background color: Lavender (#E6E6FA).
   static const int _defaultBackgroundColor = 0xFFE6E6FA;
@@ -84,6 +86,8 @@ class SettingsState extends ChangeNotifier {
   bool _savedQuickLaunchHintsFromAutoLaunch = false;
   bool _clearCompletedDaily = false;
   int _backgroundColor = _defaultBackgroundColor;
+  bool _obsidianSyncEnabled = false;
+  String _obsidianVaultPath = '/storage/shared/Documents/Obsidian/Test';
   ThemeMode get themeMode => _extraTheme ? ThemeMode.dark : _themeMode;
   bool get isExtra => _extraTheme;
   bool get autoKeyboard => _autoKeyboard;
@@ -108,6 +112,12 @@ class SettingsState extends ChangeNotifier {
   bool get quickLaunchHints => _quickLaunchHints;
   bool get extraChar => _extraChar;
   bool get clearCompletedDaily => _clearCompletedDaily;
+
+  /// Whether Obsidian vault sync is enabled.
+  bool get obsidianSyncEnabled => _obsidianSyncEnabled;
+
+  /// Path to the Obsidian vault folder (e.g. /storage/shared/Documents/Obsidian/Test).
+  String get obsidianVaultPath => _obsidianVaultPath;
 
   /// The user's chosen app background color. Defaults to Lavender.
   Color get backgroundColor => Color(_backgroundColor);
@@ -157,6 +167,10 @@ class SettingsState extends ChangeNotifier {
     _clearCompletedDaily = _prefs.getBool(_clearCompletedDailyKey) ?? false;
     _backgroundColor =
         _prefs.getInt(_backgroundColorKey) ?? _defaultBackgroundColor;
+    _obsidianSyncEnabled = _prefs.getBool(_obsidianSyncEnabledKey) ?? false;
+    _obsidianVaultPath =
+        _prefs.getString(_obsidianVaultPathKey) ??
+            '/storage/shared/Documents/Obsidian/Test';
   }
 
   Future<void> setTheme(String value) async {
@@ -357,11 +371,23 @@ class SettingsState extends ChangeNotifier {
     await _prefs.setBool(_clearCompletedDailyKey, enabled);
   }
 
+  Future<void> setObsidianSyncEnabled(bool enabled) async {
+    _obsidianSyncEnabled = enabled;
+    notifyListeners();
+    await _prefs.setBool(_obsidianSyncEnabledKey, enabled);
+  }
+
+  Future<void> setObsidianVaultPath(String path) async {
+    _obsidianVaultPath = path;
+    notifyListeners();
+    await _prefs.setString(_obsidianVaultPathKey, path);
+  }
+
   /// Persists the app's background color and triggers a theme rebuild
   /// (the color is applied via [ThemeData.scaffoldBackgroundColor] in
   /// `app.dart`, which is only rebuilt on [themeNotifier] ticks).
   Future<void> setBackgroundColor(Color color) async {
-    final value = color.toARGB32();
+    final value = color.value;
     _backgroundColor = value;
     notifyListeners();
     themeNotifier.value++;

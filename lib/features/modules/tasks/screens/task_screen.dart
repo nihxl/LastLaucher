@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/shared/widgets/search_field.dart';
+import 'package:last_launcher/shared/data/obsidian_sync_service.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
 import 'package:last_launcher/features/modules/tasks/task.dart';
 import 'package:last_launcher/features/modules/tasks/task_state.dart';
@@ -38,6 +39,9 @@ class TaskScreenState extends State<TaskScreen> {
   final _focusNode = FocusNode();
   final _scrollController = ScrollController();
   double _cumulativeOverscroll = 0;
+  final _syncService = ObsidianSyncService();
+  bool _isSyncing = false;
+  String? _syncStatus; // null = never synced, 'ok' / 'error:<msg>'
 
   late final Listenable _mergedState = Listenable.merge([
     widget.taskState,
@@ -135,6 +139,62 @@ class TaskScreenState extends State<TaskScreen> {
     _focusNode.requestFocus();
   }
 
+  Future<void> _syncToVault() async {
+    final settings = widget.settingsState;
+    if (!settings.obsidianSyncEnabled) return;
+    final hasPerm = await _syncService.hasStoragePermission();
+    if (!hasPerm) {
+      final granted = await _syncService.requestStoragePermission();
+      if (!granted) {
+        setState(() => _syncStatus = 'error:storage_permission_denied');
+        return;
+      }
+    }
+    setState(() {
+      _isSyncing = true;
+      _syncStatus = null;
+    });
+    try {
+      await _syncService.writeTasks(
+        settings.obsidianVaultPath,
+        widget.taskState.tasks,
+      );
+      if (mounted) setState(() => _syncStatus = 'ok');
+    } catch (e) {
+      if (mounted) setState(() => _syncStatus = 'error:${e.toString()}');
+    } finally {
+      if (mounted) setState(() => _isSyncing = false);
+    }
+  }
+
+  Future<void> _syncFromVault() async {
+    final settings = widget.settingsState;
+    if (!settings.obsidianSyncEnabled) return;
+    final hasPerm = await _syncService.hasStoragePermission();
+    if (!hasPerm) {
+      final granted = await _syncService.requestStoragePermission();
+      if (!granted) {
+        setState(() => _syncStatus = 'error:storage_permission_denied');
+        return;
+      }
+    }
+    setState(() {
+      _isSyncing = true;
+      _syncStatus = null;
+    });
+    try {
+      final vaultTasks = await _syncService.readTasks(
+        settings.obsidianVaultPath,
+      );
+      await widget.taskState.replaceTasks(vaultTasks);
+      if (mounted) setState(() => _syncStatus = 'ok');
+    } catch (e) {
+      if (mounted) setState(() => _syncStatus = 'error:${e.toString()}');
+    } finally {
+      if (mounted) setState(() => _isSyncing = false);
+    }
+  }
+
   void _completeTask(Task task) {
     if (!task.done && widget.settingsState.removeOnComplete) {
       widget.taskState.removeTask(task.id);
@@ -228,8 +288,27 @@ class TaskScreenState extends State<TaskScreen> {
     );
   }
 
+  Widget _syncButton({
+    required BuildContext context,
+    required AppLocalizations l10n,
+    required IconData icon,
+    required String label,
+    required VoidCallback? onPressed,
+  }) {
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 18),
+      label: Text(label, style: const TextStyle(fontSize: 13)),
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+        minimumSize: Size.zero,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Column(
@@ -246,6 +325,52 @@ class TaskScreenState extends State<TaskScreen> {
             focusNode: _focusNode,
             onSubmit: _onSubmit,
           ),
+          if (widget.settingsState.obsidianSyncEnabled) ...[
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _syncButton(
+                      context: context,
+                      l10n: l10n,
+                      icon: Icons.cloud_upload,
+                      label: l10n.syncToVault,
+                      onPressed: _isSyncing ? null : _syncToVault,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _syncButton(
+                      context: context,
+                      l10n: l10n,
+                      icon: Icons.cloud_download,
+                      label: l10n.syncFromVault,
+                      onPressed: _isSyncing ? null : _syncFromVault,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (_syncStatus != null) ...[
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  _syncStatus!.startsWith('error:')
+                      ? l10n.syncError(_syncStatus!.substring('error:'.length))
+                      : l10n.syncSuccess,
+                  style: TextStyle(
+                    color: _syncStatus!.startsWith('error:')
+                        ? Theme.of(context).colorScheme.error
+                        : Theme.of(context).colorScheme.primary,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
+          ],
           Expanded(
             child: ListenableBuilder(
               listenable: _mergedState,
@@ -379,7 +504,7 @@ class _SwipeToDismissState extends State<_SwipeToDismiss>
     _snapBack =
         AnimationController(
           vsync: this,
-          duration: const Duration(milliseconds: 150),
+          duration: Duration.zero,
         )..addListener(() {
           final t = Curves.easeOut.transform(_snapBack.value);
           setState(() => _progress = _snapFrom * (1 - t));

@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -75,22 +73,19 @@ class AppLocalizationsNl extends AppLocalizations {
   String get hidePinnedApps => 'Vastgemaakte apps verbergen';
 
   @override
-  String get hidePinnedAppsSubtitle =>
-      'Verberg vastgemaakte apps in de app-lade';
+  String get hidePinnedAppsSubtitle => 'Verberg vastgemaakte apps in de app-lade';
 
   @override
   String get includeHiddenInSearch => 'Verborgen in zoekresultaten';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'Laat zoeken ook verborgen apps vinden';
+  String get includeHiddenInSearchSubtitle => 'Laat zoeken ook verborgen apps vinden';
 
   @override
   String get matchOriginalName => 'Originele naam matchen';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Hernoemde apps vinden op hun originele naam';
+  String get matchOriginalNameSubtitle => 'Hernoemde apps vinden op hun originele naam';
 
   @override
   String get hiddenApps => 'Verborgen apps';
@@ -119,26 +114,22 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lockLayout => 'Lay-out vergrendelen';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Vastmaken en lang indrukken op startscherm uitschakelen';
+  String get lockLayoutSubtitle => 'Vastmaken en lang indrukken op startscherm uitschakelen';
 
   @override
   String get doubleTapToSleep => 'Dubbeltikken om te slapen';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Vereist toegankelijkheidsservice ingeschakeld in systeeminstellingen';
+  String get doubleTapToSleepSubtitle => 'Vereist toegankelijkheidsservice ingeschakeld in systeeminstellingen';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Instellen als standaard startscherm-app';
@@ -150,19 +141,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get searchOnlyMode => 'Alleen zoeken';
 
   @override
-  String get searchOnlyModeSubtitle =>
-      'Appnamen verbergen, zoeken om te starten';
+  String get searchOnlyModeSubtitle => 'Appnamen verbergen, zoeken om te starten';
 
   @override
   String get autoShowKeyboard => 'Toetsenbord tonen';
 
   @override
-  String get autoShowKeyboardAppsSubtitle =>
-      'Toetsenbord openen wanneer lade opent';
+  String get autoShowKeyboardAppsSubtitle => 'Toetsenbord openen wanneer lade opent';
 
   @override
-  String get autoShowKeyboardTasksSubtitle =>
-      'Toetsenbord openen wanneer taken opent';
+  String get autoShowKeyboardTasksSubtitle => 'Toetsenbord openen wanneer taken opent';
 
   @override
   String get autoLaunchOnMatch => 'Automatisch starten bij overeenkomst';
@@ -174,15 +162,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get quickLaunchHints => 'Snelle start aanwijzingen';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Markeer kortste unieke tekens om te starten';
+  String get quickLaunchHintsSubtitle => 'Markeer kortste unieke tekens om te starten';
 
   @override
   String get extraChar => 'Extra teken';
 
   @override
-  String get extraCharSubtitle =>
-      'Een extra teken nodig voor automatisch starten';
+  String get extraCharSubtitle => 'Een extra teken nodig voor automatisch starten';
 
   @override
   String get panelTasks => 'taken';
@@ -191,15 +177,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get removeOnComplete => 'Verwijderen bij voltooiing';
 
   @override
-  String get removeOnCompleteSubtitle =>
-      'Taken verwijderen wanneer ze zijn afgerond';
+  String get removeOnCompleteSubtitle => 'Taken verwijderen wanneer ze zijn afgerond';
 
   @override
   String get clearCompletedDaily => 'Voltooide dagelijks wissen';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Voltooide taken aan het einde van de dag verwijderen';
+  String get clearCompletedDailySubtitle => 'Voltooide taken aan het einde van de dag verwijderen';
 
   @override
   String get donate => 'Doneren';
@@ -305,23 +289,46 @@ class AppLocalizationsNl extends AppLocalizations {
   String get showWorkAppDot => 'Werkprofiel stip tonen';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Toon een kleine stip voor werkprofielapps';
+  String get showWorkAppDotSubtitle => 'Toon een kleine stip voor werkprofielapps';
 
   @override
   String get showWorkAppDotOnHome => 'Werkstip op startscherm tonen';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Toon werkprofielstip bij vastgezette apps op het startscherm';
+  String get showWorkAppDotOnHomeSubtitle => 'Toon werkprofielstip bij vastgezette apps op het startscherm';
 
   @override
   String get hidePersonalWhenWorkActive => 'Toon geen niet-werk apps';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'Niet-werk apps verschijnen weer wanneer het werkprofiel wordt gepauzeerd';
+  String get hidePersonalWhenWorkActiveSubtitle => 'Niet-werk apps verschijnen weer wanneer het werkprofiel wordt gepauzeerd';
 
   @override
   String get homeScreenFull => 'Startscherm is vol';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian-synchronisatie';
+
+  @override
+  String get obsidianSyncEnabled => 'Synchroniseer met Obsidian-kluis';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Lees/schrijf tasks.md in je lokale Obsidian-kluis';
+
+  @override
+  String get obsidianVaultPath => 'Kluispad';
+
+  @override
+  String get syncToVault => 'Naar kluis pushen';
+
+  @override
+  String get syncFromVault => 'Uit kluis halen';
+
+  @override
+  String get syncSuccess => 'Gesynchroniseerd';
+
+  @override
+  String syncError(String error) {
+    return 'Sync-fout: $error';
+  }
 }

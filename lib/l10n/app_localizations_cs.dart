@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -75,8 +73,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get hidePinnedApps => 'Skrýt připnuté aplikace';
 
   @override
-  String get hidePinnedAppsSubtitle =>
-      'Skrýt připnuté aplikace z šuplíku aplikací';
+  String get hidePinnedAppsSubtitle => 'Skrýt připnuté aplikace z šuplíku aplikací';
 
   @override
   String get includeHiddenInSearch => 'Zahrnout skryté do vyhledávání';
@@ -88,8 +85,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchOriginalName => 'Odpovídat původnímu názvu';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'Hledat přejmenované aplikace podle jejich původního názvu';
+  String get matchOriginalNameSubtitle => 'Hledat přejmenované aplikace podle jejich původního názvu';
 
   @override
   String get hiddenApps => 'Skryté aplikace';
@@ -118,26 +114,22 @@ class AppLocalizationsCs extends AppLocalizations {
   String get lockLayout => 'Uzamknout rozložení';
 
   @override
-  String get lockLayoutSubtitle =>
-      'Zakázat připínání a dlouhé stisknutí na domovské obrazovce';
+  String get lockLayoutSubtitle => 'Zakázat připínání a dlouhé stisknutí na domovské obrazovce';
 
   @override
   String get doubleTapToSleep => 'Dvojitým klepnutím uspat';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'Vyžaduje službu usnadnění povolenou v nastavení systému';
+  String get doubleTapToSleepSubtitle => 'Vyžaduje službu usnadnění povolenou v nastavení systému';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'Nastavit jako výchozí domovskou aplikaci';
@@ -149,40 +141,34 @@ class AppLocalizationsCs extends AppLocalizations {
   String get searchOnlyMode => 'Pouze hledání';
 
   @override
-  String get searchOnlyModeSubtitle =>
-      'Skrýt názvy aplikací, spustit vyhledáváním';
+  String get searchOnlyModeSubtitle => 'Skrýt názvy aplikací, spustit vyhledáváním';
 
   @override
   String get autoShowKeyboard => 'Zobrazit klávesnici';
 
   @override
-  String get autoShowKeyboardAppsSubtitle =>
-      'Otevřít klávesnici při otevření zásuvky';
+  String get autoShowKeyboardAppsSubtitle => 'Otevřít klávesnici při otevření zásuvky';
 
   @override
-  String get autoShowKeyboardTasksSubtitle =>
-      'Otevřít klávesnici při otevření úkolů';
+  String get autoShowKeyboardTasksSubtitle => 'Otevřít klávesnici při otevření úkolů';
 
   @override
   String get autoLaunchOnMatch => 'Automatické spuštění při shodě';
 
   @override
-  String get autoLaunchOnMatchSubtitle =>
-      'Spustit, když odpovídá jedna aplikace';
+  String get autoLaunchOnMatchSubtitle => 'Spustit, když odpovídá jedna aplikace';
 
   @override
   String get quickLaunchHints => 'Rychlé nápovědy';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'Zvýraznit nejkratší jedinečné znaky pro spuštění';
+  String get quickLaunchHintsSubtitle => 'Zvýraznit nejkratší jedinečné znaky pro spuštění';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'úkoly';
@@ -191,15 +177,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get removeOnComplete => 'Odstranit po dokončení';
 
   @override
-  String get removeOnCompleteSubtitle =>
-      'Odstranit úkoly po označení jako hotové';
+  String get removeOnCompleteSubtitle => 'Odstranit úkoly po označení jako hotové';
 
   @override
   String get clearCompletedDaily => 'Denně mazat dokončené';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'Odstranit dokončené úkoly na konci dne';
+  String get clearCompletedDailySubtitle => 'Odstranit dokončené úkoly na konci dne';
 
   @override
   String get donate => 'Přispět';
@@ -305,23 +289,46 @@ class AppLocalizationsCs extends AppLocalizations {
   String get showWorkAppDot => 'Tečka pracovního profilu';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'Zobrazit malou tečku před aplikacemi z pracovního profilu';
+  String get showWorkAppDotSubtitle => 'Zobrazit malou tečku před aplikacemi z pracovního profilu';
 
   @override
   String get showWorkAppDotOnHome => 'Zobrazit tečku na domovské obrazovce';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'Zobrazit tečku pracovního profilu u připnutých aplikací na domovské obrazovce';
+  String get showWorkAppDotOnHomeSubtitle => 'Zobrazit tečku pracovního profilu u připnutých aplikací na domovské obrazovce';
 
   @override
   String get hidePersonalWhenWorkActive => 'Nezobrazovat osobní aplikace';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'Osobní aplikace se znovu zobrazí po pozastavení pracovního profilu';
+  String get hidePersonalWhenWorkActiveSubtitle => 'Osobní aplikace se znovu zobrazí po pozastavení pracovního profilu';
 
   @override
   String get homeScreenFull => 'Domovská obrazovka je plná';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian sync';
+
+  @override
+  String get obsidianSyncEnabled => 'Synchronizovat s trezorem Obsidianu';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'Číst/zapisovat tasks.md do vašeho místního trezoru Obsidian';
+
+  @override
+  String get obsidianVaultPath => 'Cesta k trezoru';
+
+  @override
+  String get syncToVault => 'Nahrát do trezoru';
+
+  @override
+  String get syncFromVault => 'Stáhnout z trezoru';
+
+  @override
+  String get syncSuccess => 'Synchronizováno';
+
+  @override
+  String syncError(String error) {
+    return 'Chyba synchronizace: $error';
+  }
 }

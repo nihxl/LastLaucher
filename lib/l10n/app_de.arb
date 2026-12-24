@@ -104,5 +104,18 @@
   "showWorkAppDotOnHome": "Punkt auf dem Startbildschirm anzeigen",
   "showWorkAppDotOnHomeSubtitle": "Arbeitsprofil-Punkt bei angehefteten Apps auf dem Startbildschirm anzeigen",
   "hidePersonalWhenWorkActive": "Private Apps ausblenden",
-  "hidePersonalWhenWorkActiveSubtitle": "Private Apps werden wieder angezeigt, wenn das Arbeitsprofil pausiert wird"
+  "hidePersonalWhenWorkActiveSubtitle": "Private Apps werden wieder angezeigt, wenn das Arbeitsprofil pausiert wird",
+  "sectionObsidianSync": "Obsidian-Synchronisation",
+  "obsidianSyncEnabled": "Mit Obsidian-Tresor synchronisieren",
+  "obsidianSyncEnabledSubtitle": "tasks.md in Ihrem lokalen Obsidian-Tresor lesen/schreiben",
+  "obsidianVaultPath": "Tresorpfad",
+  "syncToVault": "In Tresor hochladen",
+  "syncFromVault": "Aus Tresor herunterladen",
+  "syncSuccess": "Synchronisiert",
+  "syncError": "Sync-Fehler: {error}",
+  "@syncError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  }
 }

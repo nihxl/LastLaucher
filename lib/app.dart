@@ -9,11 +9,24 @@ import 'package:last_launcher/features/modules/tasks/task_state.dart';
 import 'package:last_launcher/shared/data/app_channel.dart';
 import 'package:last_launcher/shared/widgets/scanline_overlay.dart';
 
+// Cache for ThemeData objects so the three theme variants (light/dark/extra)
+// aren't rebuilt on every themeNotifier tick. Keyed by brightness + background
+// color + extra flag.
+final Map<String, ThemeData> _themeCache = {};
+
+String _themeCacheKey(Brightness brightness, Color backgroundColor, bool extra) {
+  return '${brightness.index}|${backgroundColor.value}|$extra';
+}
+
 ThemeData _buildTheme(
   Brightness brightness, {
   required Color backgroundColor,
   bool extra = false,
 }) {
+  final cacheKey = _themeCacheKey(brightness, backgroundColor, extra);
+  final cached = _themeCache[cacheKey];
+  if (cached != null) return cached;
+
   final isDark = brightness == Brightness.dark;
   final textColor = isDark ? Colors.white : Colors.black;
   final glowColor = isDark ? Colors.white : Colors.black;
@@ -66,7 +79,7 @@ ThemeData _buildTheme(
     labelSmall: applied.labelSmall?.copyWith(shadows: shadows),
   );
 
-  return ThemeData(
+  final result = ThemeData(
     colorScheme: colorScheme,
     textTheme: textTheme,
     // Was: colorScheme.surface (hardcoded pitch-black in dark mode).
@@ -91,7 +104,6 @@ ThemeData _buildTheme(
     bottomSheetTheme: const BottomSheetThemeData(
       shape: RoundedRectangleBorder(),
     ),
-    dialogTheme: const DialogThemeData(shape: RoundedRectangleBorder()),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
         borderRadius: BorderRadius.zero,
@@ -129,6 +141,8 @@ ThemeData _buildTheme(
     ),
     dividerTheme: const DividerThemeData(space: 0, thickness: 0),
   );
+  _themeCache[cacheKey] = result;
+  return result;
 }
 
 class LastLauncherApp extends StatefulWidget {

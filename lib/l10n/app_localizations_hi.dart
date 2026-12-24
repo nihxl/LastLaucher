@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -81,15 +79,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get includeHiddenInSearch => 'खोज में छुपे शामिल करें';
 
   @override
-  String get includeHiddenInSearchSubtitle =>
-      'खोज को छुपे ऐप्स से मिलान करने दें';
+  String get includeHiddenInSearchSubtitle => 'खोज को छुपे ऐप्स से मिलान करने दें';
 
   @override
   String get matchOriginalName => 'मूल नाम से मिलान करें';
 
   @override
-  String get matchOriginalNameSubtitle =>
-      'नाम बदली गई ऐप्स को उनके मूल नाम से खोजें';
+  String get matchOriginalNameSubtitle => 'नाम बदली गई ऐप्स को उनके मूल नाम से खोजें';
 
   @override
   String get hiddenApps => 'छुपे हुए ऐप्स';
@@ -118,26 +114,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lockLayout => 'लेआउट लॉक करें';
 
   @override
-  String get lockLayoutSubtitle =>
-      'होम स्क्रीन पर पिन करना और लंबा दबाना अक्षम करें';
+  String get lockLayoutSubtitle => 'होम स्क्रीन पर पिन करना और लंबा दबाना अक्षम करें';
 
   @override
   String get doubleTapToSleep => 'सोने के लिए डबल टैप करें';
 
   @override
-  String get doubleTapToSleepSubtitle =>
-      'सिस्टम सेटिंग्स में एक्सेसिबिलिटी सेवा सक्षम होनी चाहिए';
+  String get doubleTapToSleepSubtitle => 'सिस्टम सेटिंग्स में एक्सेसिबिलिटी सेवा सक्षम होनी चाहिए';
 
   @override
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => 'डिफ़ॉल्ट होम ऐप के रूप में सेट करें';
@@ -170,15 +162,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickLaunchHints => 'त्वरित लॉन्च संकेत';
 
   @override
-  String get quickLaunchHintsSubtitle =>
-      'लॉन्च करने के लिए सबसे छोटे अद्वितीय अक्षरों को हाइलाइट करें';
+  String get quickLaunchHintsSubtitle => 'लॉन्च करने के लिए सबसे छोटे अद्वितीय अक्षरों को हाइलाइट करें';
 
   @override
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => 'कार्य';
@@ -193,8 +183,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get clearCompletedDaily => 'रोज़ाना पूर्ण कार्य हटाएँ';
 
   @override
-  String get clearCompletedDailySubtitle =>
-      'दिन के अंत में पूर्ण कार्य हटा दें';
+  String get clearCompletedDailySubtitle => 'दिन के अंत में पूर्ण कार्य हटा दें';
 
   @override
   String get donate => 'दान करें';
@@ -300,23 +289,46 @@ class AppLocalizationsHi extends AppLocalizations {
   String get showWorkAppDot => 'कार्य प्रोफ़ाइल बिंदु दिखाएं';
 
   @override
-  String get showWorkAppDotSubtitle =>
-      'कार्य प्रोफ़ाइल ऐप्स के सामने एक छोटा बिंदु दिखाएं';
+  String get showWorkAppDotSubtitle => 'कार्य प्रोफ़ाइल ऐप्स के सामने एक छोटा बिंदु दिखाएं';
 
   @override
   String get showWorkAppDotOnHome => 'होम स्क्रीन पर कार्य बिंदु दिखाएं';
 
   @override
-  String get showWorkAppDotOnHomeSubtitle =>
-      'पिन की गई होम स्क्रीन ऐप्स पर कार्य प्रोफ़ाइल बिंदु दिखाएं';
+  String get showWorkAppDotOnHomeSubtitle => 'पिन की गई होम स्क्रीन ऐप्स पर कार्य प्रोफ़ाइल बिंदु दिखाएं';
 
   @override
   String get hidePersonalWhenWorkActive => 'गैर-कार्य ऐप्स न दिखाएं';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      'कार्य प्रोफ़ाइल रुकने पर गैर-कार्य ऐप्स फिर से दिखाई देंगे';
+  String get hidePersonalWhenWorkActiveSubtitle => 'कार्य प्रोफ़ाइल रुकने पर गैर-कार्य ऐप्स फिर से दिखाई देंगे';
 
   @override
   String get homeScreenFull => 'होम स्क्रीन भर गई है';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian सिंक';
+
+  @override
+  String get obsidianSyncEnabled => 'Obsidian वॉल्ट के साथ सिंक करें';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => 'अपने स्थानीय Obsidian वॉल्ट में tasks.md पढ़ें/लिखें';
+
+  @override
+  String get obsidianVaultPath => 'वॉल्ट पथ';
+
+  @override
+  String get syncToVault => 'वॉल्ट पर पुश करें';
+
+  @override
+  String get syncFromVault => 'वॉल्ट से खींचें';
+
+  @override
+  String get syncSuccess => 'सिंक किया गया';
+
+  @override
+  String syncError(String error) {
+    return 'सिंक त्रुटि: $error';
+  }
 }

@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -128,12 +126,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get doubleTapToSleepDialogTitle => 'Turn on accessibility service';
 
   @override
-  String get doubleTapToSleepDialog =>
-      'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
+  String get doubleTapToSleepDialog => 'This uses the AccessibilityService API to lock the screen when you double-tap. It does nothing else. You will be redirected to system settings to turn it on.';
 
   @override
-  String get doubleTapToSleepPrivacy =>
-      'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
+  String get doubleTapToSleepPrivacy => 'We do not collect, store, or share any personal or sensitive user data through the AccessibilityService API.';
 
   @override
   String get setAsDefault => '기본 홈 앱으로 설정';
@@ -172,8 +168,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get extraChar => 'Extra character';
 
   @override
-  String get extraCharSubtitle =>
-      'Require an extra character before auto-launch';
+  String get extraCharSubtitle => 'Require an extra character before auto-launch';
 
   @override
   String get panelTasks => '할 일';
@@ -306,9 +301,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hidePersonalWhenWorkActive => '업무 외 앱 표시 안 함';
 
   @override
-  String get hidePersonalWhenWorkActiveSubtitle =>
-      '업무 프로필이 일시 중지되면 업무 외 앱이 다시 나타납니다';
+  String get hidePersonalWhenWorkActiveSubtitle => '업무 프로필이 일시 중지되면 업무 외 앱이 다시 나타납니다';
 
   @override
   String get homeScreenFull => '홈 화면이 가득 찼습니다';
+
+  @override
+  String get sectionObsidianSync => 'Obsidian 동기화';
+
+  @override
+  String get obsidianSyncEnabled => 'Obsidian 볼트와 동기화';
+
+  @override
+  String get obsidianSyncEnabledSubtitle => '로컬 Obsidian 볼트의 tasks.md 읽기/쓰기';
+
+  @override
+  String get obsidianVaultPath => '볼트 경로';
+
+  @override
+  String get syncToVault => '볼트에 푸시';
+
+  @override
+  String get syncFromVault => '볼트에서 풀';
+
+  @override
+  String get syncSuccess => '동기화됨';
+
+  @override
+  String syncError(String error) {
+    return '동기화 오류: $error';
+  }
 }
