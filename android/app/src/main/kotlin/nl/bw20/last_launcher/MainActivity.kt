@@ -1,6 +1,7 @@
 package nl.bw20.last_launcher
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -10,7 +11,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
-import android.provider.DocumentsContract
 import android.provider.Settings
 import android.view.View
 import android.view.WindowInsets
@@ -38,9 +38,6 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Window theme already sets windowTranslucentStatus / windowTranslucentNavigation.
-        // Combined with FLAG_LAYOUT_NO_LIMITS the window owns the bar regions visually,
-        // so there is no transient reveal or contrast scrim when bars are hidden.
         @Suppress("DEPRECATION")
         window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -51,9 +48,6 @@ class MainActivity : FlutterActivity() {
         window.statusBarColor = Color.TRANSPARENT
         @Suppress("DEPRECATION")
         window.navigationBarColor = Color.TRANSPARENT
-        // Re-hide system bars whenever they reappear (soft IME dismiss, OEM
-        // overlays, etc). Predictive back is disabled at the manifest level
-        // so the back gesture never reveals bars to begin with.
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, insets ->
             if (fullscreenEnabled &&
                 !isFinishing &&
@@ -78,8 +72,6 @@ class MainActivity : FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.action == Intent.ACTION_APPLICATION_PREFERENCES) {
-            // Set a fallback flag in case Flutter's handler isn't attached yet;
-            // clear it once Dart acknowledges the direct invoke.
             pendingOpenSettings = true
             methodChannel?.invokeMethod(
                 "openSettings",
@@ -175,7 +167,16 @@ class MainActivity : FlutterActivity() {
                     pendingFolderPick = result
                     val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
                     intent.addCategory(Intent.CATEGORY_OPENABLE)
-                    this@MainActivity.startActivityForResult(intent, REQUEST_PICK_FOLDER)
+                    try {
+                        this@MainActivity.startActivityForResult(intent, REQUEST_PICK_FOLDER)
+                    } catch (e: ActivityNotFoundException) {
+                        pendingFolderPick?.error(
+                            "NO_FILE_PICKER",
+                            "No file picker app available to select a folder. Please install a file manager app.",
+                            null,
+                        )
+                        pendingFolderPick = null
+                    }
                 }
                 "readVaultFile" -> {
                     val folderUriString = call.argument<String>("folderUri")
@@ -214,7 +215,11 @@ class MainActivity : FlutterActivity() {
                             val lastLauncherDir =
                                 documentFile?.findFile("LastLauncher") ?: documentFile?.createDirectory("LastLauncher")
                             val file = lastLauncherDir?.findFile(fileName) ?: lastLauncherDir?.createFile("text/markdown", fileName)
-                            val outputStream = contentResolver.openOutputStream(file!!.uri, "w")
+                            if (file == null || file.uri == null) {
+                                result.error("WRITE_FAILED", "Could not create or access file", null)
+                                return@setMethodCallHandler
+                            }
+                            val outputStream = contentResolver.openOutputStream(file.uri, "w")
                             outputStream?.use { it.write(content.toByteArray()) }
                             result.success(null)
                         } catch (e: Exception) {
@@ -228,7 +233,6 @@ class MainActivity : FlutterActivity() {
             }
         }
 
-        // Capture any cold-start pending action for Flutter to consume.
         if (intent?.action == Intent.ACTION_APPLICATION_PREFERENCES) {
             pendingOpenSettings = true
         }
@@ -236,13 +240,17 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_PICK_FOLDER) {
+        if (requestCode == REQUEST_PICK_FOLDER && pendingFolderPick != null) {
             if (resultCode == Activity.RESULT_OK && data?.data != null) {
                 val uri = data.data
                 pendingFolderPick?.success(uri.toString())
                 pendingFolderPick = null
             } else {
-                pendingFolderPick?.error("USER_CANCELLED", "User cancelled folder selection", null)
+                pendingFolderPick?.error(
+                    "USER_CANCELLED",
+                    "User cancelled folder selection or no folder was selected",
+                    null,
+                )
                 pendingFolderPick = null
             }
         }
@@ -330,7 +338,6 @@ class MainActivity : FlutterActivity() {
             }
             return
         }
-        // Personal profile
         val intent = packageManager.getLaunchIntentForPackage(targetPackageName)
         if (intent != null) {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -339,7 +346,6 @@ class MainActivity : FlutterActivity() {
             overridePendingTransition(0, 0)
             return
         }
-        // Work-only fallback for pinned apps (which lack isWorkApp)
         val launcherApps = getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps?
         if (launcherApps == null) return
         val userManager = getSystemService(Context.USER_SERVICE) as UserManager?
@@ -380,16 +386,11 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun requestDefaultLauncher() {
-        // ROLE_HOME is declared requestable=false in the platform role config,
-        // so RoleManager.createRequestRoleIntent(ROLE_HOME) opens an activity
-        // that finishes immediately. ACTION_HOME_SETTINGS reliably opens the
-        // system "Default home app" picker on every Android version.
         val intent = Intent(Settings.ACTION_HOME_SETTINGS)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             startActivity(intent)
         } catch (_: Exception) {
-            // No-op if the device exposes no home-app settings screen.
         }
     }
 
@@ -401,11 +402,9 @@ class MainActivity : FlutterActivity() {
     private fun expandQuickSettings() {
         val statusBarService = getSystemService("statusbar") ?: return
         val clazz = statusBarService.javaClass
-
         try {
             clazz.getMethod("expandNotificationsPanel").invoke(statusBarService)
         } catch (_: Exception) {
-            // Silently fail
         }
     }
 }
