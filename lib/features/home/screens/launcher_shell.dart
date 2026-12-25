@@ -111,6 +111,7 @@ class _LauncherShellState extends State<LauncherShell>
           settingsState: widget.settingsState,
           appListState: widget.appListState,
           homeState: widget.homeState,
+          taskState: widget.taskState,
           appChannel: widget.appChannel,
         ),
         transitionDuration: Duration.zero,
@@ -436,6 +437,7 @@ class _LauncherShellState extends State<LauncherShell>
       LauncherModuleProps(
         taskState: widget.taskState,
         settingsState: widget.settingsState,
+        appChannel: widget.appChannel,
         isVisible: isVisible,
         scrollLocked: _isDraggingPage,
         swipeRight: isLeftSide,

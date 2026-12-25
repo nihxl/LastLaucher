@@ -1,5 +1,6 @@
 package nl.bw20.last_launcher
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -9,12 +10,14 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.documentfile.provider.DocumentFile
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -24,6 +27,10 @@ class MainActivity : FlutterActivity() {
     private var methodChannel: MethodChannel? = null
     private var pendingOpenSettings = false
     private var fullscreenEnabled = false
+    private var pendingFolderPick: MethodChannel.Result? = null
+    companion object {
+        const val REQUEST_PICK_FOLDER = 1001
+    }
 
     // ------------------------------------------------------------------
     // Lifecycle
@@ -164,6 +171,59 @@ class MainActivity : FlutterActivity() {
                     requestDefaultLauncher()
                     result.success(null)
                 }
+                "pickVaultFolder" -> {
+                    pendingFolderPick = result
+                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                    intent.addCategory(Intent.CATEGORY_OPENABLE)
+                    this@MainActivity.startActivityForResult(intent, REQUEST_PICK_FOLDER)
+                }
+                "readVaultFile" -> {
+                    val folderUriString = call.argument<String>("folderUri")
+                    val fileName = call.argument<String>("fileName") ?: "Tasks.md"
+                    if (folderUriString != null) {
+                        try {
+                            val folderUri = Uri.parse(folderUriString)
+                            val documentFile =
+                                DocumentFile.fromTreeUri(this@MainActivity, folderUri)
+                            val lastLauncherDir =
+                                documentFile?.findFile("LastLauncher") ?: documentFile?.createDirectory("LastLauncher")
+                            val file = lastLauncherDir?.findFile(fileName)
+                            if (file == null || file.uri == null) {
+                                result.success("")
+                                return@setMethodCallHandler
+                            }
+                            val inputStream = contentResolver.openInputStream(file.uri)
+                            val content = inputStream?.use { it.bufferedReader().readText() } ?: ""
+                            result.success(content)
+                        } catch (e: Exception) {
+                            result.error("READ_FAILED", e.message ?: "Failed to read file", null)
+                        }
+                    } else {
+                        result.error("INVALID_ARGUMENT", "folderUri is required", null)
+                    }
+                }
+                "writeVaultFile" -> {
+                    val folderUriString = call.argument<String>("folderUri")
+                    val fileName = call.argument<String>("fileName") ?: "Tasks.md"
+                    val content = call.argument<String>("content") ?: ""
+                    if (folderUriString != null) {
+                        try {
+                            val folderUri = Uri.parse(folderUriString)
+                            val documentFile =
+                                DocumentFile.fromTreeUri(this@MainActivity, folderUri)
+                            val lastLauncherDir =
+                                documentFile?.findFile("LastLauncher") ?: documentFile?.createDirectory("LastLauncher")
+                            val file = lastLauncherDir?.findFile(fileName) ?: lastLauncherDir?.createFile("text/markdown", fileName)
+                            val outputStream = contentResolver.openOutputStream(file!!.uri, "w")
+                            outputStream?.use { it.write(content.toByteArray()) }
+                            result.success(null)
+                        } catch (e: Exception) {
+                            result.error("WRITE_FAILED", e.message ?: "Failed to write file", null)
+                        }
+                    } else {
+                        result.error("INVALID_ARGUMENT", "folderUri is required", null)
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -171,6 +231,20 @@ class MainActivity : FlutterActivity() {
         // Capture any cold-start pending action for Flutter to consume.
         if (intent?.action == Intent.ACTION_APPLICATION_PREFERENCES) {
             pendingOpenSettings = true
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_PICK_FOLDER) {
+            if (resultCode == Activity.RESULT_OK && data?.data != null) {
+                val uri = data.data
+                pendingFolderPick?.success(uri.toString())
+                pendingFolderPick = null
+            } else {
+                pendingFolderPick?.error("USER_CANCELLED", "User cancelled folder selection", null)
+                pendingFolderPick = null
+            }
         }
     }
 

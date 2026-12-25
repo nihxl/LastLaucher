@@ -3,6 +3,7 @@ import 'package:last_launcher/features/modules/none_module.dart';
 import 'package:last_launcher/features/modules/tasks_module.dart';
 import 'package:last_launcher/features/modules/tasks/task_state.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
+import 'package:last_launcher/shared/data/app_channel.dart';
 
 /// A side panel that the user can pick for the left or right slot of home.
 ///
@@ -43,6 +44,7 @@ class LauncherModuleProps {
     required this.swipeRight,
     required this.onReorderStart,
     required this.onReorderEnd,
+    required this.appChannel,
   });
 
   final TaskState taskState;
@@ -52,6 +54,7 @@ class LauncherModuleProps {
   final bool swipeRight;
   final VoidCallback onReorderStart;
   final VoidCallback onReorderEnd;
+  final AppChannel appChannel;
 }
 
 /// Single source of truth for the list of selectable modules. Order here is

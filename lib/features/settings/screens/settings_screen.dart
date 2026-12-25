@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:last_launcher/features/app_drawer/app_list_state.dart';
 import 'package:last_launcher/features/home/home_state.dart';
 import 'package:last_launcher/features/modules/launcher_module.dart';
+import 'package:last_launcher/features/modules/tasks/task_state.dart';
 import 'package:last_launcher/features/settings/screens/about_screen.dart';
 import 'package:last_launcher/features/settings/screens/hidden_apps_screen.dart';
 import 'package:last_launcher/features/settings/screens/task_settings_screen.dart';
@@ -20,6 +21,7 @@ class SettingsScreen extends StatefulWidget {
     required this.settingsState,
     required this.appListState,
     required this.homeState,
+    required this.taskState,
     required this.appChannel,
     super.key,
   });
@@ -27,6 +29,7 @@ class SettingsScreen extends StatefulWidget {
   final SettingsState settingsState;
   final AppListState appListState;
   final HomeState homeState;
+  final TaskState taskState;
   final AppChannel appChannel;
 
   @override
@@ -137,7 +140,13 @@ class _SettingsScreenState extends State<SettingsScreen>
                       Navigator.of(context).push(
                         PageRouteBuilder<void>(
                           pageBuilder: (_, __, ___) =>
-                              TaskSettingsScreen(settingsState: settingsState),
+                              TaskSettingsScreen(
+                            settingsState: settingsState,
+                            taskState: widget.taskState,
+                            homeState: widget.homeState,
+                            appListState: widget.appListState,
+                            appChannel: appChannel,
+                          ),
                           transitionDuration: Duration.zero,
                           reverseTransitionDuration: Duration.zero,
                         ),

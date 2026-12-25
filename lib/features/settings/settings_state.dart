@@ -52,7 +52,7 @@ class SettingsState extends ChangeNotifier {
   static const _clearCompletedDailyKey = 'clear_completed_daily';
   static const _backgroundColorKey = 'background_color';
   static const _obsidianSyncEnabledKey = 'obsidian_sync_enabled';
-  static const _obsidianVaultPathKey = 'obsidian_vault_path';
+  static const _obsidianVaultUriKey = 'obsidian_vault_uri';
 
   /// Default background color: Lavender (#E6E6FA).
   static const int _defaultBackgroundColor = 0xFFE6E6FA;
@@ -87,7 +87,7 @@ class SettingsState extends ChangeNotifier {
   bool _clearCompletedDaily = false;
   int _backgroundColor = _defaultBackgroundColor;
   bool _obsidianSyncEnabled = false;
-  String _obsidianVaultPath = '/storage/shared/Documents/Obsidian/Test';
+  String _obsidianVaultUri = '';
   ThemeMode get themeMode => _extraTheme ? ThemeMode.dark : _themeMode;
   bool get isExtra => _extraTheme;
   bool get autoKeyboard => _autoKeyboard;
@@ -116,8 +116,9 @@ class SettingsState extends ChangeNotifier {
   /// Whether Obsidian vault sync is enabled.
   bool get obsidianSyncEnabled => _obsidianSyncEnabled;
 
-  /// Path to the Obsidian vault folder (e.g. /storage/shared/Documents/Obsidian/Test).
-  String get obsidianVaultPath => _obsidianVaultPath;
+  /// Folder URI selected by the user via the system document picker.
+  /// Empty string means no folder has been selected yet.
+  String get obsidianVaultUri => _obsidianVaultUri;
 
   /// The user's chosen app background color. Defaults to Lavender.
   Color get backgroundColor => Color(_backgroundColor);
@@ -168,9 +169,7 @@ class SettingsState extends ChangeNotifier {
     _backgroundColor =
         _prefs.getInt(_backgroundColorKey) ?? _defaultBackgroundColor;
     _obsidianSyncEnabled = _prefs.getBool(_obsidianSyncEnabledKey) ?? false;
-    _obsidianVaultPath =
-        _prefs.getString(_obsidianVaultPathKey) ??
-            '/storage/shared/Documents/Obsidian/Test';
+    _obsidianVaultUri = _prefs.getString(_obsidianVaultUriKey) ?? '';
   }
 
   Future<void> setTheme(String value) async {
@@ -377,10 +376,10 @@ class SettingsState extends ChangeNotifier {
     await _prefs.setBool(_obsidianSyncEnabledKey, enabled);
   }
 
-  Future<void> setObsidianVaultPath(String path) async {
-    _obsidianVaultPath = path;
+  Future<void> setObsidianVaultUri(String uri) async {
+    _obsidianVaultUri = uri;
     notifyListeners();
-    await _prefs.setString(_obsidianVaultPathKey, path);
+    await _prefs.setString(_obsidianVaultUriKey, uri);
   }
 
   /// Persists the app's background color and triggers a theme rebuild
@@ -392,5 +391,124 @@ class SettingsState extends ChangeNotifier {
     notifyListeners();
     themeNotifier.value++;
     await _prefs.setInt(_backgroundColorKey, value);
+  }
+
+  /// Serializes all settings to a JSON map for backup.
+  Map<String, dynamic> toJson() {
+    return {
+      'themeMode': themeValue,
+      'autoKeyboard': _autoKeyboard,
+      'autoKeyboardTasks': _autoKeyboardTasks,
+      'searchOnly': _searchOnly,
+      'autoLaunch': _autoLaunch,
+      'leftPanel': _leftPanel.id,
+      'rightPanel': _rightPanel.id,
+      'showHints': _showHints,
+      'showWorkAppDot': _showWorkAppDot,
+      'showWorkAppDotOnHome': _showWorkAppDotOnHome,
+      'hidePersonalWhenWorkActive': _hidePersonalWhenWorkActive,
+      'removeOnComplete': _removeOnComplete,
+      'hideStatusBar': _hideStatusBar,
+      'hidePinnedFromDrawer': _hidePinnedFromDrawer,
+      'includeHiddenInSearch': _includeHiddenInSearch,
+      'matchOriginalName': _matchOriginalName,
+      'locked': _locked,
+      'doubleTapToSleep': _doubleTapToSleep,
+      'quickLaunchHints': _quickLaunchHints,
+      'extraChar': _extraChar,
+      'clearCompletedDaily': _clearCompletedDaily,
+      'backgroundColor': _backgroundColor,
+      'obsidianSyncEnabled': _obsidianSyncEnabled,
+      'obsidianVaultUri': _obsidianVaultUri,
+    };
+  }
+
+  /// Restores all settings from a JSON map (used when restoring from backup).
+  ///
+  /// [version] is the backup format version, used for forward compatibility.
+  Future<void> fromJson(
+    Map<String, dynamic> json, {
+    int version = 1,
+  }) async {
+    final themeValue = json['themeMode'] as String?;
+    if (themeValue != null) {
+      _extraTheme = themeValue == 'extra';
+      _themeMode = switch (themeValue) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
+    }
+    _autoKeyboard = json['autoKeyboard'] as bool? ?? _autoKeyboard;
+    _autoKeyboardTasks = json['autoKeyboardTasks'] as bool? ?? _autoKeyboardTasks;
+    _searchOnly = json['searchOnly'] as bool? ?? _searchOnly;
+    _autoLaunch = json['autoLaunch'] as bool? ?? _autoLaunch;
+    final leftId = json['leftPanel'] as String?;
+    final rightId = json['rightPanel'] as String?;
+    if (leftId != null) {
+      _leftPanel = moduleById(leftId);
+    }
+    if (rightId != null) {
+      _rightPanel = moduleById(rightId);
+    }
+    _showHints = json['showHints'] as bool? ?? _showHints;
+    _showWorkAppDot = json['showWorkAppDot'] as bool? ?? _showWorkAppDot;
+    _showWorkAppDotOnHome =
+        json['showWorkAppDotOnHome'] as bool? ?? _showWorkAppDotOnHome;
+    _hidePersonalWhenWorkActive =
+        json['hidePersonalWhenWorkActive'] as bool? ??
+            _hidePersonalWhenWorkActive;
+    _removeOnComplete = json['removeOnComplete'] as bool? ?? _removeOnComplete;
+    _hideStatusBar = json['hideStatusBar'] as bool? ?? _hideStatusBar;
+    _hidePinnedFromDrawer =
+        json['hidePinnedFromDrawer'] as bool? ?? _hidePinnedFromDrawer;
+    _includeHiddenInSearch =
+        json['includeHiddenInSearch'] as bool? ?? _includeHiddenInSearch;
+    _matchOriginalName =
+        json['matchOriginalName'] as bool? ?? _matchOriginalName;
+    _locked = json['locked'] as bool? ?? _locked;
+    _doubleTapToSleep = json['doubleTapToSleep'] as bool? ?? _doubleTapToSleep;
+    _quickLaunchHints =
+        json['quickLaunchHints'] as bool? ?? _quickLaunchHints;
+    _extraChar = json['extraChar'] as bool? ?? _extraChar;
+    _clearCompletedDaily =
+        json['clearCompletedDaily'] as bool? ?? _clearCompletedDaily;
+    _backgroundColor =
+        json['backgroundColor'] as int? ?? _backgroundColor;
+    _obsidianSyncEnabled =
+        json['obsidianSyncEnabled'] as bool? ?? _obsidianSyncEnabled;
+    _obsidianVaultUri =
+        json['obsidianVaultUri'] as String? ?? _obsidianVaultUri;
+
+    notifyListeners();
+    themeNotifier.value++;
+
+    await _prefs.setString(_themeKey, themeValue ?? 'system');
+    await _prefs.setBool(_autoKeyboardKey, _autoKeyboard);
+    await _prefs.setBool(_autoKeyboardTasksKey, _autoKeyboardTasks);
+    await _prefs.setBool(_searchOnlyKey, _searchOnly);
+    await _prefs.setBool(_autoLaunchKey, _autoLaunch);
+    await _prefs.setString(_leftPanelKey, _leftPanel.id);
+    await _prefs.setString(_rightPanelKey, _rightPanel.id);
+    await _prefs.setBool(_showHintsKey, _showHints);
+    await _prefs.setBool(_showWorkAppDotKey, _showWorkAppDot);
+    await _prefs.setBool(
+        _showWorkAppDotOnHomeKey, _showWorkAppDotOnHome);
+    await _prefs.setBool(
+        _hidePersonalWhenWorkActiveKey, _hidePersonalWhenWorkActive);
+    await _prefs.setBool(_removeOnCompleteKey, _removeOnComplete);
+    await _prefs.setBool(_hideStatusBarKey, _hideStatusBar);
+    await _prefs.setBool(_hidePinnedFromDrawerKey, _hidePinnedFromDrawer);
+    await _prefs.setBool(
+        _includeHiddenInSearchKey, _includeHiddenInSearch);
+    await _prefs.setBool(_matchOriginalNameKey, _matchOriginalName);
+    await _prefs.setBool(_lockedKey, _locked);
+    await _prefs.setBool(_doubleTapToSleepKey, _doubleTapToSleep);
+    await _prefs.setBool(_quickLaunchHintsKey, _quickLaunchHints);
+    await _prefs.setBool(_extraCharKey, _extraChar);
+    await _prefs.setBool(_clearCompletedDailyKey, _clearCompletedDaily);
+    await _prefs.setInt(_backgroundColorKey, _backgroundColor);
+    await _prefs.setBool(_obsidianSyncEnabledKey, _obsidianSyncEnabled);
+    await _prefs.setString(_obsidianVaultUriKey, _obsidianVaultUri);
   }
 }

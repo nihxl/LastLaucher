@@ -80,3 +80,8 @@ android.applicationVariants.configureEach {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("androidx.activity:activity:1.8.2")
+}

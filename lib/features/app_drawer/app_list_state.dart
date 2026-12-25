@@ -368,4 +368,30 @@ class AppListState extends ChangeNotifier {
   Future<void> _saveHiddenApps() async {
     await _prefs.setString(_hiddenKey, jsonEncode(_hiddenApps.toList()));
   }
+
+  /// Serializes custom labels to a JSON map for backup.
+  Map<String, dynamic> toJson() {
+    return Map<String, dynamic>.from(_customLabels);
+  }
+
+  /// Serializes hidden apps to a JSON list for backup.
+  List<String> hiddenAppsJson() {
+    return _hiddenApps.toList();
+  }
+
+  /// Replaces custom labels from a JSON map (used when restoring from backup).
+  Future<void> fromJsonCustomLabels(Map<String, dynamic> json) async {
+    _customLabels.clear();
+    _customLabels.addAll(Map<String, String>.from(json));
+    notifyListeners();
+    await _saveCustomLabels();
+  }
+
+  /// Replaces hidden apps from a JSON list (used when restoring from backup).
+  Future<void> fromJsonHiddenApps(List<String> json) async {
+    _hiddenApps.clear();
+    _hiddenApps.addAll(json);
+    notifyListeners();
+    await _saveHiddenApps();
+  }
 }

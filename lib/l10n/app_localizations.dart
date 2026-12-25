@@ -725,11 +725,17 @@ abstract class AppLocalizations {
   /// **'Read/write tasks.md in your local Obsidian vault'**
   String get obsidianSyncEnabledSubtitle;
 
-  /// No description provided for @obsidianVaultPath.
+  /// No description provided for @obsidianVaultFolder.
   ///
   /// In en, this message translates to:
-  /// **'Vault path'**
-  String get obsidianVaultPath;
+  /// **'Vault folder'**
+  String get obsidianVaultFolder;
+
+  /// No description provided for @obsidianVaultFolderNotSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get obsidianVaultFolderNotSelected;
 
   /// No description provided for @syncToVault.
   ///
@@ -754,6 +760,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sync error: {error}'**
   String syncError(String error);
+
+  /// No description provided for @noFolderSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No vault folder selected'**
+  String get noFolderSelected;
+
+  /// No description provided for @sectionBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get sectionBackup;
+
+  /// No description provided for @backupSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup settings'**
+  String get backupSettings;
+
+  /// No description provided for @backupSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save pinned apps, tasks, and settings to vault'**
+  String get backupSettingsSubtitle;
+
+  /// No description provided for @backupSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSuccess;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup failed'**
+  String get backupFailed;
+
+  /// No description provided for @restoreSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore settings'**
+  String get restoreSettings;
+
+  /// No description provided for @restoreSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore pinned apps, tasks, and settings from vault'**
+  String get restoreSettingsSubtitle;
+
+  /// No description provided for @restoreSettingsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will replace your current settings, pinned apps, and tasks. Continue?'**
+  String get restoreSettingsConfirm;
+
+  /// No description provided for @restoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings restored'**
+  String get restoreSuccess;
+
+  /// No description provided for @noBackupFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup found in vault'**
+  String get noBackupFound;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

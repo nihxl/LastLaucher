@@ -1,71 +1,42 @@
-import 'dart:io';
-
 import 'package:last_launcher/features/modules/tasks/task.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:last_launcher/shared/data/app_channel.dart';
 
-/// Syncs tasks between Last Launcher and a local Obsidian vault.
+/// Syncs tasks between Last Launcher and a local Obsidian vault using the
+/// Storage Access Framework (SAF).
 ///
-/// The vault is expected to already exist on the device. Tasks are stored as
-/// markdown checkboxes in a subfolder:
+/// The user picks a folder via the system document picker. Tasks are stored
+/// as markdown checkboxes in a `LastLauncher/Tasks.md` file inside that folder:
 ///
-///   <vault>/LastLauncher/Tasks.md
-///
-/// Each task is one line:
 ///   - [ ] Task title         (incomplete)
 ///   - [x] Task title         (complete)
 ///
-/// No network access is used — everything is local file I/O.
+/// No network access is used — everything is local file I/O via content URIs.
 class ObsidianSyncService {
   static const _folderName = 'LastLauncher';
   static const _fileName = 'Tasks.md';
 
-  /// Returns the full path to the tasks file, or null if the vault path isn't
-  /// configured / accessible.
-  Future<String?> _tasksFilePath(String vaultPath) async {
-    final cleanPath = vaultPath.endsWith('/')
-        ? vaultPath.substring(0, vaultPath.length - 1)
-        : vaultPath;
-    final folder = Directory('${cleanPath}/$_folderName');
-    if (!(await folder.exists())) {
-      await folder.create(recursive: true);
-    }
-    return '${folder.path}/$_fileName';
-  }
+  final AppChannel _channel;
 
-  /// Checks whether the app has permission to read/write shared storage.
-  ///
-  /// On Android 10+ (targetSdk 30+), accessing arbitrary paths under
-  /// `/sdcard/Documents/` requires the `MANAGE_EXTERNAL_STORAGE` permission
-  /// ("All files access" in system settings).
-  Future<bool> hasStoragePermission() async {
-    return await Permission.manageExternalStorage.isGranted;
-  }
+  ObsidianSyncService(this._channel);
 
-  /// Requests the "All files access" permission. On Android 13+ this opens the
-  /// system settings page for the app.
-  Future<bool> requestStoragePermission() async {
-    final status = await Permission.manageExternalStorage.request();
-    return status.isGranted;
-  }
-
-  /// Reads tasks from the vault file. Returns an empty list if the file doesn't
-  /// exist yet.
-  Future<List<Task>> readTasks(String vaultPath) async {
-    final filePath = await _tasksFilePath(vaultPath);
-    if (filePath == null) return [];
-    final file = File(filePath);
-    if (!(await file.exists())) return [];
-    final content = await file.readAsString();
+  /// Reads tasks from the vault file. Returns an empty list if the file
+  /// doesn't exist yet or can't be read.
+  Future<List<Task>> readTasks(String folderUri) async {
+    final content = await _channel.readVaultFile(
+      folderUri: folderUri,
+      fileName: _fileName,
+    );
+    if (content == null || content.isEmpty) return [];
     return _parseMarkdown(content);
   }
 
   /// Writes tasks to the vault file, creating the folder and file if needed.
-  Future<void> writeTasks(String vaultPath, List<Task> tasks) async {
-    final filePath = await _tasksFilePath(vaultPath);
-    if (filePath == null) return;
-    final file = File(filePath);
-    await file.create(recursive: true);
-    await file.writeAsString(_serializeMarkdown(tasks));
+  Future<bool> writeTasks(String folderUri, List<Task> tasks) async {
+    return await _channel.writeVaultFile(
+      folderUri: folderUri,
+      content: _serializeMarkdown(tasks),
+      fileName: _fileName,
+    );
   }
 
   /// Parses markdown checkbox lines into [Task] objects.

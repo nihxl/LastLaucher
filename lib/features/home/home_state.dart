@@ -83,4 +83,18 @@ class HomeState extends ChangeNotifier {
     notifyListeners();
     await _save();
   }
+
+  /// Serializes pinned apps to a JSON list for backup.
+  List<dynamic> toJson() {
+    return _pinnedApps.map((a) => a.toJson()).toList();
+  }
+
+  /// Replaces pinned apps from a JSON list (used when restoring from backup).
+  Future<void> fromJson(List<dynamic> json) async {
+    _pinnedApps = json
+        .map((e) => PinnedApp.fromJson(e as Map<String, dynamic>))
+        .toList();
+    notifyListeners();
+    await _save();
+  }
 }

@@ -316,7 +316,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Read/write tasks.md in your local Obsidian vault';
 
   @override
-  String get obsidianVaultPath => 'Vault path';
+  String get obsidianVaultFolder => 'Vault folder';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Not selected';
 
   @override
   String get syncToVault => 'Push to vault';
@@ -331,4 +334,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String syncError(String error) {
     return 'Sync error: $error';
   }
+
+  @override
+  String get noFolderSelected => 'No vault folder selected';
+
+  @override
+  String get sectionBackup => 'Backup';
+
+  @override
+  String get backupSettings => 'Backup settings';
+
+  @override
+  String get backupSettingsSubtitle => 'Save pinned apps, tasks, and settings to vault';
+
+  @override
+  String get backupSuccess => 'Backup saved';
+
+  @override
+  String get backupFailed => 'Backup failed';
+
+  @override
+  String get restoreSettings => 'Restore settings';
+
+  @override
+  String get restoreSettingsSubtitle => 'Restore pinned apps, tasks, and settings from vault';
+
+  @override
+  String get restoreSettingsConfirm => 'This will replace your current settings, pinned apps, and tasks. Continue?';
+
+  @override
+  String get restoreSuccess => 'Settings restored';
+
+  @override
+  String get noBackupFound => 'No backup found in vault';
 }

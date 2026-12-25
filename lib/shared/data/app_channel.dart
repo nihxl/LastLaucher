@@ -142,4 +142,53 @@ class AppChannel {
       debugPrint('Failed to request default launcher: $e');
     }
   }
+
+  /// Prompts the user to pick a folder via the system document picker.
+  /// Returns the persisted folder URI string, or null if cancelled/failed.
+  Future<String?> pickVaultFolder() async {
+    try {
+      final result = await _channel.invokeMethod<String>('pickVaultFolder');
+      return result;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to pick vault folder: $e');
+      return null;
+    }
+  }
+
+  /// Reads the vault file content via content resolver URI.
+  /// Returns the file content as a string, or null on failure.
+  Future<String?> readVaultFile({
+    required String folderUri,
+    String fileName = 'Tasks.md',
+  }) async {
+    try {
+      final result = await _channel.invokeMethod<String>('readVaultFile', {
+        'folderUri': folderUri,
+        'fileName': fileName,
+      });
+      return result;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to read vault file: $e');
+      return null;
+    }
+  }
+
+  /// Writes content to the vault file via content resolver URI.
+  Future<bool> writeVaultFile({
+    required String folderUri,
+    required String content,
+    String fileName = 'Tasks.md',
+  }) async {
+    try {
+      await _channel.invokeMethod<void>('writeVaultFile', {
+        'folderUri': folderUri,
+        'content': content,
+        'fileName': fileName,
+      });
+      return true;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to write vault file: $e');
+      return false;
+    }
+  }
 }

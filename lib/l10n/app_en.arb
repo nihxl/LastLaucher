@@ -130,7 +130,8 @@
   "sectionObsidianSync": "Obsidian sync",
   "obsidianSyncEnabled": "Sync with Obsidian vault",
   "obsidianSyncEnabledSubtitle": "Read/write tasks.md in your local Obsidian vault",
-  "obsidianVaultPath": "Vault path",
+  "obsidianVaultFolder": "Vault folder",
+  "obsidianVaultFolderNotSelected": "Not selected",
   "syncToVault": "Push to vault",
   "syncFromVault": "Pull from vault",
   "syncSuccess": "Synced",
@@ -139,5 +140,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "No vault folder selected",
+  "sectionBackup": "Backup",
+  "backupSettings": "Backup settings",
+  "backupSettingsSubtitle": "Save pinned apps, tasks, and settings to vault",
+  "backupSuccess": "Backup saved",
+  "backupFailed": "Backup failed",
+  "restoreSettings": "Restore settings",
+  "restoreSettingsSubtitle": "Restore pinned apps, tasks, and settings from vault",
+  "restoreSettingsConfirm": "This will replace your current settings, pinned apps, and tasks. Continue?",
+  "restoreSuccess": "Settings restored",
+  "noBackupFound": "No backup found in vault"
 }

@@ -105,4 +105,18 @@ class TaskState extends ChangeNotifier {
     notifyListeners();
     await _save();
   }
+
+  /// Serializes tasks to a JSON list for backup.
+  List<dynamic> toJson() {
+    return _tasks.map((t) => t.toJson()).toList();
+  }
+
+  /// Replaces all tasks from a JSON list (used when restoring from backup).
+  Future<void> fromJson(List<dynamic> json) async {
+    _tasks = json
+        .map((e) => Task.fromJson(e as Map<String, dynamic>))
+        .toList();
+    notifyListeners();
+    await _save();
+  }
 }

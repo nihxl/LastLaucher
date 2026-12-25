@@ -28,6 +28,7 @@ class TasksModule extends LauncherModule {
       key: _key,
       taskState: props.taskState,
       settingsState: props.settingsState,
+      appChannel: props.appChannel,
       isVisible: props.isVisible,
       onReorderStart: props.onReorderStart,
       onReorderEnd: props.onReorderEnd,
