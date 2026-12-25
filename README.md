@@ -17,6 +17,8 @@ A minimal, text-only Android launcher built for speed and zero distractions. No 
 - **Pure black AMOLED** — true black in dark mode, easy on the eyes and battery
 - **Retro theme** — optional CRT scanlines, glitch effects, monospace font, and neon glow
 - **14 languages** — English, Dutch, German, French, Spanish, and more
+- **Obsidian vault sync** — sync your task list to a local Obsidian vault (bidirectional, manual trigger)
+- **Settings backup** — back up and restore pinned apps, tasks, and settings to your Obsidian vault
 
 ## Privacy
 
@@ -37,6 +39,26 @@ flutter pub get      # fetch dependencies
 flutter run          # run in debug mode
 mask check           # format, analyze, and test
 ```
+
+## Obsidian vault sync
+
+Last Launcher can sync your task list to a local Obsidian vault using the Android Storage Access Framework (SAF). No network access is used — everything is local file I/O.
+
+### Setup
+
+1. Enable "Sync with Obsidian vault" in task settings
+2. Tap "Vault folder" to open the system folder picker
+3. Select your Obsidian vault folder (e.g. `Documents/Obsidian/Test`)
+4. Use **Push to vault** / **Pull from vault** to sync your tasks
+
+### Requirements
+
+A file manager app that handles `ACTION_OPEN_DOCUMENT_TREE` must be installed on your device (e.g. Google Files, Solid Explorer, MiXplorer). Without one, folder selection will fail with a clear error message.
+
+### Backup / restore
+
+You can also back up your entire launcher state (pinned apps, tasks, custom labels, hidden apps, and all settings) to `LastLauncher/backup.json` in your vault folder using the **Backup settings** / **Restore settings** buttons in task settings.
+
 
 ## Tech stack
 
