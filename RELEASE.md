@@ -17,4 +17,20 @@ Enable "Sync with Obsidian vault" in task settings, grant "All files access" in 
 
 ## Download
 
-Available as a sideloadable APK.
+Download the release APK:
+
+**Last Launcher v1.2.1** — [app-release.apk](build/app/outputs/flutter-apk/app-release.apk) (24.3 MB)
+
+Install the APK on your Android device, then grant "All files access" in Android Settings if you plan to use Obsidian vault sync.
+
+### Building from source
+
+Requires [Nix](https://nixos.org/) with flakes enabled:
+
+```sh
+nix develop          # enter dev shell
+flutter pub get      # fetch dependencies
+flutter build apk --release  # build release APK
+```
+
+The release APK will be at `build/app/outputs/flutter-apk/app-release.apk`.
