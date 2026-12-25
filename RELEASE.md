@@ -17,6 +17,9 @@ Pin your most-used apps. Rename them. Reorder them. No icons, no previews, just 
 **Integrated task list**
 Swipe right from home to access a simple task list. Search, reorder, mark done. No separate app needed.
 
+**Obsidian vault sync**
+Sync tasks and settings to a local Obsidian vault folder. Enter the vault path manually in task settings, then push or pull. Requires "All files access" permission on Android 11+.
+
 **Three themes**
 System, Light, Dark (pure black AMOLED), and Extra (CRT scanlines and glitch text for the retro crowd).
 

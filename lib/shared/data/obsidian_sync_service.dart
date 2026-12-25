@@ -1,16 +1,17 @@
 import 'package:last_launcher/features/modules/tasks/task.dart';
 import 'package:last_launcher/shared/data/app_channel.dart';
 
-/// Syncs tasks between Last Launcher and a local Obsidian vault using the
-/// Storage Access Framework (SAF).
+/// Syncs tasks between Last Launcher and a local Obsidian vault using
+/// traditional file system paths.
 ///
-/// The user picks a folder via the system document picker. Tasks are stored
-/// as markdown checkboxes in a `LastLauncher/Tasks.md` file inside that folder:
+/// The user enters the path to their Obsidian vault folder manually.
+/// Tasks are stored as markdown checkboxes in a `LastLauncher/Tasks.md` file
+/// inside that folder:
 ///
 ///   - [ ] Task title         (incomplete)
 ///   - [x] Task title         (complete)
 ///
-/// No network access is used — everything is local file I/O via content URIs.
+/// No network access is used — everything is local file I/O.
 class ObsidianSyncService {
   static const _folderName = 'LastLauncher';
   static const _fileName = 'Tasks.md';
@@ -21,9 +22,9 @@ class ObsidianSyncService {
 
   /// Reads tasks from the vault file. Returns an empty list if the file
   /// doesn't exist yet or can't be read.
-  Future<List<Task>> readTasks(String folderUri) async {
+  Future<List<Task>> readTasks(String folderPath) async {
     final content = await _channel.readVaultFile(
-      folderUri: folderUri,
+      folderPath: folderPath,
       fileName: _fileName,
     );
     if (content == null || content.isEmpty) return [];
@@ -31,9 +32,9 @@ class ObsidianSyncService {
   }
 
   /// Writes tasks to the vault file, creating the folder and file if needed.
-  Future<bool> writeTasks(String folderUri, List<Task> tasks) async {
+  Future<bool> writeTasks(String folderPath, List<Task> tasks) async {
     return await _channel.writeVaultFile(
-      folderUri: folderUri,
+      folderPath: folderPath,
       content: _serializeMarkdown(tasks),
       fileName: _fileName,
     );

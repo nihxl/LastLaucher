@@ -143,27 +143,28 @@ class AppChannel {
     }
   }
 
-  /// Prompts the user to pick a folder via the system document picker.
-  /// Returns the persisted folder URI string, or null if cancelled/failed.
-  Future<String?> pickVaultFolder() async {
-    try {
-      final result = await _channel.invokeMethod<String>('pickVaultFolder');
-      return result;
-    } on PlatformException catch (e) {
-      debugPrint('Failed to pick vault folder: $e');
-      return null;
-    }
+  /// Checks whether the "All files access" permission (MANAGE_EXTERNAL_STORAGE)
+  /// is granted. On Android 10 and below this always returns true.
+  Future<bool> isManageExternalStorageGranted() async {
+    final result = await _channel.invokeMethod<bool>('isManageExternalStorageGranted');
+    return result ?? false;
   }
 
-  /// Reads the vault file content via content resolver URI.
+  /// Opens the system "All files access" settings screen so the user can grant
+  /// the MANAGE_EXTERNAL_STORAGE permission.
+  Future<void> openAllFilesAccessSettings() async {
+    await _channel.invokeMethod<void>('openAllFilesAccessSettings');
+  }
+
+  /// Reads the vault file content from a plain filesystem path.
   /// Returns the file content as a string, or null on failure.
   Future<String?> readVaultFile({
-    required String folderUri,
+    required String folderPath,
     String fileName = 'Tasks.md',
   }) async {
     try {
       final result = await _channel.invokeMethod<String>('readVaultFile', {
-        'folderUri': folderUri,
+        'folderPath': folderPath,
         'fileName': fileName,
       });
       return result;
@@ -173,15 +174,15 @@ class AppChannel {
     }
   }
 
-  /// Writes content to the vault file via content resolver URI.
+  /// Writes content to the vault file via a plain filesystem path.
   Future<bool> writeVaultFile({
-    required String folderUri,
+    required String folderPath,
     required String content,
     String fileName = 'Tasks.md',
   }) async {
     try {
       await _channel.invokeMethod<void>('writeVaultFile', {
-        'folderUri': folderUri,
+        'folderPath': folderPath,
         'content': content,
         'fileName': fileName,
       });

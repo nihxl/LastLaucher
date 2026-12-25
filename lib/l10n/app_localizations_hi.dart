@@ -339,6 +339,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noFolderSelected => 'कोई वॉल्ट फ़ोल्डर चयनित नहीं';
 
   @override
+  String get obsidianVaultFolderPermission => 'All files access';
+
+  @override
+  String get obsidianVaultFolderPermissionSubtitle => 'Grant access to read/write files outside the app';
+
+  @override
+  String get obsidianVaultFolderHint => '/storage/emulated/0/Documents/Obsidian';
+
+  @override
+  String get obsidianVaultFolderSave => 'Save';
+
+  @override
   String get sectionBackup => 'बैकअप';
 
   @override

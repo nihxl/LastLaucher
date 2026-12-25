@@ -17,7 +17,7 @@ import 'package:last_launcher/shared/data/app_channel.dart';
 ///   - custom app labels and hidden apps (AppListState)
 ///   - all settings (SettingsState)
 ///
-/// No network access — everything is local file I/O via content URIs.
+/// No network access — everything is local file I/O.
 class BackupService {
   static const _folderName = 'LastLauncher';
   static const _fileName = 'backup.json';
@@ -30,7 +30,7 @@ class BackupService {
   ///
   /// Returns true on success, false on failure.
   Future<bool> backup({
-    required String folderUri,
+    required String folderPath,
     required HomeState homeState,
     required TaskState taskState,
     required AppListState appListState,
@@ -46,7 +46,7 @@ class BackupService {
     };
     final content = jsonEncode(data);
     return await _channel.writeVaultFile(
-      folderUri: folderUri,
+      folderPath: folderPath,
       content: content,
       fileName: _fileName,
     );
@@ -56,14 +56,14 @@ class BackupService {
   ///
   /// Returns true on success, false on failure (or if no backup file exists).
   Future<bool> restore({
-    required String folderUri,
+    required String folderPath,
     required HomeState homeState,
     required TaskState taskState,
     required AppListState appListState,
     required SettingsState settingsState,
   }) async {
     final content = await _channel.readVaultFile(
-      folderUri: folderUri,
+      folderPath: folderPath,
       fileName: _fileName,
     );
     if (content == null || content.isEmpty) return false;

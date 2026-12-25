@@ -142,6 +142,10 @@
     }
   },
   "noFolderSelected": "No vault folder selected",
+  "obsidianVaultFolderPermission": "All files access",
+  "obsidianVaultFolderPermissionSubtitle": "Grant access to read/write files outside the app",
+  "obsidianVaultFolderHint": "/storage/emulated/0/Documents/Obsidian",
+  "obsidianVaultFolderSave": "Save",
   "sectionBackup": "Backup",
   "backupSettings": "Backup settings",
   "backupSettingsSubtitle": "Save pinned apps, tasks, and settings to vault",

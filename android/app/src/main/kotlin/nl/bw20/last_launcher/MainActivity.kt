@@ -1,7 +1,6 @@
 package nl.bw20.last_launcher
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -11,26 +10,23 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.os.UserManager
+import android.os.Environment
 import android.provider.Settings
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.documentfile.provider.DocumentFile
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterActivity() {
     private val channel = "nl.bw20.last_launcher/apps"
     private var methodChannel: MethodChannel? = null
     private var pendingOpenSettings = false
     private var fullscreenEnabled = false
-    private var pendingFolderPick: MethodChannel.Result? = null
-    companion object {
-        const val REQUEST_PICK_FOLDER = 1001
-    }
 
     // ------------------------------------------------------------------
     // Lifecycle
@@ -163,70 +159,56 @@ class MainActivity : FlutterActivity() {
                     requestDefaultLauncher()
                     result.success(null)
                 }
-                "pickVaultFolder" -> {
-                    pendingFolderPick = result
-                    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                    intent.addCategory(Intent.CATEGORY_OPENABLE)
-                    try {
-                        this@MainActivity.startActivityForResult(intent, REQUEST_PICK_FOLDER)
-                    } catch (e: ActivityNotFoundException) {
-                        pendingFolderPick?.error(
-                            "NO_FILE_PICKER",
-                            "No file picker app available to select a folder. Please install a file manager app.",
-                            null,
-                        )
-                        pendingFolderPick = null
+                "isManageExternalStorageGranted" -> {
+                    result.success(isManageExternalStorageGranted())
+                }
+                "openAllFilesAccessSettings" -> {
+                    val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                        data = Uri.parse("package:$packageName")
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
+                    try {
+                        startActivity(intent)
+                    } catch (_: Exception) {}
+                    result.success(null)
                 }
                 "readVaultFile" -> {
-                    val folderUriString = call.argument<String>("folderUri")
+                    val folderPath = call.argument<String>("folderPath")
                     val fileName = call.argument<String>("fileName") ?: "Tasks.md"
-                    if (folderUriString != null) {
+                    if (folderPath != null) {
                         try {
-                            val folderUri = Uri.parse(folderUriString)
-                            val documentFile =
-                                DocumentFile.fromTreeUri(this@MainActivity, folderUri)
-                            val lastLauncherDir =
-                                documentFile?.findFile("LastLauncher") ?: documentFile?.createDirectory("LastLauncher")
-                            val file = lastLauncherDir?.findFile(fileName)
-                            if (file == null || file.uri == null) {
+                            val file = File(File(folderPath), "LastLauncher/$fileName")
+                            if (!file.exists()) {
                                 result.success("")
                                 return@setMethodCallHandler
                             }
-                            val inputStream = contentResolver.openInputStream(file.uri)
-                            val content = inputStream?.use { it.bufferedReader().readText() } ?: ""
+                            val content = file.bufferedReader().use { it.readText() }
                             result.success(content)
                         } catch (e: Exception) {
                             result.error("READ_FAILED", e.message ?: "Failed to read file", null)
                         }
                     } else {
-                        result.error("INVALID_ARGUMENT", "folderUri is required", null)
+                        result.error("INVALID_ARGUMENT", "folderPath is required", null)
                     }
                 }
                 "writeVaultFile" -> {
-                    val folderUriString = call.argument<String>("folderUri")
+                    val folderPath = call.argument<String>("folderPath")
                     val fileName = call.argument<String>("fileName") ?: "Tasks.md"
                     val content = call.argument<String>("content") ?: ""
-                    if (folderUriString != null) {
+                    if (folderPath != null) {
                         try {
-                            val folderUri = Uri.parse(folderUriString)
-                            val documentFile =
-                                DocumentFile.fromTreeUri(this@MainActivity, folderUri)
-                            val lastLauncherDir =
-                                documentFile?.findFile("LastLauncher") ?: documentFile?.createDirectory("LastLauncher")
-                            val file = lastLauncherDir?.findFile(fileName) ?: lastLauncherDir?.createFile("text/markdown", fileName)
-                            if (file == null || file.uri == null) {
-                                result.error("WRITE_FAILED", "Could not create or access file", null)
-                                return@setMethodCallHandler
+                            val dir = File(folderPath, "LastLauncher")
+                            if (!dir.exists()) {
+                                dir.mkdirs()
                             }
-                            val outputStream = contentResolver.openOutputStream(file.uri, "w")
-                            outputStream?.use { it.write(content.toByteArray()) }
+                            val file = File(dir, fileName)
+                            file.writeText(content)
                             result.success(null)
                         } catch (e: Exception) {
                             result.error("WRITE_FAILED", e.message ?: "Failed to write file", null)
                         }
                     } else {
-                        result.error("INVALID_ARGUMENT", "folderUri is required", null)
+                        result.error("INVALID_ARGUMENT", "folderPath is required", null)
                     }
                 }
                 else -> result.notImplemented()
@@ -235,24 +217,6 @@ class MainActivity : FlutterActivity() {
 
         if (intent?.action == Intent.ACTION_APPLICATION_PREFERENCES) {
             pendingOpenSettings = true
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_PICK_FOLDER && pendingFolderPick != null) {
-            if (resultCode == Activity.RESULT_OK && data?.data != null) {
-                val uri = data.data
-                pendingFolderPick?.success(uri.toString())
-                pendingFolderPick = null
-            } else {
-                pendingFolderPick?.error(
-                    "USER_CANCELLED",
-                    "User cancelled folder selection or no folder was selected",
-                    null,
-                )
-                pendingFolderPick = null
-            }
         }
     }
 
@@ -390,7 +354,18 @@ class MainActivity : FlutterActivity() {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             startActivity(intent)
-        } catch (_: Exception) {
+        } catch (_: Exception) {}
+    }
+
+    // ------------------------------------------------------------------
+    // All files access (traditional storage permission)
+    // ------------------------------------------------------------------
+
+    private fun isManageExternalStorageGranted(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            true
         }
     }
 

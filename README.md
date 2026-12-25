@@ -42,18 +42,19 @@ mask check           # format, analyze, and test
 
 ## Obsidian vault sync
 
-Last Launcher can sync your task list to a local Obsidian vault using the Android Storage Access Framework (SAF). No network access is used — everything is local file I/O.
+Last Launcher can sync your task list to a local Obsidian vault using traditional file system paths. No network access is used — everything is local file I/O.
 
 ### Setup
 
 1. Enable "Sync with Obsidian vault" in task settings
-2. Tap "Vault folder" to open the system folder picker
-3. Select your Obsidian vault folder (e.g. `Documents/Obsidian/Test`)
+2. Grant "All files access" when prompted (opens Android Settings to toggle the permission)
+3. Enter your vault folder path manually (e.g. `/storage/emulated/0/Documents/Obsidian/Test`) and tap Save
 4. Use **Push to vault** / **Pull from vault** to sync your tasks
 
 ### Requirements
 
-A file manager app that handles `ACTION_OPEN_DOCUMENT_TREE` must be installed on your device (e.g. Google Files, Solid Explorer, MiXplorer). Without one, folder selection will fail with a clear error message.
+- Android 11+: the "All files access" permission (`MANAGE_EXTERNAL_STORAGE`) must be granted in Android Settings > Apps > Last Launcher > Permissions. On Android 10 and below this is not required.
+- No file manager app is needed — the vault folder is entered as a plain text path.
 
 ### Backup / restore
 

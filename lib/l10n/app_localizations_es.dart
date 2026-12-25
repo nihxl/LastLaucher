@@ -339,6 +339,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noFolderSelected => 'No se ha seleccionado una carpeta de bóveda';
 
   @override
+  String get obsidianVaultFolderPermission => 'All files access';
+
+  @override
+  String get obsidianVaultFolderPermissionSubtitle => 'Grant access to read/write files outside the app';
+
+  @override
+  String get obsidianVaultFolderHint => '/storage/emulated/0/Documents/Obsidian';
+
+  @override
+  String get obsidianVaultFolderSave => 'Save';
+
+  @override
   String get sectionBackup => 'Copia de seguridad';
 
   @override

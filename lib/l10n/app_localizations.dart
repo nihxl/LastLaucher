@@ -767,6 +767,30 @@ abstract class AppLocalizations {
   /// **'No vault folder selected'**
   String get noFolderSelected;
 
+  /// No description provided for @obsidianVaultFolderPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'All files access'**
+  String get obsidianVaultFolderPermission;
+
+  /// No description provided for @obsidianVaultFolderPermissionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant access to read/write files outside the app'**
+  String get obsidianVaultFolderPermissionSubtitle;
+
+  /// No description provided for @obsidianVaultFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'/storage/emulated/0/Documents/Obsidian'**
+  String get obsidianVaultFolderHint;
+
+  /// No description provided for @obsidianVaultFolderSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get obsidianVaultFolderSave;
+
   /// No description provided for @sectionBackup.
   ///
   /// In en, this message translates to:
