@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian-synkronisering",
   "obsidianSyncEnabled": "Synka med Obsidian-valv",
   "obsidianSyncEnabledSubtitle": "Läs/skriv tasks.md i ditt lokala Obsidian-valv",
-  "obsidianVaultPath": "Valvväg",
+  "obsidianVaultFolder": "Valvmapp",
+  "obsidianVaultFolderNotSelected": "Inte vald",
   "syncToVault": "Skicka till valv",
   "syncFromVault": "Hämta från valv",
   "syncSuccess": "Synkroniserat",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Ingen valvmapp vald",
+  "sectionBackup": "Säkerhetskopia",
+  "backupSettings": "Säkerhetskopiera inställningar",
+  "backupSettingsSubtitle": "Spara fästa appar, uppgifter och inställningar i valvet",
+  "backupSuccess": "Säkerhetskopia sparad",
+  "backupFailed": "Säkerhetskopiering misslyckades",
+  "restoreSettings": "Återställ inställningar",
+  "restoreSettingsSubtitle": "Återställ fästa appar, uppgifter och inställningar från valvet",
+  "restoreSettingsConfirm": "Detta ersätter dina nuvarande inställningar, fästa appar och uppgifter. Fortsätta?",
+  "restoreSuccess": "Inställningar återställda",
+  "noBackupFound": "Ingen säkerhetskopia hittades i valvet"
 }

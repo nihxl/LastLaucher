@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian-synchronisatie",
   "obsidianSyncEnabled": "Synchroniseer met Obsidian-kluis",
   "obsidianSyncEnabledSubtitle": "Lees/schrijf tasks.md in je lokale Obsidian-kluis",
-  "obsidianVaultPath": "Kluispad",
+  "obsidianVaultFolder": "Kluismap",
+  "obsidianVaultFolderNotSelected": "Niet geselecteerd",
   "syncToVault": "Naar kluis pushen",
   "syncFromVault": "Uit kluis halen",
   "syncSuccess": "Gesynchroniseerd",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Geen kluismap geselecteerd",
+  "sectionBackup": "Backup",
+  "backupSettings": "Instellingen backuppen",
+  "backupSettingsSubtitle": "Vaste apps, taken en instellingen in kluis opslaan",
+  "backupSuccess": "Backup opgeslagen",
+  "backupFailed": "Backup mislukt",
+  "restoreSettings": "Instellingen herstellen",
+  "restoreSettingsSubtitle": "Vaste apps, taken en instellingen uit kluis herstellen",
+  "restoreSettingsConfirm": "Hiermee worden je huidige instellingen, vaste apps en taken vervangen. Doorgaan?",
+  "restoreSuccess": "Instellingen hersteld",
+  "noBackupFound": "Geen backup in kluis gevonden"
 }

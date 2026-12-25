@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Sincronización de Obsidian",
   "obsidianSyncEnabled": "Sincronizar con la bóveda de Obsidian",
   "obsidianSyncEnabledSubtitle": "Leer/escribir tasks.md en tu bóveda local de Obsidian",
-  "obsidianVaultPath": "Ruta de la bóveda",
+  "obsidianVaultFolder": "Carpeta de la bóveda",
+  "obsidianVaultFolderNotSelected": "No seleccionada",
   "syncToVault": "Subir a la bóveda",
   "syncFromVault": "Descargar de la bóveda",
   "syncSuccess": "Sincronizado",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "No se ha seleccionado una carpeta de bóveda",
+  "sectionBackup": "Copia de seguridad",
+  "backupSettings": "Copiar configuración de seguridad",
+  "backupSettingsSubtitle": "Guardar aplicaciones fijadas, tareas y configuración en la bóveda",
+  "backupSuccess": "Copia de seguridad guardada",
+  "backupFailed": "Copia de seguridad fallida",
+  "restoreSettings": "Restaurar configuración",
+  "restoreSettingsSubtitle": "Restaurar aplicaciones fijadas, tareas y configuración desde la bóveda",
+  "restoreSettingsConfirm": "Esto reemplazará su configuración actual, aplicaciones fijadas y tareas. ¿Continuar?",
+  "restoreSuccess": "Configuración restaurada",
+  "noBackupFound": "No se encontró copia de seguridad en la bóveda"
 }

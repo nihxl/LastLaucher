@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian sync",
   "obsidianSyncEnabled": "Synchronizovat s trezorem Obsidianu",
   "obsidianSyncEnabledSubtitle": "Číst/zapisovat tasks.md do vašeho místního trezoru Obsidian",
-  "obsidianVaultPath": "Cesta k trezoru",
+  "obsidianVaultFolder": "Složka trezoru",
+  "obsidianVaultFolderNotSelected": "Nevybráno",
   "syncToVault": "Nahrát do trezoru",
   "syncFromVault": "Stáhnout z trezoru",
   "syncSuccess": "Synchronizováno",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Nebyla vybrána složka trezoru",
+  "sectionBackup": "Záloha",
+  "backupSettings": "Zálohovat nastavení",
+  "backupSettingsSubtitle": "Uložit připnuté aplikace, úkoly a nastavení do trezoru",
+  "backupSuccess": "Záloha uložena",
+  "backupFailed": "Záloha se nepovedla",
+  "restoreSettings": "Obnovit nastavení",
+  "restoreSettingsSubtitle": "Obnovit připnuté aplikace, úkoly a nastavení z trezoru",
+  "restoreSettingsConfirm": "Toto nahradí vaše aktuální nastavení, připnuté aplikace a úkoly. Pokračovat?",
+  "restoreSuccess": "Nastavení obnoveno",
+  "noBackupFound": "V trezoru nebyla nalezena záloha"
 }

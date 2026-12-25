@@ -316,7 +316,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Leer/escribir tasks.md en tu bóveda local de Obsidian';
 
   @override
-  String get obsidianVaultPath => 'Ruta de la bóveda';
+  String get obsidianVaultFolder => 'Carpeta de la bóveda';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'No seleccionada';
 
   @override
   String get syncToVault => 'Subir a la bóveda';
@@ -331,4 +334,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String syncError(String error) {
     return 'Error de sincronización: $error';
   }
+
+  @override
+  String get noFolderSelected => 'No se ha seleccionado una carpeta de bóveda';
+
+  @override
+  String get sectionBackup => 'Copia de seguridad';
+
+  @override
+  String get backupSettings => 'Copiar configuración de seguridad';
+
+  @override
+  String get backupSettingsSubtitle => 'Guardar aplicaciones fijadas, tareas y configuración en la bóveda';
+
+  @override
+  String get backupSuccess => 'Copia de seguridad guardada';
+
+  @override
+  String get backupFailed => 'Copia de seguridad fallida';
+
+  @override
+  String get restoreSettings => 'Restaurar configuración';
+
+  @override
+  String get restoreSettingsSubtitle => 'Restaurar aplicaciones fijadas, tareas y configuración desde la bóveda';
+
+  @override
+  String get restoreSettingsConfirm => 'Esto reemplazará su configuración actual, aplicaciones fijadas y tareas. ¿Continuar?';
+
+  @override
+  String get restoreSuccess => 'Configuración restaurada';
+
+  @override
+  String get noBackupFound => 'No se encontró copia de seguridad en la bóveda';
 }

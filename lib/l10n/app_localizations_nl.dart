@@ -316,7 +316,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Lees/schrijf tasks.md in je lokale Obsidian-kluis';
 
   @override
-  String get obsidianVaultPath => 'Kluispad';
+  String get obsidianVaultFolder => 'Kluismap';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Niet geselecteerd';
 
   @override
   String get syncToVault => 'Naar kluis pushen';
@@ -331,4 +334,37 @@ class AppLocalizationsNl extends AppLocalizations {
   String syncError(String error) {
     return 'Sync-fout: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Geen kluismap geselecteerd';
+
+  @override
+  String get sectionBackup => 'Backup';
+
+  @override
+  String get backupSettings => 'Instellingen backuppen';
+
+  @override
+  String get backupSettingsSubtitle => 'Vaste apps, taken en instellingen in kluis opslaan';
+
+  @override
+  String get backupSuccess => 'Backup opgeslagen';
+
+  @override
+  String get backupFailed => 'Backup mislukt';
+
+  @override
+  String get restoreSettings => 'Instellingen herstellen';
+
+  @override
+  String get restoreSettingsSubtitle => 'Vaste apps, taken en instellingen uit kluis herstellen';
+
+  @override
+  String get restoreSettingsConfirm => 'Hiermee worden je huidige instellingen, vaste apps en taken vervangen. Doorgaan?';
+
+  @override
+  String get restoreSuccess => 'Instellingen hersteld';
+
+  @override
+  String get noBackupFound => 'Geen backup in kluis gevonden';
 }

@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian सिंक",
   "obsidianSyncEnabled": "Obsidian वॉल्ट के साथ सिंक करें",
   "obsidianSyncEnabledSubtitle": "अपने स्थानीय Obsidian वॉल्ट में tasks.md पढ़ें/लिखें",
-  "obsidianVaultPath": "वॉल्ट पथ",
+  "obsidianVaultFolder": "वॉल्ट फ़ोल्डर",
+  "obsidianVaultFolderNotSelected": "चयनित नहीं",
   "syncToVault": "वॉल्ट पर पुश करें",
   "syncFromVault": "वॉल्ट से खींचें",
   "syncSuccess": "सिंक किया गया",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "कोई वॉल्ट फ़ोल्डर चयनित नहीं",
+  "sectionBackup": "बैकअप",
+  "backupSettings": "सेटिंग्स बैकअप लें",
+  "backupSettingsSubtitle": "पिन किए गए ऐप्स, कार्य और सेटिंग्स को वॉल्ट में सेव करें",
+  "backupSuccess": "बैकअप सेव कर दिया गया",
+  "backupFailed": "बैकअप विफल",
+  "restoreSettings": "सेटिंग्स पुनर्स्थापित करें",
+  "restoreSettingsSubtitle": "वॉल्ट से पिन किए गए ऐप्स, कार्य और सेटिंग्स पुनर्स्थापित करें",
+  "restoreSettingsConfirm": "यह आपके वर्तमान सेटिंग्स, पिन किए गए ऐप्स और कार्यों को बदल देगा। जारी रखें?",
+  "restoreSuccess": "सेटिंग्स पुनर्स्थापित कर दिए गए",
+  "noBackupFound": "वॉल्ट में कोई बैकअप नहीं मिला"
 }

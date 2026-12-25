@@ -316,7 +316,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => '로컬 Obsidian 볼트의 tasks.md 읽기/쓰기';
 
   @override
-  String get obsidianVaultPath => '볼트 경로';
+  String get obsidianVaultFolder => '볼트 폴더';
+
+  @override
+  String get obsidianVaultFolderNotSelected => '선택 안 됨';
 
   @override
   String get syncToVault => '볼트에 푸시';
@@ -331,4 +334,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String syncError(String error) {
     return '동기화 오류: $error';
   }
+
+  @override
+  String get noFolderSelected => '선택된 볼트 폴더가 없습니다';
+
+  @override
+  String get sectionBackup => '백업';
+
+  @override
+  String get backupSettings => '설정 백업';
+
+  @override
+  String get backupSettingsSubtitle => '고정된 앱, 작업, 설정을 볼트에 저장';
+
+  @override
+  String get backupSuccess => '백업이 저장되었습니다';
+
+  @override
+  String get backupFailed => '백업 실패';
+
+  @override
+  String get restoreSettings => '설정 복원';
+
+  @override
+  String get restoreSettingsSubtitle => '볼트에서 고정된 앱, 작업, 설정 복원';
+
+  @override
+  String get restoreSettingsConfirm => '현재 설정, 고정된 앱, 작업이 대체됩니다. 계속하시겠습니까?';
+
+  @override
+  String get restoreSuccess => '설정이 복원되었습니다';
+
+  @override
+  String get noBackupFound => '볼트에 백업이 없습니다';
 }

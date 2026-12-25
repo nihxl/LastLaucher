@@ -316,7 +316,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Läs/skriv tasks.md i ditt lokala Obsidian-valv';
 
   @override
-  String get obsidianVaultPath => 'Valvväg';
+  String get obsidianVaultFolder => 'Valvmapp';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Inte vald';
 
   @override
   String get syncToVault => 'Skicka till valv';
@@ -331,4 +334,37 @@ class AppLocalizationsSv extends AppLocalizations {
   String syncError(String error) {
     return 'Synkroniseringsfel: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Ingen valvmapp vald';
+
+  @override
+  String get sectionBackup => 'Säkerhetskopia';
+
+  @override
+  String get backupSettings => 'Säkerhetskopiera inställningar';
+
+  @override
+  String get backupSettingsSubtitle => 'Spara fästa appar, uppgifter och inställningar i valvet';
+
+  @override
+  String get backupSuccess => 'Säkerhetskopia sparad';
+
+  @override
+  String get backupFailed => 'Säkerhetskopiering misslyckades';
+
+  @override
+  String get restoreSettings => 'Återställ inställningar';
+
+  @override
+  String get restoreSettingsSubtitle => 'Återställ fästa appar, uppgifter och inställningar från valvet';
+
+  @override
+  String get restoreSettingsConfirm => 'Detta ersätter dina nuvarande inställningar, fästa appar och uppgifter. Fortsätta?';
+
+  @override
+  String get restoreSuccess => 'Inställningar återställda';
+
+  @override
+  String get noBackupFound => 'Ingen säkerhetskopia hittades i valvet';
 }

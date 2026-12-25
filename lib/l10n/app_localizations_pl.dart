@@ -316,7 +316,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Odczyt/zapis tasks.md w lokalnym wolcie Obsidian';
 
   @override
-  String get obsidianVaultPath => 'Ścieżka do woltu';
+  String get obsidianVaultFolder => 'Folder wolta';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Nie wybrano';
 
   @override
   String get syncToVault => 'Wypchnij do woltu';
@@ -331,4 +334,37 @@ class AppLocalizationsPl extends AppLocalizations {
   String syncError(String error) {
     return 'Błąd synchronizacji: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Nie wybrano folderu wolta';
+
+  @override
+  String get sectionBackup => 'Kopia zapasowa';
+
+  @override
+  String get backupSettings => 'Kopiuj ustawienia';
+
+  @override
+  String get backupSettingsSubtitle => 'Zapisz przypięte aplikacje, zadania i ustawienia w wolcie';
+
+  @override
+  String get backupSuccess => 'Kopia zapasowa zapisana';
+
+  @override
+  String get backupFailed => 'Kopia zapasowa nie powiodła się';
+
+  @override
+  String get restoreSettings => 'Przywróć ustawienia';
+
+  @override
+  String get restoreSettingsSubtitle => 'Przywróć przypięte aplikacje, zadania i ustawienia z woltu';
+
+  @override
+  String get restoreSettingsConfirm => 'To zastąpi Twoje bieżące ustawienia, przypięte aplikacje i zadania. Kontynuować?';
+
+  @override
+  String get restoreSuccess => 'Ustawienia przywrócono';
+
+  @override
+  String get noBackupFound => 'W wolcie nie znaleziono kopii zapasowej';
 }

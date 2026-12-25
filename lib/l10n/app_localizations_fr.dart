@@ -316,7 +316,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Lire/écrire tasks.md dans votre coffre Obsidian local';
 
   @override
-  String get obsidianVaultPath => 'Chemin du coffre';
+  String get obsidianVaultFolder => 'Dossier du coffre';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Non sélectionné';
 
   @override
   String get syncToVault => 'Envoyer vers le coffre';
@@ -331,4 +334,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String syncError(String error) {
     return 'Erreur de synchronisation : $error';
   }
+
+  @override
+  String get noFolderSelected => 'Aucun dossier de coffre sélectionné';
+
+  @override
+  String get sectionBackup => 'Sauvegarde';
+
+  @override
+  String get backupSettings => 'Sauvegarder les paramètres';
+
+  @override
+  String get backupSettingsSubtitle => 'Enregistrer les applications épinglées, les tâches et les paramètres dans le coffre';
+
+  @override
+  String get backupSuccess => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupFailed => 'Échec de la sauvegarde';
+
+  @override
+  String get restoreSettings => 'Restaurer les paramètres';
+
+  @override
+  String get restoreSettingsSubtitle => 'Restaurer les applications épinglées, les tâches et les paramètres depuis le coffre';
+
+  @override
+  String get restoreSettingsConfirm => 'Ceci remplacera vos paramètres actuels, applications épinglées et tâches. Continuer?';
+
+  @override
+  String get restoreSuccess => 'Paramètres restaurés';
+
+  @override
+  String get noBackupFound => 'Aucune sauvegarde trouvée dans le coffre';
 }

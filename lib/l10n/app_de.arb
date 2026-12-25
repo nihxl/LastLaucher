@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian-Synchronisation",
   "obsidianSyncEnabled": "Mit Obsidian-Tresor synchronisieren",
   "obsidianSyncEnabledSubtitle": "tasks.md in Ihrem lokalen Obsidian-Tresor lesen/schreiben",
-  "obsidianVaultPath": "Tresorpfad",
+  "obsidianVaultFolder": "Tresor-Ordner",
+  "obsidianVaultFolderNotSelected": "Nicht ausgewählt",
   "syncToVault": "In Tresor hochladen",
   "syncFromVault": "Aus Tresor herunterladen",
   "syncSuccess": "Synchronisiert",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Kein Tresor-Ordner ausgewählt",
+  "sectionBackup": "Backup",
+  "backupSettings": "Einstellungen sichern",
+  "backupSettingsSubtitle": "Angeheftete Apps, Aufgaben und Einstellungen im Tresor speichern",
+  "backupSuccess": "Backup gespeichert",
+  "backupFailed": "Backup fehlgeschlagen",
+  "restoreSettings": "Einstellungen wiederherstellen",
+  "restoreSettingsSubtitle": "Angeheftete Apps, Aufgaben und Einstellungen aus dem Tresor wiederherstellen",
+  "restoreSettingsConfirm": "Dies ersetzt Ihre aktuellen Einstellungen, angehefteten Apps und Aufgaben. Fortfahren?",
+  "restoreSuccess": "Einstellungen wiederhergestellt",
+  "noBackupFound": "Im Tresor wurde kein Backup gefunden"
 }

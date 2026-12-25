@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Synchronizacja z Obsidian",
   "obsidianSyncEnabled": "Synchronizuj z woltem Obsidian",
   "obsidianSyncEnabledSubtitle": "Odczyt/zapis tasks.md w lokalnym wolcie Obsidian",
-  "obsidianVaultPath": "Ścieżka do woltu",
+  "obsidianVaultFolder": "Folder wolta",
+  "obsidianVaultFolderNotSelected": "Nie wybrano",
   "syncToVault": "Wypchnij do woltu",
   "syncFromVault": "Pobierz z woltu",
   "syncSuccess": "Synchronizowano",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Nie wybrano folderu wolta",
+  "sectionBackup": "Kopia zapasowa",
+  "backupSettings": "Kopiuj ustawienia",
+  "backupSettingsSubtitle": "Zapisz przypięte aplikacje, zadania i ustawienia w wolcie",
+  "backupSuccess": "Kopia zapasowa zapisana",
+  "backupFailed": "Kopia zapasowa nie powiodła się",
+  "restoreSettings": "Przywróć ustawienia",
+  "restoreSettingsSubtitle": "Przywróć przypięte aplikacje, zadania i ustawienia z woltu",
+  "restoreSettingsConfirm": "To zastąpi Twoje bieżące ustawienia, przypięte aplikacje i zadania. Kontynuować?",
+  "restoreSuccess": "Ustawienia przywrócono",
+  "noBackupFound": "W wolcie nie znaleziono kopii zapasowej"
 }

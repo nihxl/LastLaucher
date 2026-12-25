@@ -316,7 +316,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Ler/escrever tasks.md no seu cofre local Obsidian';
 
   @override
-  String get obsidianVaultPath => 'Caminho do cofre';
+  String get obsidianVaultFolder => 'Pasta do cofre';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Não selecionado';
 
   @override
   String get syncToVault => 'Enviar para o cofre';
@@ -331,4 +334,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String syncError(String error) {
     return 'Erro de sincronização: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Nenhuma pasta do cofre selecionada';
+
+  @override
+  String get sectionBackup => 'Cópia de segurança';
+
+  @override
+  String get backupSettings => 'Fazer backup das definições';
+
+  @override
+  String get backupSettingsSubtitle => 'Guardar aplicações fixas, tarefas e definições no cofre';
+
+  @override
+  String get backupSuccess => 'Cópia de segurança guardada';
+
+  @override
+  String get backupFailed => 'Cópia de segurança falhada';
+
+  @override
+  String get restoreSettings => 'Restaurar definições';
+
+  @override
+  String get restoreSettingsSubtitle => 'Restaurar aplicações fixas, tarefas e definições a partir do cofre';
+
+  @override
+  String get restoreSettingsConfirm => 'Isto vai substituir as suas definições actuais, aplicações fixas e tarefas. Continuar?';
+
+  @override
+  String get restoreSuccess => 'Definições restauradas';
+
+  @override
+  String get noBackupFound => 'Nenhuma cópia de segurança encontrada no cofre';
 }

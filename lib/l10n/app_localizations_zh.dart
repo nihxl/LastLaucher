@@ -316,7 +316,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => '读取/写入本地 Obsidian 保险库中的 tasks.md';
 
   @override
-  String get obsidianVaultPath => '保险库路径';
+  String get obsidianVaultFolder => '保险库文件夹';
+
+  @override
+  String get obsidianVaultFolderNotSelected => '未选择';
 
   @override
   String get syncToVault => '推送到保险库';
@@ -331,4 +334,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String syncError(String error) {
     return '同步错误: $error';
   }
+
+  @override
+  String get noFolderSelected => '未选择保险库文件夹';
+
+  @override
+  String get sectionBackup => '备份';
+
+  @override
+  String get backupSettings => '备份设置';
+
+  @override
+  String get backupSettingsSubtitle => '将固定应用、任务和设置保存到保险库';
+
+  @override
+  String get backupSuccess => '备份已保存';
+
+  @override
+  String get backupFailed => '备份失败';
+
+  @override
+  String get restoreSettings => '恢复设置';
+
+  @override
+  String get restoreSettingsSubtitle => '从保险库恢复固定应用、任务和设置';
+
+  @override
+  String get restoreSettingsConfirm => '这将替换您当前的设置、固定应用和任务。继续吗?';
+
+  @override
+  String get restoreSuccess => '设置已恢复';
+
+  @override
+  String get noBackupFound => '保险库中未找到备份';
 }

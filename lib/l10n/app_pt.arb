@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Sincronização Obsidian",
   "obsidianSyncEnabled": "Sincronizar com o cofre Obsidian",
   "obsidianSyncEnabledSubtitle": "Ler/escrever tasks.md no seu cofre local Obsidian",
-  "obsidianVaultPath": "Caminho do cofre",
+  "obsidianVaultFolder": "Pasta do cofre",
+  "obsidianVaultFolderNotSelected": "Não selecionado",
   "syncToVault": "Enviar para o cofre",
   "syncFromVault": "Baixar do cofre",
   "syncSuccess": "Sincronizado",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Nenhuma pasta do cofre selecionada",
+  "sectionBackup": "Cópia de segurança",
+  "backupSettings": "Fazer backup das definições",
+  "backupSettingsSubtitle": "Guardar aplicações fixas, tarefas e definições no cofre",
+  "backupSuccess": "Cópia de segurança guardada",
+  "backupFailed": "Cópia de segurança falhada",
+  "restoreSettings": "Restaurar definições",
+  "restoreSettingsSubtitle": "Restaurar aplicações fixas, tarefas e definições a partir do cofre",
+  "restoreSettingsConfirm": "Isto vai substituir as suas definições actuais, aplicações fixas e tarefas. Continuar?",
+  "restoreSuccess": "Definições restauradas",
+  "noBackupFound": "Nenhuma cópia de segurança encontrada no cofre"
 }

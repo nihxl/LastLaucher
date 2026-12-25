@@ -316,7 +316,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Lue/kirjoita tasks.md paikalliseen Obsidian-ttresoriisi';
 
   @override
-  String get obsidianVaultPath => 'Tresorin polku';
+  String get obsidianVaultFolder => 'Tresorin kansio';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Ei valittu';
 
   @override
   String get syncToVault => 'Lähetä tresoriin';
@@ -331,4 +334,37 @@ class AppLocalizationsFi extends AppLocalizations {
   String syncError(String error) {
     return 'Synkronointivirhe: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Tresorikansiota ei ole valittu';
+
+  @override
+  String get sectionBackup => 'Varmuuskopio';
+
+  @override
+  String get backupSettings => 'Varmuuskopioi asetukset';
+
+  @override
+  String get backupSettingsSubtitle => 'Tallenna kiinnitetyt sovellukset, tehtävät ja asetukset varmuuskopioon';
+
+  @override
+  String get backupSuccess => 'Varmuuskopio tallennettu';
+
+  @override
+  String get backupFailed => 'Varmuuskopiointi epäonnistui';
+
+  @override
+  String get restoreSettings => 'Palauta asetukset';
+
+  @override
+  String get restoreSettingsSubtitle => 'Palauta kiinnitetyt sovellukset, tehtävät ja asetukset varmuuskopiosta';
+
+  @override
+  String get restoreSettingsConfirm => 'Tämä korvaa nykyiset asetukset, kiinnitetyt sovellukset ja tehtävät. Jatketaanko?';
+
+  @override
+  String get restoreSuccess => 'Asetukset palautettu';
+
+  @override
+  String get noBackupFound => 'Varmuuskopiota ei löytynyt varmuuskopiosta';
 }

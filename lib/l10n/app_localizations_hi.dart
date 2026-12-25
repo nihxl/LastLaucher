@@ -316,7 +316,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'अपने स्थानीय Obsidian वॉल्ट में tasks.md पढ़ें/लिखें';
 
   @override
-  String get obsidianVaultPath => 'वॉल्ट पथ';
+  String get obsidianVaultFolder => 'वॉल्ट फ़ोल्डर';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'चयनित नहीं';
 
   @override
   String get syncToVault => 'वॉल्ट पर पुश करें';
@@ -331,4 +334,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String syncError(String error) {
     return 'सिंक त्रुटि: $error';
   }
+
+  @override
+  String get noFolderSelected => 'कोई वॉल्ट फ़ोल्डर चयनित नहीं';
+
+  @override
+  String get sectionBackup => 'बैकअप';
+
+  @override
+  String get backupSettings => 'सेटिंग्स बैकअप लें';
+
+  @override
+  String get backupSettingsSubtitle => 'पिन किए गए ऐप्स, कार्य और सेटिंग्स को वॉल्ट में सेव करें';
+
+  @override
+  String get backupSuccess => 'बैकअप सेव कर दिया गया';
+
+  @override
+  String get backupFailed => 'बैकअप विफल';
+
+  @override
+  String get restoreSettings => 'सेटिंग्स पुनर्स्थापित करें';
+
+  @override
+  String get restoreSettingsSubtitle => 'वॉल्ट से पिन किए गए ऐप्स, कार्य और सेटिंग्स पुनर्स्थापित करें';
+
+  @override
+  String get restoreSettingsConfirm => 'यह आपके वर्तमान सेटिंग्स, पिन किए गए ऐप्स और कार्यों को बदल देगा। जारी रखें?';
+
+  @override
+  String get restoreSuccess => 'सेटिंग्स पुनर्स्थापित कर दिए गए';
+
+  @override
+  String get noBackupFound => 'वॉल्ट में कोई बैकअप नहीं मिला';
 }

@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian 同步",
   "obsidianSyncEnabled": "与 Obsidian 保险库同步",
   "obsidianSyncEnabledSubtitle": "读取/写入本地 Obsidian 保险库中的 tasks.md",
-  "obsidianVaultPath": "保险库路径",
+  "obsidianVaultFolder": "保险库文件夹",
+  "obsidianVaultFolderNotSelected": "未选择",
   "syncToVault": "推送到保险库",
   "syncFromVault": "从保险库拉取",
   "syncSuccess": "已同步",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "未选择保险库文件夹",
+  "sectionBackup": "备份",
+  "backupSettings": "备份设置",
+  "backupSettingsSubtitle": "将固定应用、任务和设置保存到保险库",
+  "backupSuccess": "备份已保存",
+  "backupFailed": "备份失败",
+  "restoreSettings": "恢复设置",
+  "restoreSettingsSubtitle": "从保险库恢复固定应用、任务和设置",
+  "restoreSettingsConfirm": "这将替换您当前的设置、固定应用和任务。继续吗?",
+  "restoreSuccess": "设置已恢复",
+  "noBackupFound": "保险库中未找到备份"
 }

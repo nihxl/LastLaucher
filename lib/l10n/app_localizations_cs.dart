@@ -316,7 +316,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'Číst/zapisovat tasks.md do vašeho místního trezoru Obsidian';
 
   @override
-  String get obsidianVaultPath => 'Cesta k trezoru';
+  String get obsidianVaultFolder => 'Složka trezoru';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Nevybráno';
 
   @override
   String get syncToVault => 'Nahrát do trezoru';
@@ -331,4 +334,37 @@ class AppLocalizationsCs extends AppLocalizations {
   String syncError(String error) {
     return 'Chyba synchronizace: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Nebyla vybrána složka trezoru';
+
+  @override
+  String get sectionBackup => 'Záloha';
+
+  @override
+  String get backupSettings => 'Zálohovat nastavení';
+
+  @override
+  String get backupSettingsSubtitle => 'Uložit připnuté aplikace, úkoly a nastavení do trezoru';
+
+  @override
+  String get backupSuccess => 'Záloha uložena';
+
+  @override
+  String get backupFailed => 'Záloha se nepovedla';
+
+  @override
+  String get restoreSettings => 'Obnovit nastavení';
+
+  @override
+  String get restoreSettingsSubtitle => 'Obnovit připnuté aplikace, úkoly a nastavení z trezoru';
+
+  @override
+  String get restoreSettingsConfirm => 'Toto nahradí vaše aktuální nastavení, připnuté aplikace a úkoly. Pokračovat?';
+
+  @override
+  String get restoreSuccess => 'Nastavení obnoveno';
+
+  @override
+  String get noBackupFound => 'V trezoru nebyla nalezena záloha';
 }

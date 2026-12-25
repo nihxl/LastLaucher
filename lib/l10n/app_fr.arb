@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Synchronisation Obsidian",
   "obsidianSyncEnabled": "Synchroniser avec le coffre Obsidian",
   "obsidianSyncEnabledSubtitle": "Lire/écrire tasks.md dans votre coffre Obsidian local",
-  "obsidianVaultPath": "Chemin du coffre",
+  "obsidianVaultFolder": "Dossier du coffre",
+  "obsidianVaultFolderNotSelected": "Non sélectionné",
   "syncToVault": "Envoyer vers le coffre",
   "syncFromVault": "Récupérer depuis le coffre",
   "syncSuccess": "Synchronisé",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Aucun dossier de coffre sélectionné",
+  "sectionBackup": "Sauvegarde",
+  "backupSettings": "Sauvegarder les paramètres",
+  "backupSettingsSubtitle": "Enregistrer les applications épinglées, les tâches et les paramètres dans le coffre",
+  "backupSuccess": "Sauvegarde enregistrée",
+  "backupFailed": "Échec de la sauvegarde",
+  "restoreSettings": "Restaurer les paramètres",
+  "restoreSettingsSubtitle": "Restaurer les applications épinglées, les tâches et les paramètres depuis le coffre",
+  "restoreSettingsConfirm": "Ceci remplacera vos paramètres actuels, applications épinglées et tâches. Continuer?",
+  "restoreSuccess": "Paramètres restaurés",
+  "noBackupFound": "Aucune sauvegarde trouvée dans le coffre"
 }

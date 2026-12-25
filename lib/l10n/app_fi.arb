@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian-synkronointi",
   "obsidianSyncEnabled": "Synkronoi Obsidian-tresorin kanssa",
   "obsidianSyncEnabledSubtitle": "Lue/kirjoita tasks.md paikalliseen Obsidian-ttresoriisi",
-  "obsidianVaultPath": "Tresorin polku",
+  "obsidianVaultFolder": "Tresorin kansio",
+  "obsidianVaultFolderNotSelected": "Ei valittu",
   "syncToVault": "Lähetä tresoriin",
   "syncFromVault": "Nouda tresorista",
   "syncSuccess": "Synkronoitu",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "Tresorikansiota ei ole valittu",
+  "sectionBackup": "Varmuuskopio",
+  "backupSettings": "Varmuuskopioi asetukset",
+  "backupSettingsSubtitle": "Tallenna kiinnitetyt sovellukset, tehtävät ja asetukset varmuuskopioon",
+  "backupSuccess": "Varmuuskopio tallennettu",
+  "backupFailed": "Varmuuskopiointi epäonnistui",
+  "restoreSettings": "Palauta asetukset",
+  "restoreSettingsSubtitle": "Palauta kiinnitetyt sovellukset, tehtävät ja asetukset varmuuskopiosta",
+  "restoreSettingsConfirm": "Tämä korvaa nykyiset asetukset, kiinnitetyt sovellukset ja tehtävät. Jatketaanko?",
+  "restoreSuccess": "Asetukset palautettu",
+  "noBackupFound": "Varmuuskopiota ei löytynyt varmuuskopiosta"
 }

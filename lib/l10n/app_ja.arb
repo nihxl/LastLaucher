@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian同期",
   "obsidianSyncEnabled": "Obsidian金庫と同期",
   "obsidianSyncEnabledSubtitle": "ローカルObsidian金庫の tasks.md を読み書き",
-  "obsidianVaultPath": "金庫パス",
+  "obsidianVaultFolder": "金庫フォルダ",
+  "obsidianVaultFolderNotSelected": "未選択",
   "syncToVault": "金庫にプッシュ",
   "syncFromVault": "金庫からプル",
   "syncSuccess": "同期完了",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "金庫フォルダが選択されていません",
+  "sectionBackup": "バックアップ",
+  "backupSettings": "設定をバックアップ",
+  "backupSettingsSubtitle": "ピン留めアプリ、タスク、設定を金庫に保存",
+  "backupSuccess": "バックアップを保存しました",
+  "backupFailed": "バックアップに失敗しました",
+  "restoreSettings": "設定を復元",
+  "restoreSettingsSubtitle": "金庫からピン留めアプリ、タスク、設定を復元",
+  "restoreSettingsConfirm": "これにより、現在の設定、ピン留めアプリ、タスクが置き換えられます。続行しますか?",
+  "restoreSuccess": "設定を復元しました",
+  "noBackupFound": "金庫にバックアップが見つかりませんでした"
 }

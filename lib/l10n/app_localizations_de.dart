@@ -316,7 +316,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'tasks.md in Ihrem lokalen Obsidian-Tresor lesen/schreiben';
 
   @override
-  String get obsidianVaultPath => 'Tresorpfad';
+  String get obsidianVaultFolder => 'Tresor-Ordner';
+
+  @override
+  String get obsidianVaultFolderNotSelected => 'Nicht ausgewählt';
 
   @override
   String get syncToVault => 'In Tresor hochladen';
@@ -331,4 +334,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String syncError(String error) {
     return 'Sync-Fehler: $error';
   }
+
+  @override
+  String get noFolderSelected => 'Kein Tresor-Ordner ausgewählt';
+
+  @override
+  String get sectionBackup => 'Backup';
+
+  @override
+  String get backupSettings => 'Einstellungen sichern';
+
+  @override
+  String get backupSettingsSubtitle => 'Angeheftete Apps, Aufgaben und Einstellungen im Tresor speichern';
+
+  @override
+  String get backupSuccess => 'Backup gespeichert';
+
+  @override
+  String get backupFailed => 'Backup fehlgeschlagen';
+
+  @override
+  String get restoreSettings => 'Einstellungen wiederherstellen';
+
+  @override
+  String get restoreSettingsSubtitle => 'Angeheftete Apps, Aufgaben und Einstellungen aus dem Tresor wiederherstellen';
+
+  @override
+  String get restoreSettingsConfirm => 'Dies ersetzt Ihre aktuellen Einstellungen, angehefteten Apps und Aufgaben. Fortfahren?';
+
+  @override
+  String get restoreSuccess => 'Einstellungen wiederhergestellt';
+
+  @override
+  String get noBackupFound => 'Im Tresor wurde kein Backup gefunden';
 }

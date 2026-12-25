@@ -108,7 +108,8 @@
   "sectionObsidianSync": "Obsidian 동기화",
   "obsidianSyncEnabled": "Obsidian 볼트와 동기화",
   "obsidianSyncEnabledSubtitle": "로컬 Obsidian 볼트의 tasks.md 읽기/쓰기",
-  "obsidianVaultPath": "볼트 경로",
+  "obsidianVaultFolder": "볼트 폴더",
+  "obsidianVaultFolderNotSelected": "선택 안 됨",
   "syncToVault": "볼트에 푸시",
   "syncFromVault": "볼트에서 풀",
   "syncSuccess": "동기화됨",
@@ -117,5 +118,16 @@
     "placeholders": {
       "error": {"type": "String"}
     }
-  }
+  },
+  "noFolderSelected": "선택된 볼트 폴더가 없습니다",
+  "sectionBackup": "백업",
+  "backupSettings": "설정 백업",
+  "backupSettingsSubtitle": "고정된 앱, 작업, 설정을 볼트에 저장",
+  "backupSuccess": "백업이 저장되었습니다",
+  "backupFailed": "백업 실패",
+  "restoreSettings": "설정 복원",
+  "restoreSettingsSubtitle": "볼트에서 고정된 앱, 작업, 설정 복원",
+  "restoreSettingsConfirm": "현재 설정, 고정된 앱, 작업이 대체됩니다. 계속하시겠습니까?",
+  "restoreSuccess": "설정이 복원되었습니다",
+  "noBackupFound": "볼트에 백업이 없습니다"
 }

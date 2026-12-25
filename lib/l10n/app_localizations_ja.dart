@@ -316,7 +316,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get obsidianSyncEnabledSubtitle => 'ローカルObsidian金庫の tasks.md を読み書き';
 
   @override
-  String get obsidianVaultPath => '金庫パス';
+  String get obsidianVaultFolder => '金庫フォルダ';
+
+  @override
+  String get obsidianVaultFolderNotSelected => '未選択';
 
   @override
   String get syncToVault => '金庫にプッシュ';
@@ -331,4 +334,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String syncError(String error) {
     return '同期エラー: $error';
   }
+
+  @override
+  String get noFolderSelected => '金庫フォルダが選択されていません';
+
+  @override
+  String get sectionBackup => 'バックアップ';
+
+  @override
+  String get backupSettings => '設定をバックアップ';
+
+  @override
+  String get backupSettingsSubtitle => 'ピン留めアプリ、タスク、設定を金庫に保存';
+
+  @override
+  String get backupSuccess => 'バックアップを保存しました';
+
+  @override
+  String get backupFailed => 'バックアップに失敗しました';
+
+  @override
+  String get restoreSettings => '設定を復元';
+
+  @override
+  String get restoreSettingsSubtitle => '金庫からピン留めアプリ、タスク、設定を復元';
+
+  @override
+  String get restoreSettingsConfirm => 'これにより、現在の設定、ピン留めアプリ、タスクが置き換えられます。続行しますか?';
+
+  @override
+  String get restoreSuccess => '設定を復元しました';
+
+  @override
+  String get noBackupFound => '金庫にバックアップが見つかりませんでした';
 }
