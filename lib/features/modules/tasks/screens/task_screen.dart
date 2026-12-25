@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/shared/widgets/search_field.dart';
 import 'package:last_launcher/shared/data/obsidian_sync_service.dart';
+import 'package:last_launcher/shared/data/app_channel.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
 import 'package:last_launcher/features/modules/tasks/task.dart';
 import 'package:last_launcher/features/modules/tasks/task_state.dart';
@@ -17,6 +18,7 @@ class TaskScreen extends StatefulWidget {
     required this.isVisible,
     required this.onReorderStart,
     required this.onReorderEnd,
+    required this.appChannel,
     this.scrollLocked = false,
     this.swipeRight = true,
     super.key,
@@ -24,6 +26,7 @@ class TaskScreen extends StatefulWidget {
 
   final TaskState taskState;
   final SettingsState settingsState;
+  final AppChannel appChannel;
   final bool isVisible;
   final VoidCallback onReorderStart;
   final VoidCallback onReorderEnd;
@@ -39,7 +42,7 @@ class TaskScreenState extends State<TaskScreen> {
   final _focusNode = FocusNode();
   final _scrollController = ScrollController();
   double _cumulativeOverscroll = 0;
-  final _syncService = ObsidianSyncService();
+  late final ObsidianSyncService _syncService;
   bool _isSyncing = false;
   String? _syncStatus; // null = never synced, 'ok' / 'error:<msg>'
 
@@ -63,6 +66,7 @@ class TaskScreenState extends State<TaskScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    _syncService = ObsidianSyncService(widget.appChannel);
   }
 
   @override
@@ -142,13 +146,9 @@ class TaskScreenState extends State<TaskScreen> {
   Future<void> _syncToVault() async {
     final settings = widget.settingsState;
     if (!settings.obsidianSyncEnabled) return;
-    final hasPerm = await _syncService.hasStoragePermission();
-    if (!hasPerm) {
-      final granted = await _syncService.requestStoragePermission();
-      if (!granted) {
-        setState(() => _syncStatus = 'error:storage_permission_denied');
-        return;
-      }
+    if (settings.obsidianVaultUri.isEmpty) {
+      setState(() => _syncStatus = 'error:no_folder_selected');
+      return;
     }
     setState(() {
       _isSyncing = true;
@@ -156,7 +156,7 @@ class TaskScreenState extends State<TaskScreen> {
     });
     try {
       await _syncService.writeTasks(
-        settings.obsidianVaultPath,
+        settings.obsidianVaultUri,
         widget.taskState.tasks,
       );
       if (mounted) setState(() => _syncStatus = 'ok');
@@ -170,13 +170,9 @@ class TaskScreenState extends State<TaskScreen> {
   Future<void> _syncFromVault() async {
     final settings = widget.settingsState;
     if (!settings.obsidianSyncEnabled) return;
-    final hasPerm = await _syncService.hasStoragePermission();
-    if (!hasPerm) {
-      final granted = await _syncService.requestStoragePermission();
-      if (!granted) {
-        setState(() => _syncStatus = 'error:storage_permission_denied');
-        return;
-      }
+    if (settings.obsidianVaultUri.isEmpty) {
+      setState(() => _syncStatus = 'error:no_folder_selected');
+      return;
     }
     setState(() {
       _isSyncing = true;
@@ -184,7 +180,7 @@ class TaskScreenState extends State<TaskScreen> {
     });
     try {
       final vaultTasks = await _syncService.readTasks(
-        settings.obsidianVaultPath,
+        settings.obsidianVaultUri,
       );
       await widget.taskState.replaceTasks(vaultTasks);
       if (mounted) setState(() => _syncStatus = 'ok');
@@ -359,7 +355,9 @@ class TaskScreenState extends State<TaskScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
                   _syncStatus!.startsWith('error:')
-                      ? l10n.syncError(_syncStatus!.substring('error:'.length))
+                      ? _syncStatus!.substring('error:'.length) == 'no_folder_selected'
+                          ? l10n.noFolderSelected
+                          : l10n.syncError(_syncStatus!.substring('error:'.length))
                       : l10n.syncSuccess,
                   style: TextStyle(
                     color: _syncStatus!.startsWith('error:')
