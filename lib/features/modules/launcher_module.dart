@@ -1,5 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:last_launcher/features/modules/ai_module.dart';
+import 'package:last_launcher/features/modules/ai/ai_state.dart';
+import 'package:last_launcher/features/modules/calendar/calendar_state.dart';
+import 'package:last_launcher/features/modules/calendar_module.dart';
 import 'package:last_launcher/features/modules/none_module.dart';
+import 'package:last_launcher/features/modules/pomodoro/pomodoro_state.dart';
+import 'package:last_launcher/features/modules/pomodoro_module.dart';
 import 'package:last_launcher/features/modules/tasks_module.dart';
 import 'package:last_launcher/features/modules/tasks/task_state.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
@@ -39,6 +45,9 @@ class LauncherModuleProps {
   const LauncherModuleProps({
     required this.taskState,
     required this.settingsState,
+    required this.aiState,
+    required this.pomodoroState,
+    required this.calendarState,
     required this.isVisible,
     required this.scrollLocked,
     required this.swipeRight,
@@ -49,6 +58,9 @@ class LauncherModuleProps {
 
   final TaskState taskState;
   final SettingsState settingsState;
+  final AIState aiState;
+  final PomodoroState pomodoroState;
+  final CalendarState calendarState;
   final bool isVisible;
   final bool scrollLocked;
   final bool swipeRight;
@@ -62,6 +74,9 @@ class LauncherModuleProps {
 final List<LauncherModule> launcherModules = <LauncherModule>[
   const NoneModule(),
   TasksModule(),
+  AIModule(),
+  const PomodoroModule(),
+  const CalendarModule(),
 ];
 
 /// Resolve a persisted id to a module, falling back to [NoneModule].

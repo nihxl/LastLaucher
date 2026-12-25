@@ -53,6 +53,10 @@ class SettingsState extends ChangeNotifier {
   static const _backgroundColorKey = 'background_color';
   static const _obsidianSyncEnabledKey = 'obsidian_sync_enabled';
   static const _obsidianVaultUriKey = 'obsidian_vault_uri';
+  static const _aiApiKeyKey = 'ai_api_key';
+  static const _aiSearchApiKeyKey = 'ai_search_api_key';
+  static const _aiModelKey = 'ai_model';
+  static const _aiReasoningEffortKey = 'ai_reasoning_effort';
 
   /// Default background color: Lavender (#E6E6FA).
   static const int _defaultBackgroundColor = 0xFFE6E6FA;
@@ -88,6 +92,17 @@ class SettingsState extends ChangeNotifier {
   int _backgroundColor = _defaultBackgroundColor;
   bool _obsidianSyncEnabled = false;
   String _obsidianVaultUri = '';
+  String _aiApiKey = '';
+  String _aiSearchApiKey = '';
+  String _aiModel = _defaultAIModel;
+  String _aiReasoningEffort = 'none';
+
+  /// Default model: Nemotron 3 Super (balanced general-purpose model).
+  static const String _defaultAIModel = 'nvidia/nemotron-3.5-bolt-e4b';
+
+  /// Reasoning effort options supported by Nemotron models.
+  static const List<String> aiReasoningEffortOptions = ['none', 'medium', 'high'];
+
   ThemeMode get themeMode => _extraTheme ? ThemeMode.dark : _themeMode;
   bool get isExtra => _extraTheme;
   bool get autoKeyboard => _autoKeyboard;
@@ -119,6 +134,20 @@ class SettingsState extends ChangeNotifier {
   /// Folder URI selected by the user via the system document picker.
   /// Empty string means no folder has been selected yet.
   String get obsidianVaultUri => _obsidianVaultUri;
+
+  /// NVIDIA API key for Nemotron access. Stored in SharedPreferences only
+  /// (not in the vault), since it is a secret.
+  String get aiApiKey => _aiApiKey;
+
+  /// Optional Tavily (`tvly-...`) or Brave Search API key for web search.
+  /// When empty, DuckDuckGo is used with no API key required.
+  String get aiSearchApiKey => _aiSearchApiKey;
+
+  /// Selected Nemotron model ID.
+  String get aiModel => _aiModel;
+
+  /// Reasoning effort for the model: 'none', 'medium', or 'high'.
+  String get aiReasoningEffort => _aiReasoningEffort;
 
   /// The user's chosen app background color. Defaults to Lavender.
   Color get backgroundColor => Color(_backgroundColor);
@@ -170,6 +199,11 @@ class SettingsState extends ChangeNotifier {
         _prefs.getInt(_backgroundColorKey) ?? _defaultBackgroundColor;
     _obsidianSyncEnabled = _prefs.getBool(_obsidianSyncEnabledKey) ?? false;
     _obsidianVaultUri = _prefs.getString(_obsidianVaultUriKey) ?? '';
+    _aiApiKey = _prefs.getString(_aiApiKeyKey) ?? '';
+    _aiSearchApiKey = _prefs.getString(_aiSearchApiKeyKey) ?? '';
+    _aiModel = _prefs.getString(_aiModelKey) ?? _defaultAIModel;
+    _aiReasoningEffort =
+        _prefs.getString(_aiReasoningEffortKey) ?? 'none';
   }
 
   Future<void> setTheme(String value) async {
@@ -382,6 +416,30 @@ class SettingsState extends ChangeNotifier {
     await _prefs.setString(_obsidianVaultUriKey, uri);
   }
 
+  Future<void> setAiApiKey(String apiKey) async {
+    _aiApiKey = apiKey.trim();
+    notifyListeners();
+    await _prefs.setString(_aiApiKeyKey, _aiApiKey);
+  }
+
+  Future<void> setAiSearchApiKey(String apiKey) async {
+    _aiSearchApiKey = apiKey.trim();
+    notifyListeners();
+    await _prefs.setString(_aiSearchApiKeyKey, _aiSearchApiKey);
+  }
+
+  Future<void> setAiModel(String model) async {
+    _aiModel = model;
+    notifyListeners();
+    await _prefs.setString(_aiModelKey, _aiModel);
+  }
+
+  Future<void> setAiReasoningEffort(String effort) async {
+    _aiReasoningEffort = effort;
+    notifyListeners();
+    await _prefs.setString(_aiReasoningEffortKey, _aiReasoningEffort);
+  }
+
   /// Persists the app's background color and triggers a theme rebuild
   /// (the color is applied via [ThemeData.scaffoldBackgroundColor] in
   /// `app.dart`, which is only rebuilt on [themeNotifier] ticks).
@@ -420,6 +478,8 @@ class SettingsState extends ChangeNotifier {
       'backgroundColor': _backgroundColor,
       'obsidianSyncEnabled': _obsidianSyncEnabled,
       'obsidianVaultUri': _obsidianVaultUri,
+      'aiModel': _aiModel,
+      'aiReasoningEffort': _aiReasoningEffort,
     };
   }
 
@@ -479,6 +539,9 @@ class SettingsState extends ChangeNotifier {
         json['obsidianSyncEnabled'] as bool? ?? _obsidianSyncEnabled;
     _obsidianVaultUri =
         json['obsidianVaultUri'] as String? ?? _obsidianVaultUri;
+    _aiModel = json['aiModel'] as String? ?? _aiModel;
+    _aiReasoningEffort =
+        json['aiReasoningEffort'] as String? ?? _aiReasoningEffort;
 
     notifyListeners();
     themeNotifier.value++;

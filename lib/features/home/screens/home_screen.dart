@@ -3,6 +3,7 @@ import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/features/app_drawer/app_list_state.dart';
 import 'package:last_launcher/features/home/home_state.dart';
 import 'package:last_launcher/features/modules/none_module.dart';
+import 'package:last_launcher/features/modules/pomodoro/pomodoro_state.dart';
 import 'package:last_launcher/shared/data/models.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
 import 'package:last_launcher/shared/widgets/action_row.dart';
@@ -14,6 +15,9 @@ class HomeScreen extends StatefulWidget {
     required this.homeState,
     required this.appListState,
     required this.settingsState,
+    required this.pomodoroState,
+    required this.onOpenPomodoro,
+    required this.onOpenCalendar,
     required this.onLaunch,
     required this.onReorderStart,
     required this.onReorderEnd,
@@ -24,6 +28,9 @@ class HomeScreen extends StatefulWidget {
   final HomeState homeState;
   final AppListState appListState;
   final SettingsState settingsState;
+  final PomodoroState pomodoroState;
+  final VoidCallback onOpenPomodoro;
+  final VoidCallback onOpenCalendar;
   final void Function(String packageName, {bool isWorkApp}) onLaunch;
   final VoidCallback onReorderStart;
   final VoidCallback onReorderEnd;
@@ -123,14 +130,16 @@ class HomeScreenState extends State<HomeScreen> {
       // Theme.of(context).scaffoldBackgroundColor (see app.dart), which is
       // kept in sync with this same value via SettingsState.themeNotifier.
       backgroundColor: widget.settingsState.backgroundColor,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          // updateMaxApps is a pure setter (no notifyListeners), so calling
-          // it inside build is safe and avoids the postFrameCallback queue.
-          widget.homeState.updateMaxApps(constraints.maxHeight);
-          return Align(
-            alignment: Alignment.centerLeft,
-            child: ListenableBuilder(
+      body: Stack(
+        children: [
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // updateMaxApps is a pure setter (no notifyListeners), so calling
+              // it inside build is safe and avoids the postFrameCallback queue.
+              widget.homeState.updateMaxApps(constraints.maxHeight);
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: ListenableBuilder(
               listenable: _mergedState,
               builder: (context, _) {
                 final workPackages = widget.appListState.workPackages;
@@ -252,6 +261,69 @@ class HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
+      ),
+          Positioned(
+            right: 20,
+            bottom: MediaQuery.of(context).viewPadding.bottom + 16,
+            child: ListenableBuilder(
+              listenable: widget.pomodoroState,
+              builder: (context, _) {
+                final colorScheme = Theme.of(context).colorScheme;
+                final showRemaining = !widget.pomodoroState.isAtPhaseStart;
+                return Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: widget.onOpenCalendar,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Icon(
+                          Icons.calendar_today_outlined,
+                          size: 20,
+                          color: colorScheme.onSurface.withAlpha(140),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: widget.onOpenPomodoro,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (showRemaining) ...[
+                              Text(
+                                widget.pomodoroState.formattedRemaining,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: colorScheme.onSurface.withAlpha(180),
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                            ],
+                            Icon(
+                              Icons.timer_outlined,
+                              size: 22,
+                              color: widget.pomodoroState.isRunning
+                                  ? colorScheme.onSurface
+                                  : colorScheme.onSurface.withAlpha(140),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -14,6 +14,7 @@ class AppLabel extends StatelessWidget {
     this.hint,
     this.hintOpacity = 0.6,
     this.hintAlphaOnly = false,
+    this.styleOverride,
     super.key,
   });
 
@@ -27,13 +28,16 @@ class AppLabel extends StatelessWidget {
   final SubstringHint? hint;
   final double hintOpacity;
   final bool hintAlphaOnly;
+  /// Optional text style override. When provided, the theme's titleLarge
+  /// style is not used — this style is used instead.
+  final TextStyle? styleOverride;
 
   static const fontSize = 28.0;
   static const verticalPadding = 9.0;
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.titleLarge?.copyWith(
+    final style = styleOverride ?? Theme.of(context).textTheme.titleLarge?.copyWith(
       fontSize: fontSize,
       decoration: textDecoration,
       decorationThickness: decorationThickness,

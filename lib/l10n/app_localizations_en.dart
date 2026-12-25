@@ -43,6 +43,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionWork => 'Work profile';
 
   @override
+  String get sectionAI => 'AI assistant';
+
+  @override
   String get themeTitle => 'Theme';
 
   @override
@@ -172,6 +175,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get panelTasks => 'tasks';
+
+  @override
+  String get panelAI => 'AI assistant';
 
   @override
   String get removeOnComplete => 'Remove on complete';
@@ -379,4 +385,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBackupFound => 'No backup found in vault';
+
+  @override
+  String get aiAssistant => 'Assistant';
+
+  @override
+  String get aiNoKey => 'No AI API key configured';
+
+  @override
+  String get aiNoKeySubtitle => 'Enter your NVIDIA API key in settings to start chatting.';
+
+  @override
+  String get aiThinking => 'Thinking...';
+
+  @override
+  String get actionSend => 'Send';
+
+  @override
+  String get actionClear => 'Clear';
+
+  @override
+  String get aiApiKey => 'NVIDIA API key';
+
+  @override
+  String get aiApiKeySubtitle => 'Your build.nvidia.com API key (nvapi-...)';
+
+  @override
+  String get aiModel => 'Nemotron model';
+
+  @override
+  String get aiModelSubtitle => 'Model used for chat completions';
+
+  @override
+  String get aiYou => 'You';
+
+  @override
+  String get aiConversations => 'Conversations';
+
+  @override
+  String get aiNewConversation => 'New conversation';
+
+  @override
+  String get aiNoConversations => 'No conversations yet';
 }

@@ -191,6 +191,12 @@ abstract class AppLocalizations {
   /// **'Work profile'**
   String get sectionWork;
 
+  /// No description provided for @sectionAI.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get sectionAI;
+
   /// No description provided for @themeTitle.
   ///
   /// In en, this message translates to:
@@ -448,6 +454,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'tasks'**
   String get panelTasks;
+
+  /// No description provided for @panelAI.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get panelAI;
 
   /// No description provided for @removeOnComplete.
   ///
@@ -850,6 +862,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No backup found in vault'**
   String get noBackupFound;
+
+  /// No description provided for @aiAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get aiAssistant;
+
+  /// No description provided for @aiNoKey.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI API key configured'**
+  String get aiNoKey;
+
+  /// No description provided for @aiNoKeySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your NVIDIA API key in settings to start chatting.'**
+  String get aiNoKeySubtitle;
+
+  /// No description provided for @aiThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get aiThinking;
+
+  /// No description provided for @actionSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get actionSend;
+
+  /// No description provided for @actionClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get actionClear;
+
+  /// No description provided for @aiApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'NVIDIA API key'**
+  String get aiApiKey;
+
+  /// No description provided for @aiApiKeySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your build.nvidia.com API key (nvapi-...)'**
+  String get aiApiKeySubtitle;
+
+  /// No description provided for @aiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nemotron model'**
+  String get aiModel;
+
+  /// No description provided for @aiModelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Model used for chat completions'**
+  String get aiModelSubtitle;
+
+  /// No description provided for @aiYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get aiYou;
+
+  /// No description provided for @aiConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get aiConversations;
+
+  /// No description provided for @aiNewConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get aiNewConversation;
+
+  /// No description provided for @aiNoConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get aiNoConversations;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

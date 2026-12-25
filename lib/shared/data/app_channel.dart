@@ -192,4 +192,115 @@ class AppChannel {
       return false;
     }
   }
+
+  /// Plays native Android vibration + sound for Pomodoro cycle transitions.
+  Future<void> playPomodoroAlert({required bool isCompletion}) async {
+    try {
+      await _channel.invokeMethod<void>('playPomodoroAlert', {
+        'isCompletion': isCompletion,
+      });
+    } on PlatformException catch (e) {
+      debugPrint('Failed to play Pomodoro alert: $e');
+    }
+  }
+
+  Future<bool> hasCalendarPermission() async {
+    try {
+      final result = await _channel.invokeMethod<bool>('hasCalendarPermission');
+      return result ?? false;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to check calendar permission: $e');
+      return false;
+    }
+  }
+
+  Future<bool> requestCalendarPermission() async {
+    try {
+      final result =
+          await _channel.invokeMethod<bool>('requestCalendarPermission');
+      return result ?? false;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to request calendar permission: $e');
+      return false;
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> getCalendarEvents({
+    required int startMillis,
+    required int endMillis,
+  }) async {
+    try {
+      final result = await _channel.invokeListMethod<Map>(
+        'getCalendarEvents',
+        {'startMillis': startMillis, 'endMillis': endMillis},
+      );
+      if (result == null) return [];
+      return result.map(Map<String, dynamic>.from).toList();
+    } on PlatformException catch (e) {
+      debugPrint('Failed to query calendar events: $e');
+      return [];
+    }
+  }
+
+  Future<String?> insertCalendarEvent({
+    required String title,
+    required int startMillis,
+    required int endMillis,
+    required bool allDay,
+    String? notes,
+    int? reminderMinutes,
+  }) async {
+    try {
+      return await _channel.invokeMethod<String>('insertCalendarEvent', {
+        'title': title,
+        'startMillis': startMillis,
+        'endMillis': endMillis,
+        'allDay': allDay,
+        if (notes != null) 'notes': notes,
+        if (reminderMinutes != null) 'reminderMinutes': reminderMinutes,
+      });
+    } on PlatformException catch (e) {
+      debugPrint('Failed to insert calendar event: $e');
+      return null;
+    }
+  }
+
+  Future<bool> updateCalendarEvent({
+    required String eventId,
+    String? title,
+    int? startMillis,
+    int? endMillis,
+    bool? allDay,
+    String? notes,
+    int? reminderMinutes,
+  }) async {
+    try {
+      final result = await _channel.invokeMethod<bool>('updateCalendarEvent', {
+        'eventId': eventId,
+        if (title != null) 'title': title,
+        if (startMillis != null) 'startMillis': startMillis,
+        if (endMillis != null) 'endMillis': endMillis,
+        if (allDay != null) 'allDay': allDay,
+        if (notes != null) 'notes': notes,
+        if (reminderMinutes != null) 'reminderMinutes': reminderMinutes,
+      });
+      return result ?? false;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to update calendar event: $e');
+      return false;
+    }
+  }
+
+  Future<bool> deleteCalendarEvent(String eventId) async {
+    try {
+      final result = await _channel.invokeMethod<bool>(
+        'deleteCalendarEvent',
+        {'eventId': eventId},
+      );
+      return result ?? false;
+    } on PlatformException catch (e) {
+      debugPrint('Failed to delete calendar event: $e');
+      return false;
+    }
+  }
 }

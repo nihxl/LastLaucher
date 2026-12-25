@@ -9,6 +9,7 @@ import 'package:last_launcher/features/settings/screens/hidden_apps_screen.dart'
 import 'package:last_launcher/features/settings/screens/task_settings_screen.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
 import 'package:last_launcher/l10n/app_localizations.dart';
+import 'package:last_launcher/shared/data/ai_models.dart';
 import 'package:last_launcher/shared/data/app_channel.dart';
 import 'package:last_launcher/shared/widgets/fade_overflow.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -307,6 +308,19 @@ class _SettingsScreenState extends State<SettingsScreen>
                         : settingsState.setShowWorkAppDotOnHome,
                   ),
                 ],
+                _SectionHeader(title: l10n.sectionAI),
+                _ApiKeyListTile(
+                  apiKey: settingsState.aiApiKey,
+                  onChanged: settingsState.setAiApiKey,
+                ),
+                _SearchApiKeyListTile(
+                  apiKey: settingsState.aiSearchApiKey,
+                  onChanged: settingsState.setAiSearchApiKey,
+                ),
+                _AiModelListTile(
+                  model: settingsState.aiModel,
+                  onChanged: settingsState.setAiModel,
+                ),
                 _SectionHeader(title: l10n.sectionSupport),
                 if (_store == 'playstore')
                   ListTile(
@@ -729,6 +743,205 @@ class _SectionHeader extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary,
         ),
       ),
+    );
+  }
+}
+
+/// ListTile for entering the NVIDIA API key. Opens a dialog with a text field.
+class _ApiKeyListTile extends StatelessWidget {
+  const _ApiKeyListTile({
+    required this.apiKey,
+    required this.onChanged,
+  });
+
+  final String apiKey;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final hasKey = apiKey.isNotEmpty;
+    final displayKey = hasKey
+        ? '${apiKey.substring(0, 4)}…${apiKey.substring(apiKey.length - 4)}'
+        : '';
+    return ListTile(
+      leading: const Icon(Icons.key),
+      title: Text(l10n.aiApiKey),
+      subtitle: Text(hasKey ? l10n.aiApiKeySubtitle : l10n.aiNoKey),
+      trailing: Text(
+        displayKey,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurface.withAlpha(100),
+          fontFamily: 'JetBrainsMono',
+        ),
+      ),
+      onTap: () async {
+        final controller = TextEditingController(text: apiKey);
+        final result = await showDialog<String>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(l10n.aiApiKey),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: controller,
+                  autofocus: true,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    hintText: 'nvapi-...',
+                    helperText: hasKey
+                        ? 'Enter a new key to replace the current one.'
+                        : 'Get your key at build.nvidia.com/settings/api-keys',
+                  ),
+                  maxLines: 1,
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l10n.renameDialogCancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, controller.text.trim()),
+                child: Text(l10n.renameDialogSave),
+              ),
+            ],
+          ),
+        );
+        if (result != null && result.isNotEmpty) {
+          onChanged(result);
+        }
+      },
+    );
+  }
+}
+
+/// ListTile for entering an optional Tavily or Brave web search API key.
+class _SearchApiKeyListTile extends StatelessWidget {
+  const _SearchApiKeyListTile({
+    required this.apiKey,
+    required this.onChanged,
+  });
+
+  final String apiKey;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final hasKey = apiKey.isNotEmpty;
+    final provider = apiKey.startsWith('tvly-') ? 'Tavily' : 'Brave Search';
+    final displayKey = hasKey && apiKey.length >= 8
+        ? '${apiKey.substring(0, 4)}…${apiKey.substring(apiKey.length - 4)}'
+        : '';
+    return ListTile(
+      leading: const Icon(Icons.public),
+      title: const Text('Web search API key (optional)'),
+      subtitle: Text(
+        hasKey
+            ? 'Using $provider for web search'
+            : 'Using DuckDuckGo (no key needed)',
+      ),
+      trailing: hasKey
+          ? Text(
+              displayKey,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color:
+                        Theme.of(context).colorScheme.onSurface.withAlpha(100),
+                    fontFamily: 'JetBrainsMono',
+                  ),
+            )
+          : null,
+      onTap: () async {
+        final controller = TextEditingController(text: apiKey);
+        final result = await showDialog<String>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Web search API key'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: controller,
+                  autofocus: true,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    hintText: 'tvly-... or Brave key (leave empty for DDG)',
+                    helperText:
+                        'Optional: Tavily (tvly-...) or Brave Search API key. '
+                        'Leave empty to use DuckDuckGo.',
+                  ),
+                  maxLines: 1,
+                ),
+              ],
+            ),
+            actions: [
+              if (hasKey)
+                TextButton(
+                  onPressed: () => Navigator.pop(context, ''),
+                  child: const Text('Clear'),
+                ),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l10n.renameDialogCancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, controller.text.trim()),
+                child: Text(l10n.renameDialogSave),
+              ),
+            ],
+          ),
+        );
+        if (result != null) {
+          onChanged(result);
+        }
+      },
+    );
+  }
+}
+
+/// ListTile for picking the Nemotron model. Opens a radio dialog.
+class _AiModelListTile extends StatelessWidget {
+  const _AiModelListTile({
+    required this.model,
+    required this.onChanged,
+  });
+
+  final String model;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return ListTile(
+      leading: const Icon(Icons.model_training),
+      title: Text(l10n.aiModel),
+      subtitle: Text(aiModelLabel(model)),
+      onTap: () async {
+        final result = await showDialog<String>(
+          context: context,
+          builder: (context) => SimpleDialog(
+            title: Text(l10n.aiModel),
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final option in kAiModels)
+                    RadioListTile<String>(
+                      groupValue: model,
+                      value: option.id,
+                      onChanged: (value) => Navigator.pop(context, value),
+                      title: Text(option.label),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+        if (result != null) onChanged(result);
+      },
     );
   }
 }

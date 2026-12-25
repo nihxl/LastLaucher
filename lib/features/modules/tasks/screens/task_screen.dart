@@ -210,9 +210,26 @@ class TaskScreenState extends State<TaskScreen> {
     }
   }
 
+  Future<void> _addSubTask(BuildContext context, Task task) async {
+    final result = await showRenameDialog(
+      context: context,
+      currentLabel: '',
+      originalLabel: 'Sub-task',
+    );
+    if (result != null && result.trim().isNotEmpty) {
+      await widget.taskState.addSubTask(task.id, result.trim());
+    }
+    if (mounted) setState(() => _activeTaskId = null);
+  }
+
   List<ActionItem> _taskActions(BuildContext context, Task task) {
     final l10n = AppLocalizations.of(context)!;
     return [
+      ActionItem(
+        icon: Icons.subdirectory_arrow_right,
+        label: 'Sub-task',
+        onTap: () => _addSubTask(context, task),
+      ),
       ActionItem(
         icon: Icons.delete_outline,
         label: l10n.actionRemove,
@@ -250,23 +267,19 @@ class TaskScreenState extends State<TaskScreen> {
             ),
           );
 
+    Widget itemWidget;
     if (_activeTaskId == task.id) {
-      return KeyedSubtree(
-        key: ValueKey(task.id),
-        child: ActionRow(
-          label: task.title,
-          actions: _taskActions(context, task),
-          onClose: () => setState(() => _activeTaskId = null),
-          textDecoration: task.done ? TextDecoration.lineThrough : null,
-          decorationThickness: task.done ? 1.5 : null,
-          opacity: task.done ? 0.6 : 1.0,
-          leading: leading,
-        ),
+      itemWidget = ActionRow(
+        label: task.title,
+        actions: _taskActions(context, task),
+        onClose: () => setState(() => _activeTaskId = null),
+        textDecoration: task.done ? TextDecoration.lineThrough : null,
+        decorationThickness: task.done ? 1.5 : null,
+        opacity: task.done ? 0.6 : 1.0,
+        leading: leading,
       );
-    }
-    return KeyedSubtree(
-      key: ValueKey(task.id),
-      child: _SwipeToDismiss(
+    } else {
+      itemWidget = _SwipeToDismiss(
         swipeRight: widget.swipeRight,
         onDismissed: () => widget.taskState.removeTask(task.id),
         child: AppLabel(
@@ -280,6 +293,91 @@ class TaskScreenState extends State<TaskScreen> {
           decorationThickness: task.done ? 1.5 : null,
           leading: leading,
         ),
+      );
+    }
+
+    if (task.subTasks.isEmpty && task.dueDate == null) {
+      return KeyedSubtree(key: ValueKey(task.id), child: itemWidget);
+    }
+
+    return KeyedSubtree(
+      key: ValueKey(task.id),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          itemWidget,
+          if (task.dueDate != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 52, right: 16, bottom: 4),
+              child: Text(
+                'Due ${task.dueDate}',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withAlpha(120),
+                ),
+              ),
+            ),
+          for (final sub in task.subTasks)
+            Padding(
+              padding: const EdgeInsets.only(left: 44, right: 16, bottom: 4),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => widget.taskState.toggleSubTask(task.id, sub.id),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(
+                        sub.done
+                            ? Icons.check_box
+                            : Icons.check_box_outline_blank,
+                        size: 16,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withAlpha(sub.done ? 130 : 200),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      sub.title,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withAlpha(sub.done ? 120 : 210),
+                        decoration:
+                            sub.done ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      Icons.close,
+                      size: 16,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withAlpha(110),
+                    ),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    onPressed: () =>
+                        widget.taskState.removeSubTask(task.id, sub.id),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -4,6 +4,9 @@ import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/features/app_drawer/app_list_state.dart';
 import 'package:last_launcher/features/home/home_state.dart';
 import 'package:last_launcher/features/home/screens/launcher_shell.dart';
+import 'package:last_launcher/features/modules/ai/ai_state.dart';
+import 'package:last_launcher/features/modules/calendar/calendar_state.dart';
+import 'package:last_launcher/features/modules/pomodoro/pomodoro_state.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
 import 'package:last_launcher/features/modules/tasks/task_state.dart';
 import 'package:last_launcher/shared/data/app_channel.dart';
@@ -152,6 +155,9 @@ class LastLauncherApp extends StatefulWidget {
     required this.appListState,
     required this.settingsState,
     required this.taskState,
+    required this.aiState,
+    required this.pomodoroState,
+    required this.calendarState,
     super.key,
   });
 
@@ -160,6 +166,9 @@ class LastLauncherApp extends StatefulWidget {
   final AppListState appListState;
   final SettingsState settingsState;
   final TaskState taskState;
+  final AIState aiState;
+  final PomodoroState pomodoroState;
+  final CalendarState calendarState;
 
   @override
   State<LastLauncherApp> createState() => _LastLauncherAppState();
@@ -261,6 +270,9 @@ class _LastLauncherAppState extends State<LastLauncherApp>
                     appListState: widget.appListState,
                     settingsState: widget.settingsState,
                     taskState: widget.taskState,
+                    aiState: widget.aiState,
+                    pomodoroState: widget.pomodoroState,
+                    calendarState: widget.calendarState,
                   ),
                 )
               : LauncherShell(
@@ -269,6 +281,9 @@ class _LastLauncherAppState extends State<LastLauncherApp>
                   appListState: widget.appListState,
                   settingsState: widget.settingsState,
                   taskState: widget.taskState,
+                  aiState: widget.aiState,
+                  pomodoroState: widget.pomodoroState,
+                  calendarState: widget.calendarState,
                 ),
         );
       },

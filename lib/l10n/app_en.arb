@@ -13,6 +13,7 @@
   "sectionAbout": "About",
   "sectionSearch": "Search",
   "sectionWork": "Work profile",
+  "sectionAI": "AI assistant",
 
   "themeTitle": "Theme",
   "themeSystem": "System",
@@ -66,6 +67,7 @@
   "extraChar": "Extra character",
   "extraCharSubtitle": "Require an extra character before auto-launch",
   "panelTasks": "tasks",
+  "panelAI": "AI assistant",
   "removeOnComplete": "Remove on complete",
   "removeOnCompleteSubtitle": "Remove tasks when marked as done",
   "clearCompletedDaily": "Clear completed daily",
@@ -155,5 +157,20 @@
   "restoreSettingsSubtitle": "Restore pinned apps, tasks, and settings from vault",
   "restoreSettingsConfirm": "This will replace your current settings, pinned apps, and tasks. Continue?",
   "restoreSuccess": "Settings restored",
-  "noBackupFound": "No backup found in vault"
+  "noBackupFound": "No backup found in vault",
+
+  "aiAssistant": "Assistant",
+  "aiNoKey": "No AI API key configured",
+  "aiNoKeySubtitle": "Enter your NVIDIA API key in settings to start chatting.",
+  "aiThinking": "Thinking...",
+  "actionSend": "Send",
+  "actionClear": "Clear",
+  "aiApiKey": "NVIDIA API key",
+  "aiApiKeySubtitle": "Your build.nvidia.com API key (nvapi-...)",
+  "aiModel": "Nemotron model",
+  "aiModelSubtitle": "Model used for chat completions",
+  "aiYou": "You",
+  "aiConversations": "Conversations",
+  "aiNewConversation": "New conversation",
+  "aiNoConversations": "No conversations yet"
 }

@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:last_launcher/features/app_drawer/app_list_state.dart';
 import 'package:last_launcher/features/app_drawer/widgets/app_drawer_sheet.dart';
 import 'package:last_launcher/features/home/home_state.dart';
+import 'package:last_launcher/features/modules/ai/ai_state.dart';
+import 'package:last_launcher/features/modules/calendar/calendar_state.dart';
+import 'package:last_launcher/features/modules/calendar/screens/calendar_screen.dart';
 import 'package:last_launcher/features/modules/launcher_module.dart';
 import 'package:last_launcher/features/modules/none_module.dart';
+import 'package:last_launcher/features/modules/pomodoro/pomodoro_state.dart';
+import 'package:last_launcher/features/modules/pomodoro/screens/pomodoro_screen.dart';
 import 'package:last_launcher/features/home/screens/home_screen.dart';
 import 'package:last_launcher/features/settings/screens/settings_screen.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
@@ -23,6 +28,9 @@ class LauncherShell extends StatefulWidget {
     required this.appListState,
     required this.settingsState,
     required this.taskState,
+    required this.aiState,
+    required this.pomodoroState,
+    required this.calendarState,
     super.key,
   });
 
@@ -31,6 +39,9 @@ class LauncherShell extends StatefulWidget {
   final AppListState appListState;
   final SettingsState settingsState;
   final TaskState taskState;
+  final AIState aiState;
+  final PomodoroState pomodoroState;
+  final CalendarState calendarState;
 
   @override
   State<LauncherShell> createState() => _LauncherShellState();
@@ -113,6 +124,35 @@ class _LauncherShellState extends State<LauncherShell>
           homeState: widget.homeState,
           taskState: widget.taskState,
           appChannel: widget.appChannel,
+        ),
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
+      ),
+    );
+  }
+
+  void _openPomodoro() {
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        pageBuilder: (_, __, ___) => PomodoroScreen(
+          pomodoroState: widget.pomodoroState,
+          settingsState: widget.settingsState,
+          showBackButton: true,
+        ),
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
+      ),
+    );
+  }
+
+  void _openCalendar() {
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        pageBuilder: (_, __, ___) => CalendarScreen(
+          calendarState: widget.calendarState,
+          taskState: widget.taskState,
+          settingsState: widget.settingsState,
+          showBackButton: true,
         ),
         transitionDuration: Duration.zero,
         reverseTransitionDuration: Duration.zero,
@@ -437,6 +477,9 @@ class _LauncherShellState extends State<LauncherShell>
       LauncherModuleProps(
         taskState: widget.taskState,
         settingsState: widget.settingsState,
+        aiState: widget.aiState,
+        pomodoroState: widget.pomodoroState,
+        calendarState: widget.calendarState,
         appChannel: widget.appChannel,
         isVisible: isVisible,
         scrollLocked: _isDraggingPage,
@@ -511,6 +554,9 @@ class _LauncherShellState extends State<LauncherShell>
                           homeState: widget.homeState,
                           appListState: widget.appListState,
                           settingsState: widget.settingsState,
+                          pomodoroState: widget.pomodoroState,
+                          onOpenPomodoro: _openPomodoro,
+                          onOpenCalendar: _openCalendar,
                           onLaunch: _launchApp,
                           onReorderStart: () => _isReorderingHome = true,
                           onReorderEnd: () => _isReorderingHome = false,
