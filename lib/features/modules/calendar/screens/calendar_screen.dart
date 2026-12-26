@@ -189,14 +189,36 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       IconButton(
                         icon: const Icon(Icons.sync, size: 20),
                         tooltip: 'Sync Samsung / System Calendar',
-                        onPressed:
-                            widget.calendarState.requestPermissionAndSync,
+                        onPressed: () async {
+                          final granted = await widget.calendarState
+                              .requestPermissionAndSync();
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                granted
+                                    ? 'Synced ${widget.calendarState.events.length} events'
+                                    : 'Calendar permission denied',
+                              ),
+                            ),
+                          );
+                        },
                       )
                     else
                       IconButton(
                         icon: const Icon(Icons.refresh, size: 20),
                         tooltip: 'Refresh system calendar',
-                        onPressed: widget.calendarState.refreshFromSystem,
+                        onPressed: () async {
+                          await widget.calendarState.refreshFromSystem();
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Synced ${widget.calendarState.events.length} events',
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     IconButton(
                       icon: const Icon(Icons.chevron_left),

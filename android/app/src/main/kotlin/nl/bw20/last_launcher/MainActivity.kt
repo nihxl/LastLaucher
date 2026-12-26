@@ -39,8 +39,10 @@ import java.util.TimeZone
 class MainActivity : FlutterActivity() {
     private val channel = "nl.bw20.last_launcher/apps"
     private val calendarPermissionRequestCode = 4001
+    private val ringtonePickerRequestCode = 4002
     private var methodChannel: MethodChannel? = null
     private var pendingCalendarPermissionResult: MethodChannel.Result? = null
+    private var pendingRingtoneResult: MethodChannel.Result? = null
     private var pendingOpenSettings = false
     private var fullscreenEnabled = false
 
@@ -191,9 +193,14 @@ class MainActivity : FlutterActivity() {
                 "readVaultFile" -> {
                     val folderPath = call.argument<String>("folderPath")
                     val fileName = call.argument<String>("fileName") ?: "Tasks.md"
+                    val useRoot = call.argument<Boolean>("useRoot") ?: false
                     if (folderPath != null) {
                         try {
-                            val file = File(File(folderPath), "LastLauncher/$fileName")
+                            val file = if (useRoot) {
+                                File(folderPath, fileName)
+                            } else {
+                                File(File(folderPath), "LastLauncher/$fileName")
+                            }
                             if (!file.exists()) {
                                 result.success("")
                                 return@setMethodCallHandler
@@ -211,13 +218,18 @@ class MainActivity : FlutterActivity() {
                     val folderPath = call.argument<String>("folderPath")
                     val fileName = call.argument<String>("fileName") ?: "Tasks.md"
                     val content = call.argument<String>("content") ?: ""
+                    val useRoot = call.argument<Boolean>("useRoot") ?: false
                     if (folderPath != null) {
                         try {
-                            val dir = File(folderPath, "LastLauncher")
-                            if (!dir.exists()) {
-                                dir.mkdirs()
+                            val file = if (useRoot) {
+                                File(folderPath, fileName).also { it.parentFile?.mkdirs() }
+                            } else {
+                                val dir = File(folderPath, "LastLauncher")
+                                if (!dir.exists()) {
+                                    dir.mkdirs()
+                                }
+                                File(dir, fileName)
                             }
-                            val file = File(dir, fileName)
                             file.writeText(content)
                             result.success(null)
                         } catch (e: Exception) {
@@ -227,10 +239,65 @@ class MainActivity : FlutterActivity() {
                         result.error("INVALID_ARGUMENT", "folderPath is required", null)
                     }
                 }
+                "listVaultFiles" -> {
+                    val folderPath = call.argument<String>("folderPath")
+                    val subPath = call.argument<String>("subPath")
+                    if (folderPath != null) {
+                        try {
+                            val root = File(folderPath)
+                            val targetDir = if (!subPath.isNullOrBlank()) {
+                                File(root, subPath)
+                            } else {
+                                root
+                            }
+                            if (!targetDir.exists() || !targetDir.isDirectory) {
+                                result.success(emptyList<String>())
+                                return@setMethodCallHandler
+                            }
+                            val entries = targetDir.walkTopDown()
+                                .onEnter { dir ->
+                                    dir == targetDir || !dir.name.startsWith(".")
+                                }
+                                .filter { entry ->
+                                    entry != targetDir && !entry.name.startsWith(".")
+                                }
+                                .map { entry ->
+                                    val rel = entry.relativeTo(root).path
+                                    if (entry.isDirectory) "$rel/" else rel
+                                }
+                                .take(500)
+                                .toList()
+                            result.success(entries)
+                        } catch (e: Exception) {
+                            result.error("LIST_FAILED", e.message ?: "Failed to list files", null)
+                        }
+                    } else {
+                        result.error("INVALID_ARGUMENT", "folderPath is required", null)
+                    }
+                }
                 "playPomodoroAlert" -> {
                     val isCompletion = call.argument<Boolean>("isCompletion") ?: true
-                    playPomodoroAlert(isCompletion)
+                    val soundUri = call.argument<String>("soundUri")
+                    playPomodoroAlert(isCompletion, soundUri)
                     result.success(null)
+                }
+                "pickPomodoroSound" -> {
+                    val currentUri = call.argument<String>("currentUri")
+                    pendingRingtoneResult = result
+                    val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALL)
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Pomodoro Alert Sound")
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
+                        if (!currentUri.isNullOrBlank()) {
+                            putExtra(
+                                RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                                Uri.parse(currentUri),
+                            )
+                        }
+                    }
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(intent, ringtonePickerRequestCode)
                 }
                 "hasCalendarPermission" -> {
                     result.success(hasCalendarPermission())
@@ -497,7 +564,7 @@ class MainActivity : FlutterActivity() {
     // Pomodoro alerts (vibration + sound)
     // ------------------------------------------------------------------
 
-    private fun playPomodoroAlert(isCompletion: Boolean) {
+    private fun playPomodoroAlert(isCompletion: Boolean, soundUri: String?) {
         try {
             val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val manager =
@@ -524,9 +591,13 @@ class MainActivity : FlutterActivity() {
 
         try {
             if (isCompletion) {
-                val uri =
+                if (soundUri == "silent") return
+                val uri = if (!soundUri.isNullOrBlank()) {
+                    Uri.parse(soundUri)
+                } else {
                     RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
                         ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                }
                 if (uri != null) {
                     RingtoneManager.getRingtone(applicationContext, uri)?.play()
                 }
@@ -535,6 +606,27 @@ class MainActivity : FlutterActivity() {
                 tone.startTone(ToneGenerator.TONE_PROP_BEEP, 140)
             }
         } catch (_: Exception) {}
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ringtonePickerRequestCode) {
+            if (resultCode == Activity.RESULT_OK) {
+                val uri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    data?.getParcelableExtra(
+                        RingtoneManager.EXTRA_RINGTONE_PICKED_URI,
+                        Uri::class.java,
+                    )
+                } else {
+                    data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+                }
+                pendingRingtoneResult?.success(uri?.toString() ?: "silent")
+            } else {
+                pendingRingtoneResult?.success(null)
+            }
+            pendingRingtoneResult = null
+        }
     }
 
     // ------------------------------------------------------------------
@@ -568,6 +660,34 @@ class MainActivity : FlutterActivity() {
             CalendarContract.Calendars.IS_PRIMARY,
             CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL,
         )
+        // Prefer visible, synced, primary writable calendars (Samsung/Google).
+        contentResolver.query(
+            CalendarContract.Calendars.CONTENT_URI,
+            projection,
+            "${CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL} >= ? AND " +
+                "${CalendarContract.Calendars.VISIBLE} = 1 AND " +
+                "${CalendarContract.Calendars.SYNC_EVENTS} = 1",
+            arrayOf(CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR.toString()),
+            "${CalendarContract.Calendars.IS_PRIMARY} DESC",
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                return cursor.getLong(0)
+            }
+        }
+        // Fallback: any visible writable calendar.
+        contentResolver.query(
+            CalendarContract.Calendars.CONTENT_URI,
+            projection,
+            "${CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL} >= ? AND " +
+                "${CalendarContract.Calendars.VISIBLE} = 1",
+            arrayOf(CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR.toString()),
+            "${CalendarContract.Calendars.IS_PRIMARY} DESC",
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                return cursor.getLong(0)
+            }
+        }
+        // Final fallback: any writable calendar.
         contentResolver.query(
             CalendarContract.Calendars.CONTENT_URI,
             projection,
@@ -599,7 +719,7 @@ class MainActivity : FlutterActivity() {
             contentResolver.query(
                 builder.build(),
                 projection,
-                null,
+                "${CalendarContract.Instances.VISIBLE} = 1",
                 null,
                 "${CalendarContract.Instances.BEGIN} ASC",
             )?.use { cursor ->

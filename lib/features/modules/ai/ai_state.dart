@@ -89,6 +89,7 @@ class AIState extends ChangeNotifier {
   List<AIMessage> _messages = [];
   bool _loading = false;
   bool _searching = false;
+  bool _stopRequested = false;
   String? _error;
 
   List<AIConversation> get conversations => List.unmodifiable(_conversations);
@@ -98,6 +99,14 @@ class AIState extends ChangeNotifier {
   bool get searching => _searching;
   String? get error => _error;
   bool get hasApiKey => settingsState.aiApiKey.isNotEmpty;
+  bool get canRetry => !_loading && _messages.any((m) => m.role == 'user');
+
+  /// Requests cancellation of the currently running generation/tool loop.
+  void stopGeneration() {
+    if (!_loading) return;
+    _stopRequested = true;
+    _setLoading(false);
+  }
 
   AIConversation? get currentConversation {
     if (_currentConversationId == null) return null;
@@ -246,6 +255,16 @@ class AIState extends ChangeNotifier {
     await _saveToVault();
   }
 
+  /// Retries the last user message after an error without duplicating it.
+  Future<void> retryLastMessage() async {
+    if (_loading) return;
+    final lastUserIndex = _messages.lastIndexWhere((m) => m.role == 'user');
+    if (lastUserIndex == -1) return;
+    final lastUserText = _messages[lastUserIndex].content;
+    _messages.removeRange(lastUserIndex, _messages.length);
+    await sendMessage(lastUserText);
+  }
+
   /// Sends a user message and streams the assistant response.
   Future<void> sendMessage(String text) async {
     if (!hasApiKey) {
@@ -254,6 +273,7 @@ class AIState extends ChangeNotifier {
     }
     if (text.trim().isEmpty) return;
 
+    _stopRequested = false;
     _setError(null);
     _setLoading(true);
 
@@ -306,6 +326,7 @@ class AIState extends ChangeNotifier {
           result = await _service.completeStream(
             request: request,
             onDelta: (delta) {
+              if (_stopRequested) return;
               buffer.write(delta);
               if (_messages.isNotEmpty && _messages.last.role == 'assistant') {
                 _messages.last = AIMessage(
@@ -331,7 +352,7 @@ class AIState extends ChangeNotifier {
           rethrow;
         }
 
-        if (result.toolCalls.isEmpty) {
+        if (_stopRequested || result.toolCalls.isEmpty) {
           break;
         }
 
@@ -353,6 +374,7 @@ class AIState extends ChangeNotifier {
         _setSearching(true);
         try {
           for (final toolCall in result.toolCalls) {
+            if (_stopRequested) break;
             final toolOutput = await _executeToolCall(toolCall);
             requestMessages.add(
               AIMessage(
@@ -365,6 +387,7 @@ class AIState extends ChangeNotifier {
         } finally {
           _setSearching(false);
         }
+        if (_stopRequested) break;
       }
 
       // Ensure the final assistant message is saved.
@@ -514,6 +537,53 @@ class AIState extends ChangeNotifier {
         final removedTasks = await taskState.removeTasksForEvent(removed.id);
         return 'Removed calendar event "${removed.title}"'
             '${removedTasks > 0 ? ' and $removedTasks linked task(s)' : ''}.';
+      case 'list_vault_files':
+        final uri = settingsState.obsidianVaultUri;
+        if (uri.isEmpty) {
+          return 'Obsidian vault is not configured in Settings.';
+        }
+        final subPath = args['sub_path'] as String?;
+        final files = await appChannel.listVaultFiles(
+          folderPath: uri,
+          subPath: subPath,
+        );
+        if (files.isEmpty) return 'No files found in Obsidian vault.';
+        return jsonEncode(files);
+      case 'read_vault_file':
+        final uri = settingsState.obsidianVaultUri;
+        if (uri.isEmpty) {
+          return 'Obsidian vault is not configured in Settings.';
+        }
+        final path = (args['path'] as String? ?? '').trim();
+        if (path.isEmpty) return 'File path is required.';
+        final content = await appChannel.readVaultFile(
+          folderPath: uri,
+          fileName: path,
+          useRoot: true,
+        );
+        if (content == null || content.isEmpty) {
+          return 'File "$path" is empty or does not exist.';
+        }
+        return content.length > 6000
+            ? '${content.substring(0, 6000)}…'
+            : content;
+      case 'write_vault_file':
+        final uri = settingsState.obsidianVaultUri;
+        if (uri.isEmpty) {
+          return 'Obsidian vault is not configured in Settings.';
+        }
+        final path = (args['path'] as String? ?? '').trim();
+        final content = args['content'] as String? ?? '';
+        if (path.isEmpty) return 'File path is required.';
+        final ok = await appChannel.writeVaultFile(
+          folderPath: uri,
+          fileName: path,
+          content: content,
+          useRoot: true,
+        );
+        return ok
+            ? 'Wrote "$path" to Obsidian vault.'
+            : 'Failed to write "$path".';
       default:
         return 'Unknown tool: ${toolCall.name}';
     }

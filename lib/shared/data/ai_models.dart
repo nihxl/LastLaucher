@@ -356,6 +356,70 @@ const kRemoveCalendarEventTool = <String, dynamic>{
   },
 };
 
+const kListVaultFilesTool = <String, dynamic>{
+  'type': 'function',
+  'function': {
+    'name': 'list_vault_files',
+    'description':
+        'List folders (ending with /) and files inside the user\'s configured '
+        'Obsidian vault, optionally scoped to a subfolder.',
+    'parameters': {
+      'type': 'object',
+      'properties': {
+        'sub_path': {
+          'type': 'string',
+          'description':
+              'Optional relative subfolder path inside the vault (e.g. "Projects/AI").',
+        },
+      },
+    },
+  },
+};
+
+const kReadVaultFileTool = <String, dynamic>{
+  'type': 'function',
+  'function': {
+    'name': 'read_vault_file',
+    'description':
+        'Read the contents of a file in the user\'s Obsidian vault.',
+    'parameters': {
+      'type': 'object',
+      'properties': {
+        'path': {
+          'type': 'string',
+          'description':
+              'Relative file path inside the Obsidian vault (e.g. "Notes/Todo.md").',
+        },
+      },
+      'required': ['path'],
+    },
+  },
+};
+
+const kWriteVaultFileTool = <String, dynamic>{
+  'type': 'function',
+  'function': {
+    'name': 'write_vault_file',
+    'description':
+        'Write or overwrite a file in the user\'s Obsidian vault.',
+    'parameters': {
+      'type': 'object',
+      'properties': {
+        'path': {
+          'type': 'string',
+          'description':
+              'Relative file path inside the Obsidian vault (e.g. "Notes/Summary.md").',
+        },
+        'content': {
+          'type': 'string',
+          'description': 'Full text/markdown content to write to the file.',
+        },
+      },
+      'required': ['path', 'content'],
+    },
+  },
+};
+
 const kAllAiTools = <Map<String, dynamic>>[
   kWebSearchTool,
   kFetchWebpageTool,
@@ -368,6 +432,9 @@ const kAllAiTools = <Map<String, dynamic>>[
   kAddCalendarEventTool,
   kUpdateCalendarEventTool,
   kRemoveCalendarEventTool,
+  kListVaultFilesTool,
+  kReadVaultFileTool,
+  kWriteVaultFileTool,
 ];
 
 /// Default system prompt used when none is configured by the user.
@@ -378,8 +445,10 @@ const kDefaultSystemPrompt =
     'formatting — plain text works best in this UI. '
     'You can search the web (web_search, fetch_webpage), manage the user\'s '
     'tasks and sub-tasks (list_tasks, add_task, add_subtask, remove_task, '
-    'toggle_task), and manage their calendar (list_calendar_events, '
-    'add_calendar_event, update_calendar_event, remove_calendar_event). '
+    'toggle_task), manage their calendar (list_calendar_events, '
+    'add_calendar_event, update_calendar_event, remove_calendar_event), '
+    'and browse, read, or write notes in their Obsidian vault '
+    '(list_vault_files, read_vault_file, write_vault_file). '
     'When creating prep tasks leading up to a calendar event, link them using '
     'event_id and due_date so they stay synced with the event.';
 

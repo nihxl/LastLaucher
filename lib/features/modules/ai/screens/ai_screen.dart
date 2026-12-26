@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:last_launcher/l10n/app_localizations.dart';
 import 'package:last_launcher/features/modules/ai/ai_state.dart';
 import 'package:last_launcher/features/settings/settings_state.dart';
@@ -141,6 +142,18 @@ class AIScreenState extends State<AIScreen>
     await widget.aiState.deleteConversation(id);
   }
 
+  void _copyMessage(String text) {
+    if (text.trim().isEmpty) return;
+    Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Copied to clipboard'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
+
   Future<void> _renameConversation(AIConversation conversation) async {
     final newTitle = await showRenameDialog(
       context: context,
@@ -238,41 +251,75 @@ class AIScreenState extends State<AIScreen>
         ? const EdgeInsets.fromLTRB(60, 8, 20, 8)
         : const EdgeInsets.fromLTRB(20, 8, 60, 8);
 
-    return Padding(
-      padding: margin,
-      child: Column(
-        crossAxisAlignment: alignment,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Text(
-              isUser ? l10n.aiYou : l10n.aiAssistant,
-              style: TextStyle(
-                fontSize: 11,
-                color: colorScheme.onSurface.withAlpha(100),
-                fontWeight: FontWeight.w500,
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onLongPress: () => _copyMessage(msg.content),
+      child: Padding(
+        padding: margin,
+        child: Column(
+          crossAxisAlignment: alignment,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    isUser ? l10n.aiYou : l10n.aiAssistant,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: colorScheme.onSurface.withAlpha(100),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  if (!isUser && msg.content.trim().isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _copyMessage(msg.content),
+                      child: Icon(
+                        Icons.copy_outlined,
+                        size: 13,
+                        color: colorScheme.onSurface.withAlpha(110),
+                      ),
+                    ),
+                    if (index == widget.aiState.messages.length - 1 &&
+                        widget.aiState.canRetry) ...[
+                      const SizedBox(width: 10),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: widget.aiState.retryLastMessage,
+                        child: Icon(
+                          Icons.refresh,
+                          size: 14,
+                          color: colorScheme.onSurface.withAlpha(110),
+                        ),
+                      ),
+                    ],
+                  ],
+                ],
               ),
             ),
-          ),
-          _buildRichMessageText(
-            msg.content,
-            TextStyle(
-              fontSize: _chatFontSize,
-              color: isUser
-                  ? colorScheme.onSurface
-                  : colorScheme.onSurface.withAlpha(230),
-              height: 1.4,
-              fontFamilyFallback: const [
-                'Noto Sans Math',
-                'Noto Sans Symbols',
-                'Noto Sans Symbols 2',
-                'DejaVu Sans',
-                'sans-serif',
-              ],
+            _buildRichMessageText(
+              msg.content,
+              TextStyle(
+                fontSize: _chatFontSize,
+                color: isUser
+                    ? colorScheme.onSurface
+                    : colorScheme.onSurface.withAlpha(230),
+                height: 1.4,
+                fontFamilyFallback: const [
+                  'Noto Sans Math',
+                  'Noto Sans Symbols',
+                  'Noto Sans Symbols 2',
+                  'DejaVu Sans',
+                  'sans-serif',
+                ],
+              ),
+              colorScheme,
             ),
-            colorScheme,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -282,12 +329,132 @@ class AIScreenState extends State<AIScreen>
     TextStyle baseStyle,
     ColorScheme colorScheme,
   ) {
-    final linkPattern = RegExp(
-      r'\[([^\]]+)\]\((https?://[^\s)]+)\)|(https?://[^\s<>\]\)]+)',
+    final codeBlockPattern = RegExp(r'```[^\n]*\n([\s\S]*?)```');
+    final blocks = <Widget>[];
+    var cursor = 0;
+
+    for (final match in codeBlockPattern.allMatches(text)) {
+      if (match.start > cursor) {
+        final prose = text.substring(cursor, match.start).trimRight();
+        if (prose.isNotEmpty) {
+          blocks.add(_buildMarkdownProse(prose, baseStyle, colorScheme));
+        }
+      }
+      final code = match.group(1)!.trimRight();
+      blocks.add(
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(vertical: 6),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: colorScheme.onSurface.withAlpha(14),
+            border: Border.all(color: colorScheme.outline),
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Text(
+              code,
+              style: baseStyle.copyWith(
+                fontFamily: 'JetBrainsMono',
+                fontSize: (baseStyle.fontSize ?? _chatFontSize) * 0.8,
+                height: 1.35,
+              ),
+            ),
+          ),
+        ),
+      );
+      cursor = match.end;
+    }
+
+    if (cursor < text.length) {
+      final trailing = text.substring(cursor).trimLeft();
+      if (trailing.isNotEmpty) {
+        blocks.add(_buildMarkdownProse(trailing, baseStyle, colorScheme));
+      }
+    }
+
+    if (blocks.isEmpty) {
+      return _buildMarkdownProse(text, baseStyle, colorScheme);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: blocks,
     );
-    final matches = linkPattern.allMatches(text).toList();
+  }
+
+  Widget _buildMarkdownProse(
+    String text,
+    TextStyle baseStyle,
+    ColorScheme colorScheme,
+  ) {
+    final lines = text.split('\n');
+    final lineWidgets = <Widget>[];
+    final headingPattern = RegExp(r'^(#{1,3})\s+(.*)$');
+
+    for (var i = 0; i < lines.length; i++) {
+      final line = lines[i];
+      final headingMatch = headingPattern.firstMatch(line);
+      if (headingMatch != null) {
+        final level = headingMatch.group(1)!.length;
+        final headingText = headingMatch.group(2)!;
+        final scale = switch (level) {
+          1 => 1.25,
+          2 => 1.15,
+          _ => 1.08,
+        };
+        final headingStyle = baseStyle.copyWith(
+          fontSize: (baseStyle.fontSize ?? _chatFontSize) * scale,
+          fontWeight: FontWeight.w700,
+        );
+        lineWidgets.add(
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 6, bottom: 2),
+            child: Text.rich(
+              TextSpan(
+                style: headingStyle,
+                children: _parseInlineSpans(headingText, headingStyle, colorScheme),
+              ),
+              softWrap: true,
+            ),
+          ),
+        );
+      } else {
+        lineWidgets.add(
+          Text.rich(
+            TextSpan(
+              style: baseStyle,
+              children: _parseInlineSpans(line, baseStyle, colorScheme),
+            ),
+            softWrap: true,
+          ),
+        );
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: lineWidgets,
+    );
+  }
+
+  List<InlineSpan> _parseInlineSpans(
+    String text,
+    TextStyle baseStyle,
+    ColorScheme colorScheme,
+  ) {
+    final pattern = RegExp(
+      r'\[([^\]]+)\]\((https?://[^\s)]+)\)'
+      r'|(https?://[^\s<>\]\)]+)'
+      r'|\*\*([^*]+)\*\*'
+      r'|\*([^*]+)\*'
+      r'|`([^`]+)`',
+    );
+    final matches = pattern.allMatches(text).toList();
     if (matches.isEmpty) {
-      return Text(text, style: baseStyle, softWrap: true);
+      return [TextSpan(text: text)];
     }
 
     final linkStyle = baseStyle.copyWith(
@@ -301,43 +468,100 @@ class AIScreenState extends State<AIScreen>
       if (match.start > lastEnd) {
         spans.add(TextSpan(text: text.substring(lastEnd, match.start)));
       }
-      final label = match.group(1) ?? match.group(3)!;
-      final url = match.group(2) ?? match.group(3)!;
-      spans.add(
-        TextSpan(
-          text: label,
-          style: linkStyle,
-          recognizer: TapGestureRecognizer()
-            ..onTap = () {
-              final uri = Uri.tryParse(url);
-              if (uri != null) {
-                launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
-        ),
-      );
+      if (match.group(1) != null && match.group(2) != null) {
+        final label = match.group(1)!;
+        final url = match.group(2)!;
+        spans.add(
+          TextSpan(
+            text: label,
+            style: linkStyle,
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                final uri = Uri.tryParse(url);
+                if (uri != null) {
+                  launchUrl(uri, mode: LaunchMode.externalApplication);
+                }
+              },
+          ),
+        );
+      } else if (match.group(3) != null) {
+        final url = match.group(3)!;
+        spans.add(
+          TextSpan(
+            text: url,
+            style: linkStyle,
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                final uri = Uri.tryParse(url);
+                if (uri != null) {
+                  launchUrl(uri, mode: LaunchMode.externalApplication);
+                }
+              },
+          ),
+        );
+      } else if (match.group(4) != null) {
+        spans.add(
+          TextSpan(
+            text: match.group(4)!,
+            style: baseStyle.copyWith(fontWeight: FontWeight.w700),
+          ),
+        );
+      } else if (match.group(5) != null) {
+        spans.add(
+          TextSpan(
+            text: match.group(5)!,
+            style: baseStyle.copyWith(fontStyle: FontStyle.italic),
+          ),
+        );
+      } else if (match.group(6) != null) {
+        spans.add(
+          TextSpan(
+            text: match.group(6)!,
+            style: baseStyle.copyWith(fontFamily: 'JetBrainsMono'),
+          ),
+        );
+      }
       lastEnd = match.end;
     }
     if (lastEnd < text.length) {
       spans.add(TextSpan(text: text.substring(lastEnd)));
     }
-
-    return Text.rich(
-      TextSpan(style: baseStyle, children: spans),
-      softWrap: true,
-    );
+    return spans;
   }
 
   Widget _buildError() {
     if (widget.aiState.error == null) return const SizedBox.shrink();
+    final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      child: Text(
-        widget.aiState.error!,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.error,
-          fontSize: 13,
-        ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Text(
+              widget.aiState.error!,
+              style: TextStyle(
+                color: colorScheme.error,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          if (widget.aiState.canRetry)
+            Material(
+              type: MaterialType.transparency,
+              child: TextButton.icon(
+                onPressed: widget.aiState.retryLastMessage,
+                icon: const Icon(Icons.refresh, size: 16),
+                label: const Text('Retry'),
+                style: TextButton.styleFrom(
+                  foregroundColor: colorScheme.onSurface,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -449,13 +673,15 @@ class AIScreenState extends State<AIScreen>
         ),
         Expanded(
           child: FadeOverflow(
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.only(top: 16, bottom: 8),
-              itemCount: widget.aiState.messages.length,
-              itemBuilder: (context, index) {
-                return _buildMessage(widget.aiState.messages[index], index);
-              },
+            child: SelectionArea(
+              child: ListView.builder(
+                controller: _scrollController,
+                padding: const EdgeInsets.only(top: 16, bottom: 8),
+                itemCount: widget.aiState.messages.length,
+                itemBuilder: (context, index) {
+                  return _buildMessage(widget.aiState.messages[index], index);
+                },
+              ),
             ),
           ),
         ),
@@ -498,7 +724,7 @@ class AIScreenState extends State<AIScreen>
               bottom: MediaQuery.of(context).viewPadding.bottom + 8,
             ),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: TextField(
@@ -517,7 +743,7 @@ class AIScreenState extends State<AIScreen>
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.zero,
+                      contentPadding: EdgeInsets.symmetric(vertical: 8),
                       isDense: true,
                       hintText: 'Ask anything...',
                     ),
@@ -526,12 +752,19 @@ class AIScreenState extends State<AIScreen>
                 const SizedBox(width: 8),
                 Material(
                   type: MaterialType.transparency,
-                  child: IconButton(
-                    icon: const Icon(Icons.send, size: 22),
-                    tooltip: l10n.actionSend,
-                    onPressed: _canSend ? _sendMessage : null,
-                    color: colorScheme.onSurface,
-                  ),
+                  child: widget.aiState.loading
+                      ? IconButton(
+                          icon: const Icon(Icons.stop_circle_outlined, size: 22),
+                          tooltip: 'Stop',
+                          onPressed: widget.aiState.stopGeneration,
+                          color: colorScheme.onSurface,
+                        )
+                      : IconButton(
+                          icon: const Icon(Icons.send, size: 22),
+                          tooltip: l10n.actionSend,
+                          onPressed: _canSend ? _sendMessage : null,
+                          color: colorScheme.onSurface,
+                        ),
                 ),
               ],
             ),

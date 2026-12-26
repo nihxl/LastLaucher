@@ -84,7 +84,12 @@ class _ScanlineOverlayState extends State<ScanlineOverlay>
               child!,
               Positioned.fill(
                 child: IgnorePointer(
-                  child: CustomPaint(painter: _ScanlinePainter(quantized)),
+                  child: CustomPaint(
+                    painter: _ScanlinePainter(
+                      quantized,
+                      isDark: Theme.of(context).brightness == Brightness.dark,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -97,14 +102,15 @@ class _ScanlineOverlayState extends State<ScanlineOverlay>
 }
 
 class _ScanlinePainter extends CustomPainter {
-  _ScanlinePainter(this.animationValue);
+  _ScanlinePainter(this.animationValue, {required this.isDark});
 
   final double animationValue;
+  final bool isDark;
 
   @override
   void paint(Canvas canvas, Size size) {
     final linePaint = Paint()
-      ..color = const Color(0x14FFFFFF)
+      ..color = isDark ? const Color(0x24FFFFFF) : const Color(0x1A000000)
       ..strokeWidth = 1;
 
     for (var y = 0.0; y < size.height; y += 4) {
@@ -113,11 +119,16 @@ class _ScanlinePainter extends CustomPainter {
 
     final bandHeight = size.height * 0.08;
     final bandY = animationValue * (size.height + bandHeight) - bandHeight;
+    final bandColor = isDark ? const Color(0x18FFFFFF) : const Color(0x12000000);
     final bandPaint = Paint()
-      ..shader = const LinearGradient(
+      ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0x00FFFFFF), Color(0x0CFFFFFF), Color(0x00FFFFFF)],
+        colors: [
+          bandColor.withAlpha(0),
+          bandColor,
+          bandColor.withAlpha(0),
+        ],
       ).createShader(Rect.fromLTWH(0, bandY, size.width, bandHeight));
 
     canvas.drawRect(Rect.fromLTWH(0, bandY, size.width, bandHeight), bandPaint);
@@ -125,7 +136,8 @@ class _ScanlinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ScanlinePainter oldDelegate) =>
-      oldDelegate.animationValue != animationValue;
+      oldDelegate.animationValue != animationValue ||
+      oldDelegate.isDark != isDark;
 }
 
 /// Glitch characters used for the text corruption effect.

@@ -161,11 +161,13 @@ class AppChannel {
   Future<String?> readVaultFile({
     required String folderPath,
     String fileName = 'Tasks.md',
+    bool useRoot = false,
   }) async {
     try {
       final result = await _channel.invokeMethod<String>('readVaultFile', {
         'folderPath': folderPath,
         'fileName': fileName,
+        'useRoot': useRoot,
       });
       return result;
     } on PlatformException catch (e) {
@@ -179,12 +181,14 @@ class AppChannel {
     required String folderPath,
     required String content,
     String fileName = 'Tasks.md',
+    bool useRoot = false,
   }) async {
     try {
       await _channel.invokeMethod<void>('writeVaultFile', {
         'folderPath': folderPath,
         'content': content,
         'fileName': fileName,
+        'useRoot': useRoot,
       });
       return true;
     } on PlatformException catch (e) {
@@ -193,14 +197,52 @@ class AppChannel {
     }
   }
 
+  /// Lists relative folder (trailing `/`) and file paths inside the Obsidian
+  /// vault root or an optional [subPath].
+  Future<List<String>> listVaultFiles({
+    required String folderPath,
+    String? subPath,
+  }) async {
+    try {
+      final result = await _channel.invokeListMethod<String>(
+        'listVaultFiles',
+        {
+          'folderPath': folderPath,
+          if (subPath != null && subPath.trim().isNotEmpty)
+            'subPath': subPath.trim(),
+        },
+      );
+      return result ?? [];
+    } on PlatformException catch (e) {
+      debugPrint('Failed to list vault files: $e');
+      return [];
+    }
+  }
+
   /// Plays native Android vibration + sound for Pomodoro cycle transitions.
-  Future<void> playPomodoroAlert({required bool isCompletion}) async {
+  Future<void> playPomodoroAlert({
+    required bool isCompletion,
+    String? soundUri,
+  }) async {
     try {
       await _channel.invokeMethod<void>('playPomodoroAlert', {
         'isCompletion': isCompletion,
+        if (soundUri != null) 'soundUri': soundUri,
       });
     } on PlatformException catch (e) {
       debugPrint('Failed to play Pomodoro alert: $e');
+    }
+  }
+
+  /// Opens Android's ringtone picker and returns the chosen URI (or 'silent').
+  Future<String?> pickPomodoroSound({String? currentUri}) async {
+    try {
+      return await _channel.invokeMethod<String>('pickPomodoroSound', {
+        if (currentUri != null) 'currentUri': currentUri,
+      });
+    } on PlatformException catch (e) {
+      debugPrint('Failed to pick Pomodoro sound: $e');
+      return null;
     }
   }
 

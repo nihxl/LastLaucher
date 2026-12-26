@@ -8,12 +8,12 @@ A minimal, text-only Android launcher built for speed and zero distractions. No 
 - **Keyboard-first** — keyboard opens automatically, search filters in real time
 - **Text-only home screen** — pin your most-used apps, rename and reorder them
 - **Built-in task list with sub-tasks** — swipe to manage tasks, indented sub-tasks, search, reorder, and link tasks to calendar events
-- **AI assistant** — chat with NVIDIA Nemotron models with live SSE streaming, multi-conversation history (stored in your Obsidian vault), clickable links, hybrid web search + webpage reading (DuckDuckGo by default, or optional Tavily / Brave Search key), and tool calling to manage your tasks and calendar
+- **AI assistant** — chat with NVIDIA Nemotron models with live SSE streaming, multi-conversation history (stored in your Obsidian vault), Markdown & code block rendering, clickable links, selectable/copyable text, retry & stop controls, hybrid web search + webpage reading (DuckDuckGo by default, or optional Tavily / Brave Search key), and tool calling for tasks, calendar, and your Obsidian vault
 - **Calendar (with Samsung / Android sync)** — monthly grid, event alerts/reminders, linked prep tasks, and two-way sync with Android's `CalendarContract` (Samsung Calendar, Google Calendar, etc.)
-- **Pomodoro timer** — configurable lock-in & relax presets (`25/5`, `50/10`, `15/3`, or custom), persistent background countdown from the home bar or side panel, and native vibration + sound alerts
+- **Pomodoro timer** — configurable lock-in & relax presets (`25/5`, `50/10`, `15/3`, or custom), persistent background countdown from the home bar or side panel, native vibration, and customizable alert sound picker
 - **Pure black AMOLED** — true black in dark mode, plus customizable background color
-- **Retro theme** — optional CRT scanlines, glitch effects, and monospace font
-- **Obsidian vault sync** — sync your task list and AI conversations to a local Obsidian vault folder
+- **Retro CRT theme** — optional CRT scanlines, sweep band, glitch effects, and monospace font
+- **Obsidian vault sync** — sync your task list and AI conversations to a local Obsidian vault folder, and let the AI browse folders/subfolders, read, and write notes
 - **Settings backup** — back up and restore pinned apps, tasks, custom labels, and settings
 
 ## AI Assistant & Web Search
@@ -27,10 +27,11 @@ A minimal, text-only Android launcher built for speed and zero distractions. No 
 
 - Access **Calendar** and **Pomodoro** directly from the bottom-right tool bar on the home screen, or assign either as a left/right swipe panel in **Settings → Home**.
 - Tap the sync icon in **Calendar** to grant calendar permissions and sync two-way with Samsung Calendar / Android's system calendar, including native alert reminders.
+- Tap the music-note icon in **Pomodoro** to customize the cycle completion sound using Android's system ringtone/alarm/notification picker (or Silent).
 
 ## Obsidian vault sync
 
-Last Launcher can sync your task list (`LastLauncher/Tasks.md`) and AI conversations (`LastLauncher/AI Conversations.json`) to a local Obsidian vault folder.
+Last Launcher can sync your task list (`LastLauncher/Tasks.md`) and AI conversations (`LastLauncher/AI Conversations.json`) to a local Obsidian vault folder, and the AI assistant can browse folders/subfolders, read, and write Markdown notes directly in your vault.
 
 ### Setup
 
@@ -47,6 +48,13 @@ Last Launcher can sync your task list (`LastLauncher/Tasks.md`) and AI conversat
 ### Backup / restore
 
 Back up your entire launcher state (pinned apps, tasks, custom labels, hidden apps, and all settings) to `LastLauncher/backup.json` in your vault folder using the **Backup settings** / **Restore settings** buttons in task settings.
+
+## Roadmap
+
+- **Termux integration** — let the AI assistant run commands via Termux's `RUN_COMMAND` intent (with confirmation prompts before executing) and read command output back into the chat
+- **Rich LaTeX math rendering** — native inline & display math rendering for equations in AI chat responses
+- **Auto-sync Obsidian tasks & calendar** — optional automatic two-way sync for `Tasks.md` (including indented sub-tasks) and calendar exports
+- **More quick-access launcher tools** — extensible home tool bar for future lightweight utilities
 
 ## Building from source
 

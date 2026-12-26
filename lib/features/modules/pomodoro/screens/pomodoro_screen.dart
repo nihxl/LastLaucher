@@ -146,6 +146,16 @@ class PomodoroScreen extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
+                    IconButton(
+                      icon: Icon(
+                        pomodoroState.soundUri == 'silent'
+                            ? Icons.notifications_off_outlined
+                            : Icons.music_note_outlined,
+                        size: 20,
+                      ),
+                      tooltip: 'Alert sound',
+                      onPressed: pomodoroState.pickSound,
+                    ),
                     Text(
                       'Sessions: ${pomodoroState.completedSessions}',
                       style: TextStyle(fontSize: 12, color: muted),

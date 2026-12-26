@@ -24,11 +24,13 @@ class PomodoroState extends ChangeNotifier {
   PomodoroState(this._prefs, this._appChannel) {
     _lockInMinutes = _prefs.getInt(_lockInKey) ?? 25;
     _relaxMinutes = _prefs.getInt(_relaxKey) ?? 5;
+    _soundUri = _prefs.getString(_soundUriKey);
     _remainingSeconds = _lockInMinutes * 60;
   }
 
   static const _lockInKey = 'pomodoro_lock_in_minutes';
   static const _relaxKey = 'pomodoro_relax_minutes';
+  static const _soundUriKey = 'pomodoro_sound_uri';
 
   static const List<PomodoroPreset> presets = [
     PomodoroPreset(25, 5),
@@ -41,6 +43,7 @@ class PomodoroState extends ChangeNotifier {
 
   int _lockInMinutes = 25;
   int _relaxMinutes = 5;
+  String? _soundUri;
   PomodoroPhase _phase = PomodoroPhase.lockIn;
   int _remainingSeconds = 25 * 60;
   bool _isRunning = false;
@@ -51,6 +54,7 @@ class PomodoroState extends ChangeNotifier {
 
   int get lockInMinutes => _lockInMinutes;
   int get relaxMinutes => _relaxMinutes;
+  String? get soundUri => _soundUri;
   PomodoroPhase get phase => _phase;
   int get remainingSeconds => _remainingSeconds;
   bool get isRunning => _isRunning;
@@ -161,8 +165,19 @@ class PomodoroState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> pickSound() async {
+    final picked = await _appChannel.pickPomodoroSound(currentUri: _soundUri);
+    if (picked == null) return;
+    _soundUri = picked;
+    await _prefs.setString(_soundUriKey, picked);
+    notifyListeners();
+  }
+
   void _playCycleAlert({required bool isCompletion}) {
-    _appChannel.playPomodoroAlert(isCompletion: isCompletion);
+    _appChannel.playPomodoroAlert(
+      isCompletion: isCompletion,
+      soundUri: _soundUri,
+    );
     if (isCompletion) {
       HapticFeedback.heavyImpact();
     } else {
