@@ -37,6 +37,7 @@ class AiService {
   Future<AIStreamResult> completeStream({
     required AICompletionRequest request,
     required void Function(String delta) onDelta,
+    void Function(String delta)? onReasoningDelta,
   }) async {
     final uri = Uri.parse('$_baseUrl$_chatPath');
     final body = jsonEncode(request.toJson());
@@ -77,6 +78,11 @@ class AiService {
           final delta =
               (choices[0] as Map<String, dynamic>)['delta'] as Map?;
           if (delta == null) continue;
+
+          final reasoning = delta['reasoning_content'] as String?;
+          if (reasoning != null && reasoning.isNotEmpty) {
+            onReasoningDelta?.call(reasoning);
+          }
 
           final content = delta['content'] as String?;
           if (content != null && content.isNotEmpty) {

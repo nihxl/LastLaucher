@@ -90,6 +90,8 @@ class AIState extends ChangeNotifier {
   bool _loading = false;
   bool _searching = false;
   bool _stopRequested = false;
+  String? _statusMessage;
+  String _reasoningText = '';
   String? _error;
 
   List<AIConversation> get conversations => List.unmodifiable(_conversations);
@@ -97,6 +99,8 @@ class AIState extends ChangeNotifier {
   List<AIMessage> get messages => List.unmodifiable(_messages);
   bool get loading => _loading;
   bool get searching => _searching;
+  String? get statusMessage => _statusMessage;
+  String get reasoningText => _reasoningText;
   String? get error => _error;
   bool get hasApiKey => settingsState.aiApiKey.isNotEmpty;
   bool get canRetry => !_loading && _messages.any((m) => m.role == 'user');
@@ -118,12 +122,16 @@ class AIState extends ChangeNotifier {
 
   void _setLoading(bool value) {
     _loading = value;
-    if (!value) _searching = false;
+    if (!value) {
+      _searching = false;
+      _statusMessage = null;
+    }
     notifyListeners();
   }
 
-  void _setSearching(bool value) {
+  void _setSearching(bool value, {String? status}) {
     _searching = value;
+    _statusMessage = status;
     notifyListeners();
   }
 
@@ -274,6 +282,8 @@ class AIState extends ChangeNotifier {
     if (text.trim().isEmpty) return;
 
     _stopRequested = false;
+    _reasoningText = '';
+    _statusMessage = null;
     _setError(null);
     _setLoading(true);
 
@@ -310,9 +320,34 @@ class AIState extends ChangeNotifier {
         ..._messages.where((m) => m.role != 'system'),
       ];
       final buffer = StringBuffer();
+      final reasoningBuffer = StringBuffer();
       var useTools = true;
+      var pendingToolResults = false;
 
-      for (var round = 0; round < 5; round++) {
+      void handleDelta(String delta) {
+        if (_stopRequested) return;
+        buffer.write(delta);
+        if (_messages.isNotEmpty && _messages.last.role == 'assistant') {
+          _messages.last = AIMessage(
+            role: 'assistant',
+            content: buffer.toString(),
+          );
+        } else {
+          _messages.add(
+            AIMessage(role: 'assistant', content: buffer.toString()),
+          );
+        }
+        notifyListeners();
+      }
+
+      void handleReasoning(String delta) {
+        if (_stopRequested) return;
+        reasoningBuffer.write(delta);
+        _reasoningText = reasoningBuffer.toString();
+        notifyListeners();
+      }
+
+      for (var round = 0; round < 10; round++) {
         final request = AICompletionRequest(
           model: settingsState.aiModel,
           messages: requestMessages,
@@ -325,21 +360,8 @@ class AIState extends ChangeNotifier {
         try {
           result = await _service.completeStream(
             request: request,
-            onDelta: (delta) {
-              if (_stopRequested) return;
-              buffer.write(delta);
-              if (_messages.isNotEmpty && _messages.last.role == 'assistant') {
-                _messages.last = AIMessage(
-                  role: 'assistant',
-                  content: buffer.toString(),
-                );
-              } else {
-                _messages.add(
-                  AIMessage(role: 'assistant', content: buffer.toString()),
-                );
-              }
-              notifyListeners();
-            },
+            onDelta: handleDelta,
+            onReasoningDelta: handleReasoning,
           );
         } on AiException catch (e) {
           // Some models reject the `tools` parameter with HTTP 400; retry once
@@ -353,6 +375,7 @@ class AIState extends ChangeNotifier {
         }
 
         if (_stopRequested || result.toolCalls.isEmpty) {
+          pendingToolResults = false;
           break;
         }
 
@@ -371,10 +394,11 @@ class AIState extends ChangeNotifier {
           ),
         );
 
-        _setSearching(true);
+        pendingToolResults = true;
         try {
           for (final toolCall in result.toolCalls) {
             if (_stopRequested) break;
+            _setSearching(true, status: _describeToolCall(toolCall));
             final toolOutput = await _executeToolCall(toolCall);
             requestMessages.add(
               AIMessage(
@@ -388,6 +412,26 @@ class AIState extends ChangeNotifier {
           _setSearching(false);
         }
         if (_stopRequested) break;
+      }
+
+      // If we hit the round limit while tool results are still pending and no
+      // final answer was streamed, force one final summary call without tools.
+      if (!_stopRequested && pendingToolResults && buffer.isEmpty) {
+        _setSearching(true, status: 'Summarizing results...');
+        try {
+          await _service.completeStream(
+            request: AICompletionRequest(
+              model: settingsState.aiModel,
+              messages: requestMessages,
+              stream: true,
+              reasoningEffort: reasoningEffort,
+            ),
+            onDelta: handleDelta,
+            onReasoningDelta: handleReasoning,
+          );
+        } finally {
+          _setSearching(false);
+        }
       }
 
       // Ensure the final assistant message is saved.
@@ -412,6 +456,32 @@ class AIState extends ChangeNotifier {
     } finally {
       _setLoading(false);
     }
+  }
+
+  String _describeToolCall(AIToolCall toolCall) {
+    Map<String, dynamic> args = const {};
+    if (toolCall.arguments.trim().isNotEmpty) {
+      try {
+        args = jsonDecode(toolCall.arguments) as Map<String, dynamic>;
+      } catch (_) {}
+    }
+    return switch (toolCall.name) {
+      'web_search' => 'Searching web: "${args['query'] ?? ''}"',
+      'fetch_webpage' => 'Reading page: ${args['url'] ?? ''}',
+      'list_tasks' => 'Checking tasks...',
+      'add_task' => 'Adding task: "${args['title'] ?? ''}"',
+      'add_subtask' => 'Adding sub-task: "${args['title'] ?? ''}"',
+      'remove_task' => 'Removing task: "${args['task_id_or_title'] ?? ''}"',
+      'toggle_task' => 'Updating task: "${args['task_id_or_title'] ?? ''}"',
+      'list_calendar_events' => 'Checking calendar...',
+      'add_calendar_event' => 'Adding event: "${args['title'] ?? ''}"',
+      'update_calendar_event' => 'Updating event: "${args['id_or_title'] ?? ''}"',
+      'remove_calendar_event' => 'Removing event: "${args['id_or_title'] ?? ''}"',
+      'list_vault_files' => 'Listing vault files...',
+      'read_vault_file' => 'Reading note: ${args['path'] ?? ''}',
+      'write_vault_file' => 'Writing note: ${args['path'] ?? ''}',
+      _ => 'Running ${toolCall.name}...',
+    };
   }
 
   Future<String> _executeToolCall(AIToolCall toolCall) async {

@@ -43,6 +43,7 @@ class AIScreenState extends State<AIScreen>
   final _scrollController = ScrollController();
   bool _disposed = false;
   bool _showConversationList = false;
+  bool _showReasoning = false;
 
   @override
   void initState() {
@@ -690,26 +691,81 @@ class AIScreenState extends State<AIScreen>
         if (widget.aiState.loading)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      colorScheme.onSurface,
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          colorScheme.onSurface,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        widget.aiState.statusMessage ??
+                            (widget.aiState.searching
+                                ? 'Searching...'
+                                : l10n.aiThinking),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurface.withAlpha(150),
+                          fontSize: 13,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
+                    if (widget.aiState.reasoningText.isNotEmpty)
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () =>
+                            setState(() => _showReasoning = !_showReasoning),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: Text(
+                            _showReasoning ? 'Hide thought' : 'Show thought',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: colorScheme.onSurface.withAlpha(120),
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                if (_showReasoning &&
+                    widget.aiState.reasoningText.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Container(
+                    width: double.infinity,
+                    constraints: const BoxConstraints(maxHeight: 120),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: colorScheme.onSurface.withAlpha(12),
+                      border: Border.all(color: colorScheme.outline),
+                    ),
+                    child: SingleChildScrollView(
+                      reverse: true,
+                      child: Text(
+                        widget.aiState.reasoningText,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: colorScheme.onSurface.withAlpha(140),
+                          fontStyle: FontStyle.italic,
+                          height: 1.35,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  widget.aiState.searching ? 'Searching...' : l10n.aiThinking,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface.withAlpha(150),
-                    fontSize: 13,
-                  ),
-                ),
+                ],
               ],
             ),
           ),
